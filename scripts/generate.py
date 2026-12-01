@@ -484,6 +484,8 @@ def write_outputs(data: dict):
     shutil.copy(ROOT / "index.html", output / "index.html")
     if (ROOT / "sources.json").is_file():
         shutil.copy(ROOT / "sources.json", output / "sources.json")
+    if (ROOT / "logo.png").is_file():
+        shutil.copy(ROOT / "logo.png", output / "logo.png")
 
 
 def main():
