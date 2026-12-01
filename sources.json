@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T04:08:00.516Z",
+  "updatedAt": "2026-12-01T04:09:30.234Z",
   "companies": [
     {
       "id": "c-deepseek",
@@ -57,13 +57,6 @@
       "id": "b-google",
       "name": "Google Developers",
       "url": "https://developers.googleblog.com/",
-      "enabled": true,
-      "builtIn": true
-    },
-    {
-      "id": "b-vercel",
-      "name": "Vercel Blog",
-      "url": "https://vercel.com/blog",
       "enabled": true,
       "builtIn": true
     },
