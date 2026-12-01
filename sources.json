@@ -1,25 +1,103 @@
 {
-  "updatedAt": "2026-11-30T20:56:00-07:00",
+  "updatedAt": "2026-12-01T04:08:00.516Z",
   "companies": [
-    { "id": "c-deepseek", "name": "DeepSeek", "enabled": true, "builtIn": true },
-    { "id": "c-perplexity", "name": "Perplexity", "enabled": true, "builtIn": true },
-    { "id": "c-anthropic", "name": "Anthropic", "enabled": true, "builtIn": true },
-    { "id": "c-openai", "name": "OpenAI", "enabled": true, "builtIn": true },
-    { "id": "c-meta", "name": "Meta", "enabled": true, "builtIn": true },
-    { "id": "c-google", "name": "Google DeepMind", "enabled": true, "builtIn": true }
+    {
+      "id": "c-deepseek",
+      "name": "DeepSeek",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "c-perplexity",
+      "name": "Perplexity",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "c-anthropic",
+      "name": "Anthropic",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "c-openai",
+      "name": "OpenAI",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "c-meta",
+      "name": "Meta",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "c-google",
+      "name": "Google DeepMind",
+      "enabled": true,
+      "builtIn": true
+    }
   ],
   "blogs": [
-    { "id": "b-anthropic", "name": "Anthropic Engineering", "url": "https://www.anthropic.com/research", "enabled": true, "builtIn": true },
-    { "id": "b-openai", "name": "OpenAI Engineering", "url": "https://openai.com/index/", "enabled": true, "builtIn": true },
-    { "id": "b-google", "name": "Google Developers", "url": "https://developers.googleblog.com/", "enabled": true, "builtIn": true },
-    { "id": "b-vercel", "name": "Vercel Blog", "url": "https://vercel.com/blog", "enabled": true, "builtIn": true },
-    { "id": "b-uber", "name": "Uber Engineering", "url": "https://www.uber.com/us/en/blog/engineering/", "enabled": true, "builtIn": true }
+    {
+      "id": "b-anthropic",
+      "name": "Anthropic Engineering",
+      "url": "https://www.anthropic.com/research",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "b-openai",
+      "name": "OpenAI Engineering",
+      "url": "https://openai.com/index/",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "b-google",
+      "name": "Google Developers",
+      "url": "https://developers.googleblog.com/",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "b-vercel",
+      "name": "Vercel Blog",
+      "url": "https://vercel.com/blog",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "b-uber",
+      "name": "Uber Engineering",
+      "url": "https://www.uber.com/us/en/blog/engineering/",
+      "enabled": true,
+      "builtIn": true
+    }
   ],
   "x": [
-    { "id": "x-karpathy", "name": "@karpathy", "note": "Andrej Karpathy", "enabled": true, "builtIn": true }
+    {
+      "id": "x-karpathy",
+      "name": "@karpathy",
+      "note": "Andrej Karpathy",
+      "enabled": true,
+      "builtIn": true
+    }
   ],
   "papers": [
-    { "id": "p-agent-eval", "name": "Agent 评测", "note": "Agent Evaluation / Benchmark", "enabled": true, "builtIn": true },
-    { "id": "p-skill-eval", "name": "Skill 评测", "note": "Agent Skill Evaluation & Evolution", "enabled": true, "builtIn": true }
+    {
+      "id": "p-agent-eval",
+      "name": "Agent 评测",
+      "note": "Agent Evaluation / Benchmark",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "p-skill-eval",
+      "name": "Skill 评测",
+      "note": "Agent Skill Evaluation & Evolution",
+      "enabled": true,
+      "builtIn": true
+    }
   ]
 }
