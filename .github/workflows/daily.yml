@@ -2,7 +2,7 @@ name: Daily AI brief
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 19 * * *'
+    - cron: '0 18 * * *'
       timezone: America/Denver
   push:
     branches: [main]
