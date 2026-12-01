@@ -2,11 +2,11 @@ name: Daily AI brief
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 18 * * *'
-      timezone: America/Denver
+    # 01:00 UTC = 每天北京时间 09:00
+    - cron: '0 1 * * *'
   push:
     branches: [main]
-    paths: [index.html, scripts/generate.py, .github/workflows/daily.yml]
+    paths: [index.html, latest.json, scripts/generate.py, .github/workflows/daily.yml]
 concurrency:
   group: daily-pages
   cancel-in-progress: false
@@ -15,10 +15,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v6
-      - run: python3 scripts/generate.py
+      - name: Install official Gemini SDK
+        run: pip install --quiet google-genai
+      - name: Curate and build daily brief
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python3 scripts/generate.py
+      - name: Commit updated latest.json on scheduled or manual runs
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet latest.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add latest.json
+            git commit -m "chore: update daily AI brief ($(date -u +%Y-%m-%d))"
+            git push
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
