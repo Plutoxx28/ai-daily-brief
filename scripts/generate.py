@@ -464,13 +464,13 @@ def load_existing_curated(today):
             age = (today - d).days
         except Exception:
             age = 0
-        if age >= 30:
+        if age > 7:
             continue
         item = dict(item)
         if item.get("category") == "papers" and item.get("bucket") == "latest" and data.get("date") == today.isoformat():
             item["bucket"] = "latest"
         else:
-            item["bucket"] = "latest" if age <= 0 else ("recent" if age < 7 else "all")
+            item["bucket"] = "latest" if age <= 0 else "recent"
         curated_items.append(item)
     return data.get("date"), curated_items
 
@@ -622,9 +622,9 @@ def main():
     merged = list(today_curated)
     for old_item in existing_items:
         old_urls = {lk["url"] for lk in old_item.get("links", [])}
-        if old_urls & new_urls and old_item.get("category") == "companies":
+        if old_urls & new_urls:
             continue
-        if old_item.get("bucket") == "latest" and old_item.get("category") != "x":
+        if old_item.get("bucket") == "latest" and old_item.get("date") != today_str and old_item.get("category") != "x":
             old_item = dict(old_item, bucket="recent")
         merged.append(old_item)
 

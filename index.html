@@ -61,7 +61,6 @@
           <div class="flex flex-wrap items-center gap-1.5" id="edition-filter-group">
             <button type="button" data-edition="latest" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">本期当日</button>
             <button type="button" data-edition="recent" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近 7 天</button>
-            <button type="button" data-edition="all" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近 30 天</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:w-56 sm:flex-none">
@@ -292,8 +291,7 @@
                 </div>
                 <div class="mt-2 flex flex-wrap gap-1.5">
                   <button id="btn-select-latest" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">仅选本期当日</button>
-                  <button id="btn-select-recent" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">选近期汇总</button>
-                  <button id="btn-select-all" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">全选全部</button>
+                  <button id="btn-select-recent" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">选近 7 天全部</button>
                   <button id="btn-select-clear" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-600 ring-1 ring-zinc-200 hover:bg-rose-50">清空</button>
                 </div>
               </div>
@@ -517,11 +515,19 @@
         return new Set(state.sources[cat].filter(s => s.enabled).map(s => s.name.toLowerCase()));
       }
 
+      function isWithinSevenDays(itemDateStr) {
+        const baseMs = Date.parse(brief.date + 'T00:00:00Z');
+        const itemMs = Date.parse(String(itemDateStr || '') + 'T00:00:00Z');
+        if (isNaN(baseMs) || isNaN(itemMs)) return true;
+        const diffDays = Math.floor((baseMs - itemMs) / 86400000);
+        return diffDays <= 7;
+      }
+
       function getFilteredNews() {
         const q = state.searchQuery.trim().toLowerCase();
         return NEWS_ITEMS.filter(function (item) {
+          if (!isWithinSevenDays(item.date)) return false;
           if (state.editionFilter === 'latest' && item.bucket !== 'latest') return false;
-          if (state.editionFilter === 'recent' && item.bucket === 'all') return false;
           if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
           if (state.onlyStarred && !state.starredIds.has(item.id)) return false;
           if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(item.source.toLowerCase())) return false;
@@ -530,6 +536,8 @@
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
+        }).sort(function (a, b) {
+          return String(b.date || '').localeCompare(String(a.date || ''));
         });
       }
 
@@ -650,7 +658,7 @@
             let emptyMsg = '当前筛选条件下暂无新动态。';
             if (cat === 'x') emptyMsg = 'Andrej Karpathy（@karpathy）今日暂无新帖，可点击右侧查看最近一条动态。';
             html += '<div class="flex flex-col items-start justify-between gap-2 rounded-2xl border border-dashed border-zinc-300 bg-white/80 px-4 py-3.5 text-xs text-zinc-500 sm:flex-row sm:items-center"><span>' + emptyMsg + '</span>';
-            if (state.editionFilter === 'latest') html += '<button type="button" data-action="switch-recent" class="shrink-0 rounded-lg bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-zinc-800">查看近期官方汇总</button>';
+            if (state.editionFilter === 'latest') html += '<button type="button" data-action="switch-recent" class="shrink-0 rounded-lg bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-zinc-800">查看近 7 天动态</button>';
             html += '</div></div>';
             return;
           }
@@ -928,8 +936,7 @@
       document.getElementById('email-subject').addEventListener('input', e => { state.emailConfig.subject = e.target.value; safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); document.getElementById('preview-subject').textContent = state.emailConfig.subject.trim() || 'AI 资讯早报'; });
       document.querySelectorAll('.email-style-btn').forEach(btn => btn.addEventListener('click', () => { state.emailConfig.style = btn.getAttribute('data-email-style'); safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand(); }));
       document.getElementById('btn-select-latest').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest').map(i => i.id)); renderAll(); showToast('已勾选 ' + editionDate + ' 最新条目'); });
-      document.getElementById('btn-select-recent').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest' || i.bucket === 'recent').map(i => i.id)); renderAll(); showToast('已勾选近期官方汇总条目'); });
-      document.getElementById('btn-select-all').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.map(i => i.id)); renderAll(); showToast('已全选全部 ' + NEWS_ITEMS.length + ' 条'); });
+      document.getElementById('btn-select-recent').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.filter(i => isWithinSevenDays(i.date)).map(i => i.id)); renderAll(); showToast('已勾选近 7 天全部条目'); });
       document.getElementById('btn-select-clear').addEventListener('click', () => { state.selectedForEmail.clear(); renderAll(); showToast('已清空勾选'); });
 
       document.getElementById('btn-send-mailto').addEventListener('click', () => {
