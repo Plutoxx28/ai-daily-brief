@@ -406,22 +406,53 @@
       }
       function cloneDefaultSources() { return JSON.parse(JSON.stringify(DEFAULT_SOURCES)); }
 
+      function decodeBase64Utf8(b64) {
+        const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      const localSources = safeReadStorage(STORAGE_KEYS.sources, null);
+      const savedStarred = safeReadStorage(STORAGE_KEYS.starred, []);
+      const savedEmail = safeReadStorage(STORAGE_KEYS.email, null);
+      const savedCloudAuth = safeReadStorage(STORAGE_KEYS.cloudAuth, '');
+
       let remoteSources = null;
       try {
-        const srcResp = await fetch('./sources.json', { cache: 'no-cache' });
-        if (srcResp.ok) {
-          const parsedSrc = await srcResp.json();
-          if (parsedSrc && parsedSrc.companies && parsedSrc.blogs && parsedSrc.x && parsedSrc.papers) {
-            remoteSources = { companies: parsedSrc.companies, blogs: parsedSrc.blogs, x: parsedSrc.x, papers: parsedSrc.papers };
+        let parsedSrc = null;
+        try {
+          const mod = await import('https://esm.sh/@octokit/core@6.1.2');
+          const octokit = new mod.Octokit(savedCloudAuth ? { auth: savedCloudAuth } : {});
+          const cur = await octokit.request('GET /repos/{owner}/{repo}/contents/{path}', {
+            owner: 'Plutoxx28',
+            repo: 'ai-daily-brief',
+            path: 'sources.json'
+          });
+          if (cur.data && cur.data.content) {
+            parsedSrc = JSON.parse(decodeBase64Utf8(cur.data.content));
+          }
+        } catch (apiErr) {
+          const srcResp = await fetch('./sources.json', { cache: 'no-cache' });
+          if (srcResp.ok) parsedSrc = await srcResp.json();
+        }
+        if (parsedSrc && parsedSrc.companies && parsedSrc.blogs && parsedSrc.x && parsedSrc.papers) {
+          const localTs = localSources && localSources.updatedAt ? Date.parse(localSources.updatedAt) : 0;
+          const remoteTs = parsedSrc.updatedAt ? Date.parse(parsedSrc.updatedAt) : 0;
+          if (!localTs || (remoteTs && remoteTs >= localTs)) {
+            remoteSources = {
+              updatedAt: parsedSrc.updatedAt || new Date().toISOString(),
+              companies: parsedSrc.companies,
+              blogs: parsedSrc.blogs,
+              x: parsedSrc.x,
+              papers: parsedSrc.papers
+            };
             safeWriteStorage(STORAGE_KEYS.sources, remoteSources);
           }
         }
       } catch (e) {}
 
-      const savedSources = remoteSources || safeReadStorage(STORAGE_KEYS.sources, null);
-      const savedStarred = safeReadStorage(STORAGE_KEYS.starred, []);
-      const savedEmail = safeReadStorage(STORAGE_KEYS.email, null);
-      const savedCloudAuth = safeReadStorage(STORAGE_KEYS.cloudAuth, '');
+      const savedSources = remoteSources || localSources;
 
       const state = {
         activeTab: 'brief',
@@ -727,6 +758,8 @@
       }
 
       async function syncSourcesToCloud(note) {
+        const nowIso = new Date().toISOString();
+        state.sources.updatedAt = nowIso;
         safeWriteStorage(STORAGE_KEYS.sources, state.sources);
         if (!state.cloudAuth) {
           renderCloudSyncStatus();
@@ -738,6 +771,7 @@
           const mod = await import('https://esm.sh/@octokit/core@6.1.2');
           const octokit = new mod.Octokit({ auth: state.cloudAuth });
           let sha = undefined;
+          let remoteDoc = null;
           try {
             const cur = await octokit.request('GET /repos/{owner}/{repo}/contents/{path}', {
               owner: 'Plutoxx28',
@@ -745,11 +779,25 @@
               path: 'sources.json'
             });
             sha = cur.data && cur.data.sha;
+            if (cur.data && cur.data.content) remoteDoc = JSON.parse(decodeBase64Utf8(cur.data.content));
           } catch (readErr) {
             if (readErr && (readErr.status === 401 || readErr.status === 403)) throw readErr;
           }
+          if (note === 'bind' && remoteDoc && remoteDoc.companies && remoteDoc.blogs && remoteDoc.x && remoteDoc.papers) {
+            state.sources = {
+              updatedAt: remoteDoc.updatedAt || nowIso,
+              companies: remoteDoc.companies,
+              blogs: remoteDoc.blogs,
+              x: remoteDoc.x,
+              papers: remoteDoc.papers
+            };
+            safeWriteStorage(STORAGE_KEYS.sources, state.sources);
+            renderAll();
+            showToast('已连接云端并加载最新订阅源配置', 'success');
+            return;
+          }
           const doc = {
-            updatedAt: new Date().toISOString(),
+            updatedAt: nowIso,
             companies: state.sources.companies,
             blogs: state.sources.blogs,
             x: state.sources.x,
