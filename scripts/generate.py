@@ -1,4 +1,4 @@
-"""Build the static Pages site using official first-party feeds and Gemini Chinese curation."""
+"""Build the static Pages site dynamically from sources.json using official feeds and Gemini."""
 import hashlib
 import html
 import json
@@ -16,23 +16,51 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo("America/Denver")
 
-FEEDS = [
-    ("companies", "OpenAI", "https://openai.com/news/rss.xml"),
-    ("companies", "Google DeepMind", "https://deepmind.google/blog/rss.xml"),
-    ("companies", "Google DeepMind", "https://blog.google/innovation-and-ai/technology/ai/rss/"),
-    ("companies", "Google DeepMind", "https://blog.google/innovation-and-ai/technology/developers-tools/rss/"),
-    ("blogs", "Google Developers", "https://developers.googleblog.com/feeds/posts/default?alt=rss"),
-    ("blogs", "Vercel Blog", "https://vercel.com/atom"),
-    ("blogs", "Uber Engineering", "https://www.uber.com/blog/engineering/rss/"),
-    ("papers", "Agent 评测", "https://rss.arxiv.org/rss/cs.AI"),
-    ("papers", "Skill 评测", "https://rss.arxiv.org/rss/cs.CL"),
-]
+COMPANY_FEED_CATALOG = {
+    "openai": ["https://openai.com/news/rss.xml"],
+    "google deepmind": [
+        "https://deepmind.google/blog/rss.xml",
+        "https://blog.google/innovation-and-ai/technology/ai/rss/",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/rss/",
+    ],
+    "google": [
+        "https://deepmind.google/blog/rss.xml",
+        "https://blog.google/innovation-and-ai/technology/ai/rss/",
+    ],
+    "hugging face": ["https://huggingface.co/blog/feed.xml"],
+    "huggingface": ["https://huggingface.co/blog/feed.xml"],
+    "nvidia": ["https://blogs.nvidia.com/feed/"],
+    "microsoft": ["https://blogs.microsoft.com/ai/feed/"],
+    "microsoft ai": ["https://blogs.microsoft.com/ai/feed/"],
+    "aws": ["https://aws.amazon.com/blogs/machine-learning/feed/"],
+}
+
+BLOG_FEED_CATALOG = {
+    "google developers": ["https://developers.googleblog.com/feeds/posts/default?alt=rss"],
+    "vercel blog": ["https://vercel.com/atom"],
+    "uber engineering": ["https://www.uber.com/blog/engineering/rss/"],
+    "openai engineering": ["https://openai.com/news/rss.xml"],
+    "cloudflare blog": ["https://blog.cloudflare.com/rss/"],
+    "stripe engineering": ["https://stripe.com/blog/feed.rss"],
+    "meta engineering": ["https://engineering.fb.com/feed/"],
+    "github blog": ["https://github.blog/engineering/feed/"],
+}
 
 GEMINI_MODELS = [
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
 ]
+
+
+def load_sources_config() -> dict:
+    path = ROOT / "sources.json"
+    if path.is_file():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"companies": [], "blogs": [], "x": [], "papers": []}
 
 
 def plain(value: str) -> str:
@@ -72,7 +100,7 @@ def parse_dt(stamp: str):
             return None
 
 
-def read_feed(category: str, source: str, url: str, today):
+def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
     raw = fetch_bytes(url)
     root = ET.fromstring(raw)
     for node in root.iter():
@@ -94,12 +122,17 @@ def read_feed(category: str, source: str, url: str, today):
         )
         if urlsplit(link).scheme not in ("http", "https") or not title:
             continue
-        if source == "OpenAI" and "/business/customer-stories/" in link:
+        if source.lower() == "openai" and "/business/customer-stories/" in link:
             continue
         if category == "papers":
             hay = f"{title} {summary}"
+            extra_pat = ""
+            if paper_keywords:
+                cleaned_kws = [re.escape(k) for k in paper_keywords if re.match(r"^[A-Za-z0-9_-]+$", k)]
+                if cleaned_kws:
+                    extra_pat = "|" + "|".join(cleaned_kws)
             if not (
-                re.search(r"\b(agent|agents|agentic|skill|skills)\b", hay, re.I)
+                re.search(rf"\b(agent|agents|agentic|skill|skills|rag|prompt{extra_pat})\b", hay, re.I)
                 and re.search(r"\b(evaluat\w*|benchmark\w*|verif\w*|evolv\w*|evolution)\b", hay, re.I)
             ):
                 continue
@@ -132,7 +165,26 @@ def read_feed(category: str, source: str, url: str, today):
     return items
 
 
-def read_anthropic_sitemap(today):
+def try_custom_blog_feed(category: str, name: str, raw_url: str, today):
+    base = (raw_url or "").strip().rstrip("/")
+    if not base.startswith("http"):
+        return []
+    candidates = [base]
+    if not base.endswith((".xml", ".rss", ".atom", "feed")):
+        candidates.extend([f"{base}/rss.xml", f"{base}/feed.xml", f"{base}/feed", f"{base}/atom.xml"])
+    for feed_url in candidates:
+        try:
+            rows = read_feed(category, name, feed_url, today)
+            if rows:
+                return rows
+        except Exception:
+            continue
+    return []
+
+
+def read_anthropic_sitemap(today, want_company: bool, want_blog: bool):
+    if not (want_company or want_blog):
+        return []
     raw = fetch_bytes("https://www.anthropic.com/sitemap.xml", timeout=30)
     root = ET.fromstring(raw)
     for node in root.iter():
@@ -170,18 +222,19 @@ def read_anthropic_sitemap(today):
         summary = plain(desc_m.group(1) if desc_m else "")
         if not title:
             continue
-        results.append(
-            dict(
-                category="companies",
-                source="Anthropic",
-                date=date_str,
-                age=age,
-                title=title,
-                summary=summary[:800],
-                url=loc,
+        if want_company:
+            results.append(
+                dict(
+                    category="companies",
+                    source="Anthropic",
+                    date=date_str,
+                    age=age,
+                    title=title,
+                    summary=summary[:800],
+                    url=loc,
+                )
             )
-        )
-        if "/engineering/" in loc or "/research/" in loc:
+        if want_blog and ("/engineering/" in loc or "/research/" in loc):
             results.append(
                 dict(
                     category="blogs",
@@ -196,11 +249,25 @@ def read_anthropic_sitemap(today):
     return results
 
 
-def read_arxiv_recent(today):
-    query = (
-        'all:("agent evaluation" OR "agent benchmark" OR "skill evolution" '
-        'OR "skill evaluation" OR "self-evolving agents" OR "agent-as-a-verifier")'
-    )
+def read_arxiv_recent(today, enabled_paper_topics: list):
+    if not enabled_paper_topics:
+        return []
+    clauses = [
+        '"agent evaluation"',
+        '"agent benchmark"',
+        '"skill evolution"',
+        '"skill evaluation"',
+        '"self-evolving agents"',
+        '"agent-as-a-verifier"',
+    ]
+    for topic in enabled_paper_topics:
+        if "rag" in topic.lower():
+            clauses.append('"RAG evaluation"')
+        if "multi-agent" in topic.lower():
+            clauses.append('"multi-agent benchmark"')
+        if "prompt" in topic.lower():
+            clauses.append('"prompt optimization"')
+    query = "all:(" + " OR ".join(dict.fromkeys(clauses)) + ")"
     api_url = (
         "https://export.arxiv.org/api/query?search_query="
         + quote(query)
@@ -210,6 +277,9 @@ def read_arxiv_recent(today):
     root = ET.fromstring(raw)
     for node in root.iter():
         node.tag = node.tag.rsplit("}", 1)[-1]
+    default_topic = enabled_paper_topics[0]
+    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
+    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
     items = []
     for entry in root.findall(".//entry"):
         title = plain(entry.findtext("title") or "")
@@ -227,7 +297,7 @@ def read_arxiv_recent(today):
         items.append(
             dict(
                 category="papers",
-                source="Skill 评测" if is_skill else "Agent 评测",
+                source=skill_topic if is_skill else agent_topic,
                 date=(today if age < 0 else date).isoformat(),
                 age=max(0, age),
                 title=title,
@@ -249,36 +319,48 @@ def extract_json_object(raw_text: str):
     return json.loads(cleaned)
 
 
-def curate_with_gemini(today_str: str, candidates: list) -> list:
+def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) -> list:
     from google import genai
+    from google.genai import types
 
     allowed_urls = {c["url"] for c in candidates}
+    unmatched_companies = enabled_summary.get("search_companies", [])
+    unmatched_x = enabled_summary.get("enabled_x", [])
+
     prompt = f"""你是「AI 资讯早报」资深主编，读者是一位非写代码出身、但重度使用 AI 工具提升个人学习、日常工作效率并搭建个人产品的产品构建者。
-今天日期是 {today_str}。请仅根据下方提供的官方一手候选池（严禁编造任何未提供的事实或链接），整理出今日中文早报 JSON。
+今天日期是 {today_str}。请根据下方用户启用的订阅源清单与官方一手候选池整理今日中文早报 JSON。
+
+当前用户启用的订阅源（仅允许输出这些已启用来源的内容）：
+- 公司新鲜事：{", ".join(enabled_summary["companies"]) or "无"}
+- 工程博客团队：{", ".join(enabled_summary["blogs"]) or "无"}
+- X 关注博主：{", ".join(unmatched_x) or "无"}
+- 论文方向：{", ".join(enabled_summary["papers"]) or "无"}
 
 严格遵循以下 4 板块规则：
 1. 公司新鲜事（category="companies"）：
-   - source 必须严格使用候选池中的标准名称（如 "OpenAI"、"Google DeepMind"、"Anthropic"、"Meta"、"DeepSeek"、"Perplexity"）。
-   - 每家公司最多整合为 1 条完整动态！如果同一家公司有多篇相关官方文章，合并进同一条的 summary，并在 links 数组中附上对应的多个官方链接（每个链接配简短中文 label，不超过 16 字）。
-   - 优先保留模型发布、Agent 产品功能、安全/评测框架、定价调整；忽略纯客户营销软文。
+   - source 必须严格使用上方已启用公司列表中的原名。
+   - 每家公司最多整合为 1 条完整动态！如果同一家公司有多篇相关官方文章，合并进同一条 summary，并在 links 数组中附上对应的多个官方链接（每个链接配简短中文 label，不超过 16 字）。
+   - 忽略纯客户营销软文；若安装了搜索工具，也可核查未提供 RSS 的已启用公司（{", ".join(unmatched_companies) or "无"}）近 24 小时内是否有官方网站一手重磅公告（严禁引用第三方聚合站）。
 2. 工程博客进展（category="blogs"）：
-   - 严格只允许收录以下 5 个团队："Anthropic Engineering"、"OpenAI Engineering"、"Google Developers"、"Vercel Blog"、"Uber Engineering"。
-   - 每个有实质技术更新的团队最多整理为 1 条精华（若同日有多篇重要技术文章可合并为 1 条并附多个 links），过滤琐碎的一句话小改动。
-3. 论文精选（category="papers"）：
-   - 严格只挑选与 Agent 评测 / Skill 评测 / Agent 验证基准 最相关的热门前 3 篇（Top 3）！
-   - source 填 "Agent 评测" 或 "Skill 评测"；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
-4. 语言与字段规范：
+   - source 必须严格属于上方已启用的工程博客团队列表。
+   - 每个有实质技术更新的团队最多整理为 1 条精华（同日多篇重要文章可合并为 1 条并附多个 links），过滤琐碎小改动。
+3. X 最新动态（category="x"）：
+   - 仅当上方已启用 X 博主在近 24~48 小时有确凿可验证的 x.com 原帖链接时才收录，否则不输出 x 条目（严禁猜测或编造链接）。
+4. 论文精选（category="papers"）：
+   - 若论文方向已启用，严格挑选与已启用方向最相关的热门前 3 篇（Top 3）！
+   - source 必须使用上方已启用的论文方向名称（如 "Agent 评测" 或 "Skill 评测"）；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
+5. 语言与字段规范：
    - title、summary、takeaway 全部使用自然、清晰的简体中文（保留模型名、基准名、CVE 编号等英文专有名词）。
-   - summary（80~180 字）：讲清核心发布内容、关键数据指标与机制，去掉冗长套话。
+   - summary（80~180 字）：讲清核心发布内容、关键数据指标与机制。
    - takeaway（40~90 字）：给出面向个人学习、日常 AI 工作流或个人产品搭建的具体实用启发。
-   - links 中的 url 必须逐字复制自下方候选池，绝不允许改动或虚构任何 URL。
+   - 若未启用搜索工具，links 中的 url 必须逐字复制自下方候选池，绝不允许虚构任何 URL；严禁使用任何聚合转载站。
 
 只输出合法的 JSON 对象（不要 Markdown 代码块，不要任何额外解释），格式如下：
 {{
   "items": [
     {{
-      "category": "companies | blogs | papers",
-      "source": "标准来源名称",
+      "category": "companies | blogs | x | papers",
+      "source": "与上方启用列表完全一致的名称",
       "tag": "仅论文填写如 arXiv:2611.37670 · Top 1，其他留空字符串",
       "date": "YYYY-MM-DD",
       "title": "中文标题",
@@ -295,48 +377,73 @@ def curate_with_gemini(today_str: str, candidates: list) -> list:
 {json.dumps(candidates, ensure_ascii=False)}
 """
 
+    BLOCKED_DOMAINS = (
+        "cryptobriefing.com",
+        "explainx.ai",
+        "gptunnel.ru",
+        "wisevoter.com",
+        "af.net",
+        "news.google.com",
+    )
+
     client = genai.Client()
     last_err = None
     for model in GEMINI_MODELS:
-        try:
-            response = client.models.generate_content(model=model, contents=prompt)
-            parsed = extract_json_object(response.text or "")
-            curated = []
-            for raw_item in parsed.get("items", []):
-                valid_links = [
-                    {"label": str(lk.get("label") or "阅读原文")[:24], "url": lk["url"]}
-                    for lk in raw_item.get("links", [])
-                    if isinstance(lk, dict) and lk.get("url") in allowed_urls
-                ]
-                if not valid_links or not raw_item.get("title") or not raw_item.get("summary"):
-                    continue
-                cat = raw_item.get("category", "")
-                if cat not in ("companies", "blogs", "papers"):
-                    continue
-                item_id = hashlib.sha256(
-                    (cat + "|" + raw_item.get("source", "") + "|" + valid_links[0]["url"]).encode()
-                ).hexdigest()[:20]
-                entry = {
-                    "id": item_id,
-                    "category": cat,
-                    "source": raw_item.get("source", ""),
-                    "date": raw_item.get("date") or today_str,
-                    "bucket": "latest",
-                    "title": raw_item["title"].strip(),
-                    "summary": raw_item["summary"].strip(),
-                    "takeaway": (raw_item.get("takeaway") or "").strip(),
-                    "links": valid_links,
-                }
-                if raw_item.get("tag"):
-                    entry["tag"] = raw_item["tag"].strip()
-                curated.append(entry)
-            if curated:
-                print(f"Curated {len(curated)} Chinese items via {model}", flush=True)
-                return curated
-        except Exception as exc:
-            last_err = f"{model}: {exc}"
-            print(f"Gemini model {model} failed: {exc}", flush=True)
-            continue
+        for use_search in (True, False):
+            try:
+                cfg = (
+                    types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())])
+                    if use_search and (unmatched_companies or unmatched_x)
+                    else None
+                )
+                response = (
+                    client.models.generate_content(model=model, contents=prompt, config=cfg)
+                    if cfg
+                    else client.models.generate_content(model=model, contents=prompt)
+                )
+                parsed = extract_json_object(response.text or "")
+                curated = []
+                for raw_item in parsed.get("items", []):
+                    valid_links = []
+                    for lk in raw_item.get("links", []):
+                        if not isinstance(lk, dict):
+                            continue
+                        u = (lk.get("url") or "").strip()
+                        host = urlsplit(u).netloc.lower()
+                        if not u.startswith("https://") or any(b in host for b in BLOCKED_DOMAINS):
+                            continue
+                        if not use_search and u not in allowed_urls:
+                            continue
+                        valid_links.append({"label": str(lk.get("label") or "阅读原文")[:24], "url": u})
+                    if not valid_links or not raw_item.get("title") or not raw_item.get("summary"):
+                        continue
+                    cat = raw_item.get("category", "")
+                    if cat not in ("companies", "blogs", "x", "papers"):
+                        continue
+                    item_id = hashlib.sha256(
+                        (cat + "|" + raw_item.get("source", "") + "|" + valid_links[0]["url"]).encode()
+                    ).hexdigest()[:20]
+                    entry = {
+                        "id": item_id,
+                        "category": cat,
+                        "source": raw_item.get("source", ""),
+                        "date": raw_item.get("date") or today_str,
+                        "bucket": "latest",
+                        "title": raw_item["title"].strip(),
+                        "summary": raw_item["summary"].strip(),
+                        "takeaway": (raw_item.get("takeaway") or "").strip(),
+                        "links": valid_links,
+                    }
+                    if raw_item.get("tag"):
+                        entry["tag"] = raw_item["tag"].strip()
+                    curated.append(entry)
+                if curated:
+                    print(f"Curated {len(curated)} Chinese items via {model} (search={use_search})", flush=True)
+                    return curated
+            except Exception as exc:
+                last_err = f"{model}(search={use_search}): {exc}"
+                print(f"Attempt {last_err}", flush=True)
+                continue
     raise RuntimeError(f"All Gemini models failed ({last_err})")
 
 
@@ -375,74 +482,135 @@ def write_outputs(data: dict):
     output.mkdir(exist_ok=True)
     (output / "latest.json").write_text(serialized, encoding="utf-8")
     shutil.copy(ROOT / "index.html", output / "index.html")
+    if (ROOT / "sources.json").is_file():
+        shutil.copy(ROOT / "sources.json", output / "sources.json")
 
 
 def main():
     today = datetime.now(ZONE).date()
     today_str = today.isoformat()
+    sources_cfg = load_sources_config()
     existing_date, existing_items = load_existing_curated(today)
     has_key = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+    enabled_companies = [s["name"] for s in sources_cfg.get("companies", []) if s.get("enabled")]
+    enabled_blogs = [s for s in sources_cfg.get("blogs", []) if s.get("enabled")]
+    enabled_x = [s["name"] for s in sources_cfg.get("x", []) if s.get("enabled")]
+    enabled_papers = [s["name"] for s in sources_cfg.get("papers", []) if s.get("enabled")]
 
     if not has_key and existing_items:
         print("GEMINI_API_KEY not set; preserving curated latest.json.", flush=True)
         write_outputs({"date": existing_date or today_str, "failed": [], "items": existing_items})
         return
 
+    # Only skip rebuild on push if sources.json was NOT changed and today's brief is already curated.
+    changed_sources = os.environ.get("SOURCES_CHANGED", "").strip() == "1"
     if (
         existing_date == today_str
         and any(i.get("bucket") == "latest" for i in existing_items)
         and os.environ.get("GITHUB_EVENT_NAME") == "push"
+        and not changed_sources
     ):
         print(f"Curated brief for {today_str} is already up to date; syncing _site.", flush=True)
         write_outputs({"date": today_str, "failed": [], "items": existing_items})
         return
 
-    raw_candidates, failed = [], []
+    raw_candidates, failed, search_companies = [], [], []
     seen_urls = set()
 
-    for category, source, url in FEEDS:
-        try:
-            rows = read_feed(category, source, url, today)
-            print(f"{source} ({url}): {len(rows)} candidates", flush=True)
+    want_anthropic_company = any(c.lower() == "anthropic" for c in enabled_companies)
+    want_anthropic_blog = any("anthropic" in b["name"].lower() for b in enabled_blogs)
+
+    for comp in enabled_companies:
+        key_lower = comp.lower()
+        if key_lower == "anthropic":
+            continue
+        feed_urls = COMPANY_FEED_CATALOG.get(key_lower, [])
+        if not feed_urls:
+            search_companies.append(comp)
+            continue
+        for url in feed_urls:
+            try:
+                for r in read_feed("companies", comp, url, today):
+                    k = ("companies", r["url"])
+                    if k not in seen_urls:
+                        seen_urls.add(k)
+                        raw_candidates.append(r)
+            except Exception as exc:
+                print(f"{comp} ({url}) failed: {exc}", flush=True)
+
+    for blog in enabled_blogs:
+        bname = blog["name"]
+        key_lower = bname.lower()
+        if "anthropic" in key_lower:
+            continue
+        feed_urls = BLOG_FEED_CATALOG.get(key_lower, [])
+        if feed_urls:
+            for url in feed_urls:
+                try:
+                    for r in read_feed("blogs", bname, url, today):
+                        k = ("blogs", r["url"])
+                        if k not in seen_urls:
+                            seen_urls.add(k)
+                            raw_candidates.append(r)
+                except Exception as exc:
+                    print(f"{bname} ({url}) failed: {exc}", flush=True)
+        elif blog.get("url"):
+            rows = try_custom_blog_feed("blogs", bname, blog["url"], today)
             for r in rows:
-                key = (r["category"], r["url"])
-                if key not in seen_urls:
-                    seen_urls.add(key)
+                k = ("blogs", r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
+                    raw_candidates.append(r)
+
+    if want_anthropic_company or want_anthropic_blog:
+        try:
+            for r in read_anthropic_sitemap(today, want_anthropic_company, want_anthropic_blog):
+                k = (r["category"], r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
                     raw_candidates.append(r)
         except Exception as exc:
-            print(f"{source} ({url}) failed: {exc}", flush=True)
-            if source not in failed:
-                failed.append(source)
+            print(f"Anthropic sitemap failed: {exc}", flush=True)
+            failed.append("Anthropic")
 
-    try:
-        for r in read_anthropic_sitemap(today):
-            key = (r["category"], r["url"])
-            if key not in seen_urls:
-                seen_urls.add(key)
-                raw_candidates.append(r)
-    except Exception as exc:
-        print(f"Anthropic sitemap failed: {exc}", flush=True)
-        failed.append("Anthropic")
-
-    try:
-        for r in read_arxiv_recent(today):
-            key = (r["category"], r["url"])
-            if key not in seen_urls:
-                seen_urls.add(key)
-                raw_candidates.append(r)
-    except Exception as exc:
-        print(f"arXiv API failed: {exc}", flush=True)
+    if enabled_papers:
+        for feed_url in ("https://rss.arxiv.org/rss/cs.AI", "https://rss.arxiv.org/rss/cs.CL"):
+            try:
+                for r in read_feed("papers", enabled_papers[0], feed_url, today, enabled_papers):
+                    k = ("papers", r["url"])
+                    if k not in seen_urls:
+                        seen_urls.add(k)
+                        raw_candidates.append(r)
+            except Exception as exc:
+                print(f"arXiv RSS ({feed_url}) failed: {exc}", flush=True)
+        try:
+            for r in read_arxiv_recent(today, enabled_papers):
+                k = ("papers", r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
+                    raw_candidates.append(r)
+        except Exception as exc:
+            print(f"arXiv API failed: {exc}", flush=True)
 
     fresh_pool = [
         c for c in raw_candidates if (c["category"] in ("companies", "blogs") and c["age"] <= 1)
     ][:28] + [c for c in raw_candidates if c["category"] == "papers"][:15]
 
-    if not fresh_pool and existing_items:
+    if not fresh_pool and not search_companies and existing_items:
         write_outputs({"date": today_str, "failed": failed, "items": existing_items})
         return
 
+    enabled_summary = {
+        "companies": enabled_companies,
+        "blogs": [b["name"] for b in enabled_blogs],
+        "enabled_x": enabled_x,
+        "papers": enabled_papers,
+        "search_companies": search_companies,
+    }
+
     try:
-        today_curated = curate_with_gemini(today_str, fresh_pool)
+        today_curated = curate_with_gemini(today_str, fresh_pool, enabled_summary)
     except Exception as exc:
         print(f"Gemini curation error: {exc}", flush=True)
         if existing_items:

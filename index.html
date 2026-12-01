@@ -117,11 +117,14 @@
     </section>
 
     <section id="view-sources" class="hidden space-y-5">
-      <div class="rounded-2xl border border-[#e6e4dd] bg-white p-5 shadow-xs">
+      <div class="rounded-2xl border border-[#e6e4dd] bg-white p-5 shadow-xs space-y-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 class="text-base font-bold text-zinc-900">四大板块订阅源配置</h2>
-            <p class="mt-0.5 text-xs text-zinc-500">此处设置保存在当前浏览器，用于筛选已收录的文章。自动采集清单保存在仓库的 scripts/generate.py。</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-zinc-900">四大板块订阅源配置</h2>
+              <span id="cloud-sync-badge" class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200">未开启云端同步</span>
+            </div>
+            <p class="mt-0.5 text-xs text-zinc-500">开启云端同步后，在页面上增删或启停订阅源会自动保存到仓库 sources.json，网页自动抓取与每日 9:00 邮件推送都会自动同步生效。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-reset-sources" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50">
@@ -132,6 +135,15 @@
             </button>
           </div>
         </div>
+        <form id="form-cloud-sync" class="flex flex-col gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 sm:flex-row sm:items-center">
+          <div class="min-w-0 flex-1">
+            <input id="input-cloud-key" type="password" autocomplete="off" placeholder="初次使用请粘贴一次你的仓库读写凭据（仅保存在当前浏览器本地）" class="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button type="submit" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700">绑定并开启自动同步</button>
+            <button id="btn-clear-cloud-key" type="button" class="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100">解除绑定</button>
+          </div>
+        </form>
       </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -332,7 +344,8 @@
       const STORAGE_KEYS = {
         sources: 'ai_brief_sources_pub_v1',
         starred: 'ai_brief_starred_pub_v1',
-        email: 'ai_brief_email_pub_v1'
+        email: 'ai_brief_email_pub_v1',
+        cloudAuth: 'ai_brief_octokit_local_v1'
       };
 
       const DEFAULT_SOURCES = {
@@ -393,9 +406,22 @@
       }
       function cloneDefaultSources() { return JSON.parse(JSON.stringify(DEFAULT_SOURCES)); }
 
-      const savedSources = safeReadStorage(STORAGE_KEYS.sources, null);
+      let remoteSources = null;
+      try {
+        const srcResp = await fetch('./sources.json', { cache: 'no-cache' });
+        if (srcResp.ok) {
+          const parsedSrc = await srcResp.json();
+          if (parsedSrc && parsedSrc.companies && parsedSrc.blogs && parsedSrc.x && parsedSrc.papers) {
+            remoteSources = { companies: parsedSrc.companies, blogs: parsedSrc.blogs, x: parsedSrc.x, papers: parsedSrc.papers };
+            safeWriteStorage(STORAGE_KEYS.sources, remoteSources);
+          }
+        }
+      } catch (e) {}
+
+      const savedSources = remoteSources || safeReadStorage(STORAGE_KEYS.sources, null);
       const savedStarred = safeReadStorage(STORAGE_KEYS.starred, []);
       const savedEmail = safeReadStorage(STORAGE_KEYS.email, null);
+      const savedCloudAuth = safeReadStorage(STORAGE_KEYS.cloudAuth, '');
 
       const state = {
         activeTab: 'brief',
@@ -405,6 +431,8 @@
         onlyStarred: false,
         onlyEnabledSources: true,
         editingRecipientId: null,
+        cloudAuth: typeof savedCloudAuth === 'string' ? savedCloudAuth : '',
+        syncingCloud: false,
         sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources(),
         starredIds: new Set(Array.isArray(savedStarred) ? savedStarred : []),
         selectedForEmail: new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest' || i.bucket === 'recent').map(i => i.id)),
@@ -673,6 +701,77 @@
 
       function renderAll() { renderHeaderBadges(); renderTabs(); renderBriefControls(); renderNewsFeed(); renderSources(); renderEmailView(); }
 
+      function renderCloudSyncStatus() {
+        const badge = document.getElementById('cloud-sync-badge');
+        const inp = document.getElementById('input-cloud-key');
+        if (!badge || !inp) return;
+        if (state.syncingCloud) {
+          badge.className = 'rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 ring-1 ring-indigo-200';
+          badge.textContent = '正在同步云端…';
+        } else if (state.cloudAuth) {
+          badge.className = 'rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200';
+          badge.textContent = '已开启云端自动同步';
+          if (!inp.value) inp.placeholder = '已绑定在本机浏览器（修改订阅源将自动同步至云端与每日邮件）';
+        } else {
+          badge.className = 'rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200';
+          badge.textContent = '未开启云端同步';
+          inp.placeholder = '初次使用请粘贴一次你的仓库读写凭据（仅保存在当前浏览器本地）';
+        }
+      }
+
+      function encodeUtf8Base64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      async function syncSourcesToCloud(note) {
+        safeWriteStorage(STORAGE_KEYS.sources, state.sources);
+        if (!state.cloudAuth) {
+          renderCloudSyncStatus();
+          return;
+        }
+        state.syncingCloud = true;
+        renderCloudSyncStatus();
+        try {
+          const mod = await import('https://esm.sh/@octokit/core@6.1.2');
+          const octokit = new mod.Octokit({ auth: state.cloudAuth });
+          let sha = undefined;
+          try {
+            const cur = await octokit.request('GET /repos/{owner}/{repo}/contents/{path}', {
+              owner: 'Plutoxx28',
+              repo: 'ai-daily-brief',
+              path: 'sources.json'
+            });
+            sha = cur.data && cur.data.sha;
+          } catch (readErr) {
+            if (readErr && (readErr.status === 401 || readErr.status === 403)) throw readErr;
+          }
+          const doc = {
+            updatedAt: new Date().toISOString(),
+            companies: state.sources.companies,
+            blogs: state.sources.blogs,
+            x: state.sources.x,
+            papers: state.sources.papers
+          };
+          await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
+            owner: 'Plutoxx28',
+            repo: 'ai-daily-brief',
+            path: 'sources.json',
+            message: 'chore: sync sources.json (' + (note || 'web') + ')',
+            content: encodeUtf8Base64(JSON.stringify(doc, null, 2) + '\n'),
+            sha: sha
+          });
+          showToast('已自动同步到云端（网页与每日邮件均已生效）', 'success');
+        } catch (err) {
+          showToast('云端同步未成功，请检查凭据是否具备 Contents 读写权限', 'error');
+        } finally {
+          state.syncingCloud = false;
+          renderCloudSyncStatus();
+        }
+      }
+
       function addSource(cat, rawName, extra) {
         let name = (rawName || '').trim();
         if (!name) { showToast('请输入订阅源名称', 'error'); return false; }
@@ -682,19 +781,38 @@
         if (cat === 'blogs' && extra) entry.url = extra.trim();
         if (cat === 'x' && extra) entry.note = extra.trim();
         state.sources[cat].unshift(entry);
-        safeWriteStorage(STORAGE_KEYS.sources, state.sources);
         renderAll();
-        showToast('已添加订阅源：' + name, 'success');
+        if (!state.cloudAuth) showToast('已添加到本机：' + name + '（绑定上方凭据可自动同步云端）', 'success');
+        syncSourcesToCloud('add ' + name);
         return true;
       }
 
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.getAttribute('data-tab'); renderTabs(); }));
+      document.getElementById('form-cloud-sync').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('input-cloud-key');
+        const val = (inp.value || '').trim();
+        if (!val) { showToast('请先粘贴你的仓库读写凭据', 'error'); inp.focus(); return; }
+        state.cloudAuth = val;
+        safeWriteStorage(STORAGE_KEYS.cloudAuth, val);
+        inp.value = '';
+        renderCloudSyncStatus();
+        syncSourcesToCloud('bind');
+      });
+      document.getElementById('btn-clear-cloud-key').addEventListener('click', () => {
+        state.cloudAuth = '';
+        safeWriteStorage(STORAGE_KEYS.cloudAuth, '');
+        document.getElementById('input-cloud-key').value = '';
+        renderCloudSyncStatus();
+        showToast('已解除本机绑定');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.getAttribute('data-tab'); renderTabs(); renderCloudSyncStatus(); }));
       document.getElementById('edition-filter-group').addEventListener('click', e => { const btn = e.target.closest('.edition-btn'); if (!btn) return; state.editionFilter = btn.getAttribute('data-edition'); renderBriefControls(); renderNewsFeed(); });
       document.getElementById('category-filter-group').addEventListener('click', e => { const btn = e.target.closest('.cat-btn'); if (!btn) return; state.categoryFilter = btn.getAttribute('data-cat'); renderBriefControls(); renderNewsFeed(); });
       document.getElementById('search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderNewsFeed(); });
       document.getElementById('toggle-starred').addEventListener('click', () => { state.onlyStarred = !state.onlyStarred; renderBriefControls(); renderNewsFeed(); });
       document.getElementById('toggle-only-enabled').addEventListener('click', () => { state.onlyEnabledSources = !state.onlyEnabledSources; renderBriefControls(); renderNewsFeed(); });
-      document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); });
+      document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); });
       document.getElementById('btn-go-email-quick').addEventListener('click', () => { state.activeTab = 'email'; renderTabs(); });
       document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
 
@@ -716,12 +834,13 @@
       document.getElementById('view-sources').addEventListener('click', e => {
         const btn = e.target.closest('button[data-src-action]'); if (!btn) return;
         const action = btn.getAttribute('data-src-action'), cat = btn.getAttribute('data-src-cat'), id = btn.getAttribute('data-src-id');
-        if (action === 'toggle') { const t = state.sources[cat].find(s => s.id === id); if (t) { t.enabled = !t.enabled; safeWriteStorage(STORAGE_KEYS.sources, state.sources); renderAll(); } }
-        else if (action === 'delete') { const idx = state.sources[cat].findIndex(s => s.id === id); if (idx !== -1) { const r = state.sources[cat].splice(idx, 1)[0]; safeWriteStorage(STORAGE_KEYS.sources, state.sources); renderAll(); showToast('已移除：' + r.name); } }
+        if (action === 'toggle') { const t = state.sources[cat].find(s => s.id === id); if (t) { t.enabled = !t.enabled; renderAll(); syncSourcesToCloud('toggle ' + t.name); } }
+        else if (action === 'delete') { const idx = state.sources[cat].findIndex(s => s.id === id); if (idx !== -1) { const r = state.sources[cat].splice(idx, 1)[0]; renderAll(); if (!state.cloudAuth) showToast('已移除：' + r.name); syncSourcesToCloud('delete ' + r.name); } }
       });
 
-      document.getElementById('btn-reset-sources').addEventListener('click', () => { state.sources = cloneDefaultSources(); safeWriteStorage(STORAGE_KEYS.sources, state.sources); renderAll(); showToast('已恢复默认订阅源', 'success'); });
+      document.getElementById('btn-reset-sources').addEventListener('click', () => { state.sources = cloneDefaultSources(); renderAll(); if (!state.cloudAuth) showToast('已恢复默认订阅源', 'success'); syncSourcesToCloud('reset'); });
       document.getElementById('btn-copy-sync-prompt').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
+      renderCloudSyncStatus();
 
       document.getElementById('form-add-recipient').addEventListener('submit', e => {
         e.preventDefault();
