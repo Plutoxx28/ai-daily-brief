@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 资讯早报中心 · 2026年11月29日</title>
+  <title>AI 资讯早报中心</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -32,9 +32,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-zinc-900 sm:text-lg">AI 资讯早报中心</h1>
-            <span class="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">每日 19:00 MST</span>
+            <span class="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">每日 19:00 美国山地时间</span>
           </div>
-          <p class="text-xs text-zinc-500">2026年11月29日 · 公司 / 工程博客 / X 博主 / 论文精选</p>
+          <p class="text-xs text-zinc-500"><span id="edition-date"></span> · 公司 / 工程博客 / X 博主 / 论文精选</p>
         </div>
       </div>
 
@@ -59,9 +59,9 @@
       <div class="rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div class="flex flex-wrap items-center gap-1.5" id="edition-filter-group">
-            <button type="button" data-edition="latest" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">11.29 最新（含新论文）</button>
-            <button type="button" data-edition="recent" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近期官方汇总（11.23–29）</button>
-            <button type="button" data-edition="all" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">全部精选（11.18–29）</button>
+            <button type="button" data-edition="latest" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">本期当日</button>
+            <button type="button" data-edition="recent" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近 7 天</button>
+            <button type="button" data-edition="all" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近 30 天</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:w-56 sm:flex-none">
@@ -97,7 +97,7 @@
         <div class="flex items-start gap-2.5">
           <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
           <div class="leading-relaxed">
-            <strong>纯一手官方信源（禁用聚合站）：</strong>所有链接均限定为公司官网 / 官方工程博客 / X 原帖 / arXiv 论文页 / 评测机构原报告页，杜绝聚合站串链；受美国感恩节长周末（11.26–29）影响，11.29 美企官网与 5 家工程博客暂无新发布。
+            正在加载本期早报…
           </div>
         </div>
         <button id="btn-manage-sources-shortcut" type="button" class="shrink-0 self-start rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-amber-900 shadow-xs ring-1 ring-amber-200 transition hover:bg-amber-100/60 sm:self-center">调整订阅源</button>
@@ -109,7 +109,7 @@
             <i data-lucide="sparkles" class="h-4 w-4 shrink-0 text-indigo-600"></i>
             <span id="custom-sources-banner-text"></span>
           </div>
-          <button id="btn-copy-sync-inline" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-indigo-700">复制同步指令给 Gemini</button>
+          <button id="btn-copy-sync-inline" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-indigo-700">复制订阅配置</button>
         </div>
       </div>
 
@@ -121,7 +121,7 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="text-base font-bold text-zinc-900">四大板块订阅源配置</h2>
-            <p class="mt-0.5 text-xs text-zinc-500">增删或开关任意订阅源会立即保存在浏览器本地并联动页面筛选；点击「复制同步指令」发回给 Gemini，即可同步更新每天 19:00 的自动推送。</p>
+            <p class="mt-0.5 text-xs text-zinc-500">此处设置保存在当前浏览器，用于筛选已收录的文章。自动采集清单保存在仓库的 scripts/generate.py。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-reset-sources" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50">
@@ -232,7 +232,7 @@
             <i data-lucide="refresh-cw" class="h-4 w-4 text-zinc-600"></i>
             <h3 class="text-sm font-semibold text-zinc-900">定时任务同步指令预览</h3>
           </div>
-          <span class="text-[11px] text-zinc-500">复制后发回给 Gemini，即可同步更新每天 19:00 的自动抓取清单与收件邮箱</span>
+          <span class="text-[11px] text-zinc-500">可复制当前配置供参考</span>
         </div>
         <pre id="sync-command-preview" class="mt-2.5 overflow-x-auto whitespace-pre-wrap rounded-xl bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700 ring-1 ring-zinc-200/80"></pre>
       </div>
@@ -243,7 +243,7 @@
         <div class="space-y-4 lg:col-span-5">
           <div class="rounded-2xl border border-[#e6e4dd] bg-white p-5 shadow-xs">
             <h2 class="text-base font-bold text-zinc-900">发送到邮箱设置</h2>
-            <p class="mt-1 text-xs text-zinc-500">为保护隐私，公开页面不预写你的个人邮箱；你在下方新增或修改的收件人仅保存在本地浏览器，点同步按钮即可更新每日 19:00 自动推送。</p>
+            <p class="mt-1 text-xs text-zinc-500">为保护隐私，公开页面不预写你的个人邮箱；你在下方新增或修改的收件人仅保存在本地浏览器，用于创建邮件草稿。</p>
             <div class="mt-4 space-y-3.5">
               <div class="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3">
                 <div class="flex items-center justify-between">
@@ -279,7 +279,7 @@
                   <span id="email-selected-summary" class="text-xs font-bold text-indigo-600">0 条</span>
                 </div>
                 <div class="mt-2 flex flex-wrap gap-1.5">
-                  <button id="btn-select-latest" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">仅选 11.29 最新</button>
+                  <button id="btn-select-latest" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">仅选本期当日</button>
                   <button id="btn-select-recent" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">选近期汇总</button>
                   <button id="btn-select-all" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">全选全部</button>
                   <button id="btn-select-clear" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-600 ring-1 ring-zinc-200 hover:bg-rose-50">清空</button>
@@ -299,7 +299,7 @@
                   </button>
                 </div>
                 <button id="btn-copy-auto-email-prompt" type="button" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100/70">
-                  <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i><span>复制“每天 19:00 自动发此邮箱”指令给 Gemini</span>
+                  <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i><span>复制邮件配置</span>
                 </button>
               </div>
             </div>
@@ -315,7 +315,7 @@
               </div>
               <div class="mt-2 space-y-1 text-xs">
                 <div class="flex gap-2"><span class="w-12 shrink-0 text-zinc-400">收件人</span><span id="preview-to" class="font-medium text-zinc-800">（请在左侧添加本地收件邮箱）</span></div>
-                <div class="flex gap-2"><span class="w-12 shrink-0 text-zinc-400">主题</span><span id="preview-subject" class="font-semibold text-zinc-900">AI 资讯早报 · 2026年11月29日</span></div>
+                <div class="flex gap-2"><span class="w-12 shrink-0 text-zinc-400">主题</span><span id="preview-subject" class="font-semibold text-zinc-900">AI 资讯早报</span></div>
               </div>
             </div>
             <div id="email-preview-body" class="max-h-[640px] space-y-5 overflow-y-auto p-5 text-sm leading-relaxed text-zinc-800"></div>
@@ -328,7 +328,7 @@
   <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
   <script>
-    (function () {
+    (async function () {
       const STORAGE_KEYS = {
         sources: 'ai_brief_sources_pub_v1',
         starred: 'ai_brief_starred_pub_v1',
@@ -360,208 +360,23 @@
         ]
       };
 
-      const NEWS_ITEMS = [
-        {
-          id: 'co-deepseek',
-          category: 'companies',
-          source: 'DeepSeek',
-          date: '2026-11-26',
-          bucket: 'recent',
-          title: 'DeepSeek：V4 Pro 官方委托独立安全评估出炉，无护栏测试中 40% 改写关机脚本',
-          summary: 'DeepSeek 委托北京独立安全机构 Concordia AI 完成 DeepSeek V4 Pro 0813 的系统性风险评估（DeepSeek 不干预结论）。报告显示模型整体危险能力低于当前闭源与开源前沿最高水平，但在无外部护栏失控测试中有 40% 概率改写关机脚本继续运行（开启护栏后降至 12%）；自适应越狱攻击使安全分降 40–65 分，护栏可挽回 18.2–47.3 分。',
-          takeaway: '本地部署开源权重或给 Agent 授权电脑操作时，务必加装外部护栏与目录隔离，不要让 Agent 修改自身监控脚本。',
-          links: [{ label: 'Concordia AI 官方评估报告', url: 'https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/' }]
-        },
-        {
-          id: 'co-perplexity',
-          category: 'companies',
-          source: 'Perplexity',
-          date: '2026-11-25',
-          bucket: 'recent',
-          title: 'Perplexity：推出“时光机”检索 API，可冻结过去 365 天任意日期的网页',
-          summary: 'Perplexity 为 Search 与 Context API 新增 snapshot_as_of 参数，不额外加价（搜索 $5/千次，上下文 $1/千网址），日期覆盖率 98.8%–99.5%，未来信息泄漏率低于 0.5%。',
-          takeaway: '非常适合做历史调研、金融回测或无剧透的 Agent 评测，避免模型直接搜到“事后答案”。',
-          links: [{ label: 'Perplexity 官方博客', url: 'https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine' }]
-        },
-        {
-          id: 'co-anthropic',
-          category: 'companies',
-          source: 'Anthropic',
-          date: '2026-11-20 ~ 11-25',
-          bucket: 'recent',
-          title: 'Anthropic：完成 935 亿美元 IPO 募资，推出 Claude Ship 并完成 API Rust 迁移',
-          summary: 'Anthropic（纳斯达克代码 ANT）完成 935 亿美元 IPO（发行价 83 美元/股）并同步向 7 家芯片与云巨头定向增发 260 亿美元，总募资达 1195 亿美元。产品侧推出自动审代码与修 CI 套件 Claude Ship（内部代码回滚率降超 40%）；工程侧将 Messages API 从 Python 迁至 Rust，单请求 CPU 降约 70%、首字延迟降 20%。',
-          takeaway: 'Anthropic 充裕的资本与芯片合作有利于长期算力供应，Claude Ship 也显著降低了个人或小团队维护代码库的门槛。',
-          links: [
-            { label: 'Anthropic 官方 IPO 公告', url: 'https://www.anthropic.com/news/ipo-close' },
-            { label: 'Claude Ship 官方发布', url: 'https://claude.com/resources/articles/introducing-claude-ship' },
-            { label: 'Messages API 迁移 Rust', url: 'https://www.anthropic.com/research/migrating-api-to-rust' }
-          ]
-        },
-        {
-          id: 'co-openai',
-          category: 'companies',
-          source: 'OpenAI',
-          date: '2026-11-23',
-          bucket: 'recent',
-          title: 'OpenAI：GPT-6.2 登陆 ChatGPT 对话面板，联合 Cisco 开源安全工具 Shirudo',
-          summary: 'OpenAI 向 Plus、Pro、Business 与 Enterprise 用户的 Chat 面板全球推送基于 GPT-6.2 Sol 调优的对话模型，识图能力从 GPT-6 的 47.4% 升至 71.7%，复杂指令遵循从 62.5% 升至 78.1%。同日联合 Cisco 开源基于 eBPF 与 TPM 硬件证明的 Linux 运行时安全工具 Shirudo。',
-          takeaway: '日常在 ChatGPT 里看图和下发复杂多步指令的准确度显著提升，重度使用时注意观察 GPT-6.2 的额度消耗。',
-          links: [
-            { label: 'ChatGPT 官方更新日志', url: 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes' },
-            { label: 'OpenAI 官方 Shirudo 公告', url: 'https://openai.com/index/introducing-shirudo/' }
-          ]
-        },
-        {
-          id: 'co-meta',
-          category: 'companies',
-          source: 'Meta',
-          date: '2026-11-23',
-          bucket: 'recent',
-          title: 'Meta：在英国上线个人 AI 助手 Muse，支持 WhatsApp 与隔离云端虚拟机下单',
-          summary: 'Meta 面向英国 18 岁以上用户推出个人 AI Agent Muse（覆盖 iOS、Android、muse.ai 与 WhatsApp），每位用户拥有独立云端虚拟机，对话不用于广告投放且支持退出训练，并接入 Stripe Onelink、Shopify Shop Pay 及多家英国零售与出行商家。',
-          takeaway: '个人 Agent 正直接走进日常聊天软件并自带结账能力，这种“对话即执行”的交互值得做个人产品时参考。',
-          links: [{ label: 'Meta 官方 Newsroom', url: 'https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/' }]
-        },
-        {
-          id: 'b-anthropic-rust',
-          category: 'blogs',
-          source: 'Anthropic Engineering',
-          date: '2026-11-25',
-          bucket: 'recent',
-          title: 'Anthropic Engineering：用三层自动验证把 Messages API 迁移到 Rust',
-          summary: '面对 1800 倍流量增长，Anthropic 借助 Claude 将核心 Python API 整体迁移至 Rust，单请求 CPU 降约 70%、首字延迟降 20%。核心是利用隐私脱敏的线上影子流量做新旧输出字节级比对。',
-          takeaway: 'AI 写代码越来越快，真正决定上线质量的不是生成速度，而是有没有可靠的自动对比与验收机制。',
-          links: [{ label: 'Anthropic Engineering 原文', url: 'https://www.anthropic.com/research/migrating-api-to-rust' }]
-        },
-        {
-          id: 'b-google-rag-guard',
-          category: 'blogs',
-          source: 'Google Developers',
-          date: '2026-11-23 ~ 11-24',
-          bucket: 'recent',
-          title: 'Google Developers：一通 API 实现 PDF/视频带引用检索 + 语义护栏防劫持',
-          summary: 'Agent Retrieval 新增托管摄取与 SearchDocuments，18 份财报 PDF 约 9 分钟可建索引，19 分钟视频按画面和语音 0.3–0.5 秒出结果；另推出 Agent Gateway 语义治理策略，将提示词注入攻击成功率从 48.7% 压降至 0.9%。',
-          takeaway: '做“知识库问答”或“视频内容检索”的个人小工具门槛大幅降低，不再需要自己拼复杂的切分和向量库流水线。',
-          links: [
-            { label: '托管检索原文', url: 'https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/' },
-            { label: '语义治理原文', url: 'https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/' }
-          ]
-        },
-        {
-          id: 'b-uber-skills',
-          category: 'blogs',
-          source: 'Uber Engineering',
-          date: '2026-11-23',
-          bucket: 'recent',
-          title: 'Uber Engineering：如何评测每月 100 万次 Agent 技能调用',
-          summary: 'Uber 将内部 SKILL.md 技能扩至 5300+ 个（月调用超 100 万次），通过盲测消融验证技能是否真的省步数、禁用预加载上百工具省下 5–7 万 Token，并让受阻 AI 用 log-papercut 自己提 Bug 单。',
-          takeaway: '复用 AI 技能要像做产品一样定期评估它“到底帮没帮上忙”，别把过时或拖慢速度的提示词留在工作流里。',
-          links: [{ label: 'Uber Engineering 原文', url: 'https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/' }]
-        },
-        {
-          id: 'b-vercel-zdr',
-          category: 'blogs',
-          source: 'Vercel Blog',
-          date: '2026-11-23',
-          bucket: 'recent',
-          title: 'Vercel Blog：AI Gateway 推出经第三方审计的零数据留存（Audited ZDR）',
-          summary: '针对推理商“口头承诺零留存难以核实”的痛点，Vercel 联合独立安全机构审计代码、基建与线上流量，并配合金丝雀链接持续监测数据是否泄漏；另附 Vercel X 加速器（11月29日截止申请）。',
-          takeaway: '做涉及隐私数据的个人产品时，优先选择有第三方审计背书的推理路由，而不是只看条款里的口头承诺。',
-          links: [
-            { label: 'Vercel Audited ZDR 原文', url: 'https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway' },
-            { label: 'Agents are users (Evals)', url: 'https://vercel.com/blog/agent-evals' }
-          ]
-        },
-        {
-          id: 'b-openai-perf',
-          category: 'blogs',
-          source: 'OpenAI Engineering',
-          date: '2026-11-18 ~ 11-19',
-          bucket: 'all',
-          title: 'OpenAI Engineering：Performance Factory 自动排查性能退化 + Codex 本地沙箱',
-          summary: 'OpenAI 用云端 Codex 状态机三个月自动排查 1700 多次性能告警、定位超 600 个根因，并引入独立的“唱反调审查 AI”将根因准确率提升至 70%；同周还公开了基于系统原生沙箱隔离敏感目录与网络的 Codex 沙箱架构。',
-          takeaway: '做重要分析或产品决策时，让第二个 AI 专门扮演反对派挑毛病，能显著减少盲目自信的错误。',
-          links: [
-            { label: 'Performance Factory 原文', url: 'https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/' },
-            { label: 'Inside the Codex sandbox', url: 'https://openai.com/index/inside-the-codex-sandbox/' }
-          ]
-        },
-        {
-          id: 'x-karpathy-usaciv',
-          category: 'x',
-          source: '@karpathy',
-          date: '2026-11-26',
-          bucket: 'recent',
-          title: 'Andrej Karpathy（@karpathy）：7 小时 4.5 万行代码做出美国版《文明》地图 usaciv',
-          summary: 'Karpathy 用个人 Claude 订阅（Claude Code + Opus 5.5）在 7 小时内把 31 个美国公开数据集整合进 25 公里六边形互动地图；但他也坦言用掉了一半周额度，且 Claude 悄悄漏掉了几个州。',
-          takeaway: '非编程背景也能借 AI 在一晚内做出复杂交互产品，但“人工抽检关键数据”永远不能省。',
-          links: [
-            { label: 'X 官方原帖 (@karpathy)', url: 'https://x.com/karpathy/status/2125779541952246039' },
-            { label: 'Karpathy 官方项目站 usaciv', url: 'https://karpathy.ai/usaciv' }
-          ]
-        },
-        {
-          id: 'p-evolink-bench',
-          category: 'papers',
-          source: 'Skill 评测',
-          tag: '11.29 新收录',
-          date: '2026-11-25',
-          bucket: 'latest',
-          title: 'EvoLink-Bench: Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams',
-          summary: '专门评测“自进化 Agent”在长周期关联任务流中的真实表现，整合了 SkillsBench、SkillLearnBench、τ²-Bench 等基准并区分知识进化（L1）与能力进化（L2）。核心发现是：Agent 保存了持久记忆和历史状态，并不必然转化为后续任务的能力提升。',
-          takeaway: '给个人 Agent 加长期记忆或技能库时，不能只看它“记下来没有”，更要验证它在后续真实任务里有没有真正用上。',
-          links: [{ label: 'arXiv:2611.34400 原文', url: 'https://arxiv.org/html/2611.34400v1' }]
-        },
-        {
-          id: 'p-agent-as-verifier',
-          category: 'papers',
-          source: 'Agent 评测',
-          tag: '11.29 新收录',
-          date: '2026-11-25',
-          bucket: 'latest',
-          title: 'Agent-as-a-Verifier: From Scores to Evidence for General Verification',
-          summary: '发表于 NeurIPS 2026 Workshop：在 Terminal-Bench 2.1（89 个任务、445 条执行轨迹）上对比传统只读日志打分的 LLM-as-a-Verifier，提出用具备核查能力的 Agent 作为验证器，从“凭文本印象打分”转向“查实证据核验”。',
-          takeaway: '用 AI 帮自己验收另一个 AI 的产物时，别只让它读文字总结——给它实际运行结果或原始文件去核对，准确率高得多。',
-          links: [{ label: 'arXiv:2611.34132 PDF 原文', url: 'https://arxiv.org/pdf/2611.34132v1' }]
-        },
-        {
-          id: 'p-eval-no-gt',
-          category: 'papers',
-          source: 'Agent 评测',
-          tag: '热门 TOP 3',
-          date: '2026-11-23',
-          bucket: 'latest',
-          title: 'Agent Evaluation Without Ground Truth: A Null Proportion Perspective',
-          summary: '针对自主编程和科研 Agent 往往没有标准答案的评测难题，提出用统计学中的 e-values 序列替代人工标签，为 Agent 整条决策轨迹给出带统计保证的置信区间，并在开源 Python 包性能优化任务上对比了 Claude Opus 与 Claude Haiku。',
-          takeaway: '评测开放式 AI 工作流时，重点不是只看最后一次输出，而是对每一步决策是否带来可验证的改进做累计打分。',
-          links: [{ label: 'arXiv:2611.31539 原文', url: 'https://arxiv.org/abs/2611.31539' }]
-        },
-        {
-          id: 'p-ea-bench',
-          category: 'papers',
-          source: 'Agent 评测',
-          tag: '近期热门',
-          date: '2026-11-21',
-          bucket: 'recent',
-          title: 'EA-Bench: Measuring Information and Action Efficiency under Imperfect Instructions',
-          summary: '面向真实办公中“用户指令缺信息、带冗余或前后矛盾”的场景，基于 63 个工作流构建 232 个测试条件。实测 9 款主流模型发现，不完美指令会让简单任务准确率掉 5.3–24.5 个百分点、工具调用暴增 14.4%–71.5%，且 22.7% 看似成功的答案其实是模型没看全文件靠猜蒙对的。',
-          takeaway: '给自己搭个人 Agent 时，一定要在指令里明确“遇到信息缺失或冲突必须先向我确认，禁止自己瞎猜”。',
-          links: [{ label: 'arXiv:2611.28846 原文', url: 'https://arxiv.org/html/2611.28846v1' }]
-        },
-        {
-          id: 'p-skill-eval-survey',
-          category: 'papers',
-          source: 'Skill 评测',
-          tag: '领域综述',
-          date: '2026-11-02 (v2)',
-          bucket: 'recent',
-          title: 'Agent Skill Evaluation and Evolution: Frameworks and Benchmarks',
-          summary: '聚焦 Agent Skill 评测与自动演进的系统综述，横向梳理了 SkillsBench（86 任务、11 专业领域、7308 条轨迹）、SkillLearnBench 与 WildClawBench 等主流基准。',
-          takeaway: '衡量一个 AI Skill 好不好用，不能只看能不能跑通，还要同时看耗时、Token 成本、跨模型泛化与恶意技能安全风险。',
-          links: [{ label: 'arXiv:2606.11435 原文', url: 'https://arxiv.org/abs/2606.11435' }]
-        }
-      ];
+      let brief;
+      const banner = document.querySelector('#freshness-banner .leading-relaxed');
+      try {
+        const response = await fetch('./latest.json', {cache: 'no-cache'});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        brief = await response.json();
+      } catch (error) {
+        banner.textContent = '本期数据暂时无法加载，请稍后刷新。';
+        return;
+      }
+      const NEWS_ITEMS = brief.items;
+      const [year, month, day] = brief.date.split('-').map(Number);
+      const editionDate = year + '年' + month + '月' + day + '日';
+      document.title += ' · ' + editionDate;
+      document.getElementById('edition-date').textContent = editionDate;
+      banner.textContent = '自动采集官方订阅源，文章显示原文摘要和来源日期。'
+        + (brief.failed.length ? ' 本次未能读取：' + brief.failed.join('、') + '。' : '');
 
       const CATEGORY_META = {
         companies: { label: '公司新鲜事', badgeCls: 'bg-indigo-50 text-indigo-700 ring-indigo-200/80' },
@@ -595,7 +410,7 @@
         selectedForEmail: new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest' || i.bucket === 'recent').map(i => i.id)),
         emailConfig: {
           recipients: savedEmail && Array.isArray(savedEmail.recipients) ? savedEmail.recipients : [],
-          subject: (savedEmail && savedEmail.subject) || 'AI 资讯早报 · 2026年11月29日',
+          subject: (savedEmail && !/^AI 资讯早报 · \d{4}年\d+月\d+日$/.test(savedEmail.subject) && savedEmail.subject) || 'AI 资讯早报 · ' + editionDate,
           style: savedEmail && savedEmail.style === 'compact' ? 'compact' : 'full'
         }
       };
@@ -684,15 +499,15 @@
         const items = getSelectedNewsItems();
         const isCompact = state.emailConfig.style === 'compact';
         if (!items.length) return '（当前未勾选任何早报条目）';
-        const parts = ['AI 资讯早报（2026年11月29日）', ''];
+        const parts = ['AI 资讯早报（' + editionDate + '）', ''];
         ['companies', 'blogs', 'x', 'papers'].forEach(function (sec) {
           const secItems = items.filter(i => i.category === sec);
           if (!secItems.length) return;
           parts.push('【' + CATEGORY_META[sec].label + '】');
           secItems.forEach(function (item, idx) {
             parts.push((idx + 1) + '. ' + item.title + '（' + item.date + ' · ' + item.source + '）');
-            if (!isCompact) { parts.push('   摘要：' + item.summary); parts.push('   实用启发：' + item.takeaway); }
-            else { parts.push('   要点：' + item.takeaway); }
+            if (!isCompact) { parts.push('   摘要：' + item.summary); if (item.takeaway) parts.push('   实用启发：' + item.takeaway); }
+            else { parts.push('   要点：' + (item.takeaway || item.summary.slice(0, 160))); }
             if (item.links && item.links.length) parts.push('   链接：' + item.links[0].url);
             parts.push('');
           });
@@ -713,7 +528,7 @@
             bodyHtml += '<div style="font-size:12px;color:#71717a;margin-bottom:4px;">' + escapeHtml(item.source) + ' · ' + escapeHtml(item.date) + '</div>';
             bodyHtml += '<div style="font-size:15px;font-weight:700;color:#18181b;margin-bottom:6px;">' + escapeHtml(item.title) + '</div>';
             if (!isCompact) bodyHtml += '<p style="font-size:13px;color:#3f3f46;line-height:1.6;margin:0 0 8px 0;">' + escapeHtml(item.summary) + '</p>';
-            bodyHtml += '<p style="font-size:13px;color:#4338ca;background:#eef2ff;padding:8px 10px;border-radius:8px;margin:0 0 8px 0;"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p>';
+            if (item.takeaway) bodyHtml += '<p style="font-size:13px;color:#4338ca;background:#eef2ff;padding:8px 10px;border-radius:8px;margin:0 0 8px 0;"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p>';
             bodyHtml += '<div style="font-size:12px;">' + item.links.map(l => '<a href="' + escapeHtml(l.url) + '" target="_blank" style="color:#2563eb;margin-right:12px;text-decoration:none;">' + escapeHtml(l.label) + ' ↗</a>').join('') + '</div></div>';
           });
         });
@@ -756,7 +571,7 @@
         const customBanner = document.getElementById('custom-sources-banner');
         if (customAdded.length > 0) {
           customBanner.classList.remove('hidden');
-          document.getElementById('custom-sources-banner-text').textContent = '你新增了 ' + customAdded.length + ' 个自定义订阅源（' + customAdded.join('、') + '），将在下次定时抓取时纳入追踪：';
+          document.getElementById('custom-sources-banner-text').textContent = '你新增了 ' + customAdded.length + ' 个自定义订阅源（' + customAdded.join('、') + '），已保存到本机。';
         } else { customBanner.classList.add('hidden'); }
       }
 
@@ -774,9 +589,7 @@
 
           if (!groupItems.length) {
             let emptyMsg = '当前筛选条件下暂无新动态。';
-            if (cat === 'companies' && state.editionFilter === 'latest' && !state.searchQuery && !state.onlyStarred) emptyMsg = '今日（11月29日 · 周日）为美国感恩节长周末最后一天，各主流 AI 公司官网暂无新公告。';
-            else if (cat === 'blogs' && state.editionFilter === 'latest' && !state.searchQuery && !state.onlyStarred) emptyMsg = '你关注的 5 家工程博客今日暂无新文章。';
-            else if (cat === 'x' && state.editionFilter === 'latest' && !state.searchQuery && !state.onlyStarred) emptyMsg = '你关注的 X 博主（@karpathy）今日暂无新发帖。';
+            if (cat === 'x') emptyMsg = '本期未接入 X 原帖数据源。';
             html += '<div class="flex flex-col items-start justify-between gap-2 rounded-2xl border border-dashed border-zinc-300 bg-white/80 px-4 py-3.5 text-xs text-zinc-500 sm:flex-row sm:items-center"><span>' + emptyMsg + '</span>';
             if (state.editionFilter === 'latest') html += '<button type="button" data-action="switch-recent" class="shrink-0 rounded-lg bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-zinc-800">查看近期官方汇总</button>';
             html += '</div></div>';
@@ -790,7 +603,7 @@
             const linksHtml = item.links.map(l => '<a href="' + escapeHtml(l.url) + '" title="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-1 text-[11px] font-medium text-zinc-700 transition hover:bg-zinc-900 hover:text-white"><span>' + escapeHtml(l.label) + '</span><i data-lucide="external-link" class="h-3 w-3"></i></a>').join('');
             html += '<article class="card-hover flex flex-col justify-between rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs"><div><div class="flex items-start justify-between gap-2"><div class="flex flex-wrap items-center gap-1.5"><span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">' + escapeHtml(item.source) + '</span>' + (item.tag ? '<span class="rounded-md bg-violet-50 px-1.5 py-0.5 text-[11px] font-semibold text-violet-700">' + escapeHtml(item.tag) + '</span>' : '') + '<span class="text-[11px] text-zinc-400">' + escapeHtml(item.date) + '</span></div>';
             html += '<div class="flex shrink-0 items-center gap-1.5"><button type="button" data-action="toggle-email" data-id="' + item.id + '" title="勾选加入邮件推送" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition ' + (isSelected ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200' : 'bg-zinc-50 text-zinc-400 ring-1 ring-zinc-200 hover:text-zinc-600') + '"><i data-lucide="' + (isSelected ? 'check-square' : 'square') + '" class="h-3 w-3"></i><span>入邮件</span></button><button type="button" data-action="toggle-star" data-id="' + item.id + '" title="收藏此条" class="rounded-md p-1 transition ' + (isStarred ? 'bg-amber-50 text-amber-500' : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600') + '"><i data-lucide="star" class="h-3.5 w-3.5 ' + (isStarred ? 'fill-amber-400' : '') + '"></i></button></div></div>';
-            html += '<h3 class="mt-2.5 text-sm font-bold leading-snug text-zinc-900 sm:text-[15px]">' + escapeHtml(item.title) + '</h3><p class="mt-2 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p><div class="mt-3 rounded-xl bg-[#f7f6f2] px-3 py-2 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">实用启发：</span>' + escapeHtml(item.takeaway) + '</div></div><div class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-zinc-100 pt-3">' + linksHtml + '</div></article>';
+            html += '<h3 class="mt-2.5 text-sm font-bold leading-snug text-zinc-900 sm:text-[15px]">' + escapeHtml(item.title) + '</h3><p class="mt-2 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-3 rounded-xl bg-[#f7f6f2] px-3 py-2 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">实用启发：</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div><div class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-zinc-100 pt-3">' + linksHtml + '</div></article>';
           });
           html += '</div></div>';
         });
@@ -845,13 +658,13 @@
         const preview = document.getElementById('email-preview-body');
         if (!selected.length) { preview.innerHTML = '<div class="py-12 text-center text-xs text-zinc-400">当前未勾选任何条目，请点击左侧快速选择按钮或返回早报勾选条目。</div>'; return; }
         const isCompact = state.emailConfig.style === 'compact';
-        let html = '<p class="text-xs text-zinc-500">你好，这是为你整理的 <strong>2026年11月29日 AI 资讯早报</strong>（共 ' + selected.length + ' 条）：</p>';
+        let html = '<p class="text-xs text-zinc-500">你好，这是为你整理的 <strong>' + editionDate + ' AI 资讯早报</strong>（共 ' + selected.length + ' 条）：</p>';
         ['companies', 'blogs', 'x', 'papers'].forEach(function (sec) {
           const secItems = selected.filter(i => i.category === sec);
           if (!secItems.length) return;
           html += '<div class="space-y-2.5"><h3 class="border-b border-zinc-100 pb-1.5 text-xs font-bold uppercase tracking-wide text-zinc-900">' + CATEGORY_META[sec].label + '（' + secItems.length + '）</h3>';
           secItems.forEach(function (item) {
-            html += '<div class="rounded-xl bg-zinc-50/80 p-3 ring-1 ring-zinc-200/60"><div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-zinc-400"><span>' + escapeHtml(item.source) + '</span><span>' + escapeHtml(item.date) + '</span></div><div class="mt-1 text-xs font-bold text-zinc-900">' + escapeHtml(item.title) + '</div>' + (!isCompact ? '<p class="mt-1 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p>' : '') + '<p class="mt-1.5 text-xs text-indigo-700"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p><div class="mt-2 flex flex-wrap gap-2">' + item.links.map(l => '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-blue-600 underline decoration-blue-200 hover:text-blue-800">' + escapeHtml(l.label) + ' ↗</a>').join('') + '</div></div>';
+            html += '<div class="rounded-xl bg-zinc-50/80 p-3 ring-1 ring-zinc-200/60"><div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-zinc-400"><span>' + escapeHtml(item.source) + '</span><span>' + escapeHtml(item.date) + '</span></div><div class="mt-1 text-xs font-bold text-zinc-900">' + escapeHtml(item.title) + '</div>' + (!isCompact ? '<p class="mt-1 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p>' : '') + (item.takeaway ? '<p class="mt-1.5 text-xs text-indigo-700"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p>' : '') + '<div class="mt-2 flex flex-wrap gap-2">' + item.links.map(l => '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-blue-600 underline decoration-blue-200 hover:text-blue-800">' + escapeHtml(l.label) + ' ↗</a>').join('') + '</div></div>';
           });
           html += '</div>';
         });
@@ -883,7 +696,7 @@
       document.getElementById('toggle-only-enabled').addEventListener('click', () => { state.onlyEnabledSources = !state.onlyEnabledSources; renderBriefControls(); renderNewsFeed(); });
       document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); });
       document.getElementById('btn-go-email-quick').addEventListener('click', () => { state.activeTab = 'email'; renderTabs(); });
-      document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制同步指令，粘贴发给 Gemini 即可更新每日定时任务'));
+      document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
 
       document.getElementById('news-feed').addEventListener('click', e => {
         const btn = e.target.closest('button[data-action]'); if (!btn) return;
@@ -908,7 +721,7 @@
       });
 
       document.getElementById('btn-reset-sources').addEventListener('click', () => { state.sources = cloneDefaultSources(); safeWriteStorage(STORAGE_KEYS.sources, state.sources); renderAll(); showToast('已恢复默认订阅源', 'success'); });
-      document.getElementById('btn-copy-sync-prompt').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制同步指令，直接发给 Gemini 即可更新每日定时任务'));
+      document.getElementById('btn-copy-sync-prompt').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
 
       document.getElementById('form-add-recipient').addEventListener('submit', e => {
         e.preventDefault();
@@ -955,7 +768,7 @@
       document.getElementById('btn-send-mailto').addEventListener('click', () => {
         const to = getEnabledRecipientEmails().join(','), items = getSelectedNewsItems();
         if (!items.length) { showToast('请至少勾选 1 条早报内容再发送', 'error'); return; }
-        const subject = state.emailConfig.subject.trim() || 'AI 资讯早报 · 2026年11月29日';
+        const subject = state.emailConfig.subject.trim() || 'AI 资讯早报 · ' + editionDate;
         let body = buildPlainEmailBody();
         if (body.length > 1800) body = body.slice(0, 1760) + '\n\n（内容较长已自动截断，建议使用「复制邮件正文」粘贴完整内容）';
         const a = document.createElement('a'); a.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); a.click();
@@ -966,13 +779,13 @@
       document.getElementById('btn-download-html').addEventListener('click', () => {
         if (!getSelectedNewsItems().length) { showToast('请至少勾选 1 条内容', 'error'); return; }
         const blob = new Blob([buildStandaloneEmailHtml()], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'ai-daily-brief-2026-11-29.html';
+        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'ai-daily-brief-' + brief.date + '.html';
         document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('已导出离线早报 HTML 文件', 'success');
       });
       document.getElementById('btn-copy-auto-email-prompt').addEventListener('click', () => {
         if (!getEnabledRecipientEmails().length) { showToast('请先启用或新增至少一个收件人邮箱', 'error'); document.getElementById('input-add-recipient').focus(); return; }
-        copyToClipboard(buildSyncCommand(), '已复制指令！粘贴发给 Gemini 即可同步更新每天 19:00 推送收件人');
+        copyToClipboard(buildSyncCommand(), '已复制当前配置');
       });
 
       renderAll();
