@@ -6,343 +6,378 @@
   <title>AI 资讯早报中心</title>
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background-color: #f7f6f2;
-      color: #18181b;
+    :root {
+      --ed-bg: #F4F4F2;
+      --ed-bg-soft: #EAEAE6;
+      --ed-bg-ticker: #ECECE8;
+      --ed-bg-note: #F9F6DF;
+      --ed-ink: #111111;
+      --ed-ink-2: #424240;
+      --ed-ink-3: #757570;
+      --ed-ink-4: #9E9E98;
+      --ed-rule: rgba(17, 17, 17, 0.10);
+      --ed-rule-mid: rgba(17, 17, 17, 0.20);
+      --ed-rule-strong: #111111;
+      --ed-yellow: #F4CE2A;
+      --ed-yellow-hover: #E5BF1B;
+      --ed-yellow-soft: rgba(244, 206, 42, 0.36);
+      --ed-yellow-text: #7A5C00;
+      --ed-yellow-on: #111111;
     }
-    .tab-btn[aria-selected="true"] { background-color: #18181b; color: #ffffff; }
-    .tab-btn[aria-selected="false"] { color: #52525b; }
-    .tab-btn[aria-selected="false"]:hover { background-color: #eceae3; color: #18181b; }
-    .card-hover { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
-    .card-hover:hover { border-color: #d4d1c7; box-shadow: 0 6px 20px -8px rgba(24, 24, 27, 0.08); }
-    .toast-enter { animation: toastSlideIn 0.22s ease forwards; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background-color: var(--ed-bg);
+      color: var(--ed-ink);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+    }
+
+    .font-masthead {
+      font-family: "Instrument Serif", "Didot", "Bodoni 72", "Noto Serif SC", "Songti SC", "Georgia", serif;
+    }
+    .font-serif-cn {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "Georgia", serif;
+    }
+    .font-mono-meta {
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerRun 44s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "Georgia", serif;
+      font-size: 3.1rem;
+      line-height: 0.88;
+      padding: 0.24rem 0.5rem 0.16rem 0.44rem;
+      margin-right: 0.48rem;
+      margin-top: 0.12rem;
+      font-weight: 600;
+      background-color: var(--ed-yellow);
+      color: var(--ed-yellow-on);
+    }
+
+    .yellow-stamp {
+      background-color: var(--ed-yellow);
+      color: var(--ed-yellow-on);
+    }
+    .yellow-stamp-btn {
+      background-color: var(--ed-yellow);
+      color: var(--ed-yellow-on);
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+    .yellow-stamp-btn:hover {
+      background-color: var(--ed-yellow-hover);
+    }
+    .yellow-marker {
+      background-image: linear-gradient(transparent 58%, var(--ed-yellow-soft) 58%);
+    }
+
+    .ed-border { border-color: var(--ed-rule); }
+    .ed-border-mid { border-color: var(--ed-rule-mid); }
+    .ed-border-strong { border-color: var(--ed-rule-strong); }
+    .ed-ink { color: var(--ed-ink); }
+    .ed-ink-2 { color: var(--ed-ink-2); }
+    .ed-ink-3 { color: var(--ed-ink-3); }
+    .ed-ink-4 { color: var(--ed-ink-4); }
+    .ed-ytext { color: var(--ed-yellow-text); }
+    .ed-bg-soft { background-color: var(--ed-bg-soft); }
+
+    .toast-enter { animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes toastSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @keyframes pageFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .page-fade { animation: pageFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    ::selection { background-color: rgba(244, 206, 42, 0.45); color: #111111; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.18); border-radius: 99px; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
-  <header class="sticky top-0 z-30 border-b border-[#e6e4dd] bg-[#f7f6f2]/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <img src="./logo.png" alt="AI 资讯早报中心 Logo" class="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm" />
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base font-bold tracking-tight text-zinc-900 sm:text-lg">AI 资讯早报中心</h1>
-            <span class="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">每日北京时间 09:00 自动更新</span>
-          </div>
-          <p class="text-xs text-zinc-500"><span id="edition-date"></span> · 公司 / 工程博客 / X 博主 / 论文精选</p>
-        </div>
+<body class="min-h-screen antialiased">
+
+  <!-- 1. Whisper-Light Ticker Ribbon -->
+  <div id="ticker-bar" class="overflow-hidden border-b ed-border py-2" style="background-color: var(--ed-bg-ticker);">
+    <div id="ticker-inner" class="ticker-track font-mono-meta text-xs tracking-wide ed-ink-3">
+      <span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">BRIEF 09:00</span>正在加载本期官方一手早报…</span>
+    </div>
+  </div>
+
+  <!-- 2. Editorial Masthead & Minimalist Navigation -->
+  <header class="mx-auto max-w-[1160px] px-5 sm:px-10 lg:px-12 pt-6 pb-8">
+    <!-- Top Folio Line -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b ed-border pb-4 text-xs">
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono-meta tracking-wider ed-ink-3">
+        <span class="inline-flex items-center gap-2 ed-ink font-medium">
+          <span class="h-2 w-2 rounded-full" style="background-color: var(--ed-yellow);"></span>
+          <span id="folio-issue">NO. ---</span>
+        </span>
+        <span class="ed-ink-4">/</span>
+        <span id="folio-date-iso">----.--.--</span>
+        <span class="hidden sm:inline ed-ink-4">/</span>
+        <span class="hidden sm:inline">每日北京时间 09:00 自动更新</span>
       </div>
 
-      <nav class="flex items-center gap-1 rounded-xl border border-[#e6e4dd] bg-white p-1 shadow-xs" role="tablist" aria-label="主导航">
-        <button id="tab-brief" type="button" role="tab" aria-selected="true" data-tab="brief" class="tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition sm:text-sm">
-          <i data-lucide="book-open" class="h-3.5 w-3.5"></i><span>今日早报</span>
+      <nav class="flex items-center gap-6 sm:gap-8" role="tablist" aria-label="主导航">
+        <button id="tab-brief" type="button" role="tab" aria-selected="true" data-tab="brief" class="tab-btn cursor-pointer pb-1.5 text-xs transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/40">
+          今日早报
         </button>
-        <button id="tab-sources" type="button" role="tab" aria-selected="false" data-tab="sources" class="tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition sm:text-sm">
-          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i><span>订阅源</span>
-          <span id="badge-sources-count" class="rounded-full bg-zinc-100 px-1.5 py-0.5 text-[11px] font-semibold text-zinc-700">14</span>
-        </button>
-        <button id="tab-email" type="button" role="tab" aria-selected="false" data-tab="email" class="tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition sm:text-sm">
-          <i data-lucide="mail" class="h-3.5 w-3.5"></i><span>邮件推送</span>
-          <span id="badge-email-count" class="rounded-full bg-indigo-100 px-1.5 py-0.5 text-[11px] font-semibold text-indigo-700">0</span>
+        <button id="tab-sources" type="button" role="tab" aria-selected="false" data-tab="sources" class="tab-btn cursor-pointer pb-1.5 text-xs transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/40">
+          订阅源 <span id="badge-sources-count" class="font-mono-meta ed-ink-4 ml-0.5">0</span>
         </button>
       </nav>
     </div>
+
+    <!-- Dramatic Print Masthead (Brief View Only) -->
+    <div id="masthead-hero" class="py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-8">
+        <div class="inline-flex flex-wrap items-center gap-2.5 mb-3.5">
+          <span class="yellow-stamp px-2 py-0.5 font-mono-meta text-xs font-semibold tracking-[0.18em] uppercase">FIRST-PARTY AI</span>
+          <span class="font-mono-meta text-xs tracking-[0.22em] ed-ink-3 uppercase">MORNING DISPATCH</span>
+        </div>
+        <h1 class="font-masthead text-5xl sm:text-[78px] leading-[0.92] tracking-[-0.025em] ed-ink">
+          THE AI DAILY
+        </h1>
+      </div>
+      <div class="lg:col-span-4 lg:text-right space-y-2.5">
+        <div class="font-serif-cn text-3xl sm:text-[34px] tracking-wider ed-ink">
+          <span id="edition-date-cn" class="yellow-marker px-1">AI 资讯早报</span>
+        </div>
+        <p id="masthead-subtitle" class="text-xs leading-[1.85] ed-ink-3">
+          仅收录官方实验室、工程团队与 arXiv 一手原文<br class="hidden sm:inline" />
+          <span class="sm:hidden"> · </span>中文精编并附 Takeaway · 零聚合站转载
+        </p>
+        <p id="failed-sources-note" class="hidden text-xs ed-ytext font-medium"></p>
+      </div>
+    </div>
+
+    <!-- Classic Double Editorial Rule -->
+    <div class="border-t-[1.5px] border-b h-[5px]" style="border-color: var(--ed-rule-strong);"></div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-    <section id="view-brief" class="space-y-5">
-      <div class="rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex flex-wrap items-center gap-1.5" id="edition-filter-group">
-            <button type="button" data-edition="latest" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">本期当日</button>
-            <button type="button" data-edition="recent" class="edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition">近 7 天</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="relative flex-1 sm:w-56 sm:flex-none">
-              <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"></i>
-              <input id="search-input" type="text" placeholder="搜索公司、论文、关键词..." class="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pl-8 pr-3 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none" />
-            </div>
-            <button id="toggle-starred" type="button" class="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50">
-              <i data-lucide="star" class="h-3.5 w-3.5"></i><span>仅看收藏</span>
-            </button>
-            <button id="toggle-only-enabled" type="button" class="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50">
-              <i data-lucide="filter" class="h-3.5 w-3.5"></i><span>仅看已启源</span>
-            </button>
-          </div>
+  <main class="mx-auto max-w-[1160px] px-5 sm:px-10 lg:px-12 pb-24">
+
+    <!-- ==================== VIEW 1: 今日早报 ==================== -->
+    <section id="view-brief" class="page-fade">
+      <!-- Single-Row Editorial Filter & Search Bar -->
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b ed-border pb-5">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2" id="category-filter-group">
+          <button type="button" data-cat="all" class="cat-btn cursor-pointer text-xs transition">全部板块</button>
+          <button type="button" data-cat="companies" class="cat-btn cursor-pointer text-xs transition">公司新鲜事</button>
+          <button type="button" data-cat="blogs" class="cat-btn cursor-pointer text-xs transition">工程博客</button>
+          <button type="button" data-cat="x" class="cat-btn cursor-pointer text-xs transition">X 动态</button>
+          <button type="button" data-cat="papers" class="cat-btn cursor-pointer text-xs transition">论文精选</button>
         </div>
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3">
-          <div class="flex flex-wrap items-center gap-1.5" id="category-filter-group">
-            <button type="button" data-cat="all" class="cat-btn rounded-full px-3 py-1 text-xs font-medium transition">全部板块</button>
-            <button type="button" data-cat="companies" class="cat-btn rounded-full px-3 py-1 text-xs font-medium transition">公司新鲜事</button>
-            <button type="button" data-cat="blogs" class="cat-btn rounded-full px-3 py-1 text-xs font-medium transition">工程博客进展</button>
-            <button type="button" data-cat="x" class="cat-btn rounded-full px-3 py-1 text-xs font-medium transition">X 最新动态</button>
-            <button type="button" data-cat="papers" class="cat-btn rounded-full px-3 py-1 text-xs font-medium transition">论文精选</button>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs">
+          <div class="flex items-center gap-2 font-mono-meta" id="edition-filter-group">
+            <button type="button" data-edition="latest" class="edition-btn cursor-pointer pb-0.5 transition focus:outline-none">当日</button>
+            <span class="ed-ink-4">/</span>
+            <button type="button" data-edition="recent" class="edition-btn cursor-pointer pb-0.5 transition focus:outline-none">近 7 天</button>
           </div>
-          <div class="flex items-center gap-3 text-xs text-zinc-500">
-            <span id="visible-items-stat">共显示 0 条</span>
-            <button id="btn-go-email-quick" type="button" class="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-700">
-              <span>去发邮件</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-            </button>
+          <span class="ed-ink-4 hidden sm:inline">|</span>
+          <div class="relative flex items-center">
+            <svg class="w-3.5 h-3.5 ed-ink-4 mr-1.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" type="text" placeholder="检索关键词..." class="w-36 sm:w-48 bg-transparent border-b ed-border-mid pb-0.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none transition" />
           </div>
         </div>
       </div>
 
-      <div id="freshness-banner" class="flex flex-col gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-xs text-amber-900 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex items-start gap-2.5">
-          <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
-          <div class="leading-relaxed">
-            正在加载本期早报…
-          </div>
+      <!-- Optional Custom Sources Notice (Quiet Swiss Editorial Strip) -->
+      <div id="custom-sources-banner" class="hidden mt-6 flex flex-wrap items-center justify-between gap-3 border-l-[3px] px-5 py-3 text-xs" style="background-color: var(--ed-bg-note); border-color: var(--ed-yellow);">
+        <div class="flex items-center gap-2 ed-ink">
+          <span class="font-mono-meta text-[11px] font-semibold ed-ytext uppercase">CUSTOM</span>
+          <span id="custom-sources-banner-text"></span>
         </div>
-        <button id="btn-manage-sources-shortcut" type="button" class="shrink-0 self-start rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-amber-900 shadow-xs ring-1 ring-amber-200 transition hover:bg-amber-100/60 sm:self-center">调整订阅源</button>
-      </div>
-
-      <div id="custom-sources-banner" class="hidden rounded-2xl border border-indigo-200/80 bg-indigo-50/70 px-4 py-3 text-xs text-indigo-900">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="sparkles" class="h-4 w-4 shrink-0 text-indigo-600"></i>
-            <span id="custom-sources-banner-text"></span>
-          </div>
-          <button id="btn-copy-sync-inline" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-indigo-700">复制订阅配置</button>
+        <div class="flex items-center gap-3">
+          <button id="btn-manage-sources-shortcut" type="button" class="cursor-pointer ed-ink-3 hover:text-[#111111] underline underline-offset-4 transition">管理订阅源</button>
+          <button id="btn-copy-sync-inline" type="button" class="yellow-stamp-btn cursor-pointer px-3 py-1 text-xs font-semibold">复制订阅配置</button>
         </div>
       </div>
 
-      <div id="news-feed" class="space-y-6"></div>
+      <!-- Dynamic Editorial Brief Content -->
+      <div id="news-feed"></div>
     </section>
 
-    <section id="view-sources" class="hidden space-y-5">
-      <div class="rounded-2xl border border-[#e6e4dd] bg-white p-5 shadow-xs space-y-4">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base font-bold text-zinc-900">四大板块订阅源配置</h2>
-              <span id="cloud-sync-badge" class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200">未开启云端同步</span>
+    <!-- ==================== VIEW 2: 订阅源配置 ==================== -->
+    <section id="view-sources" class="hidden page-fade pt-8 space-y-12">
+      <!-- Directory Header & Cloud Sync Strip -->
+      <div class="space-y-6 border-b ed-border pb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 mb-2">
+              <span class="yellow-stamp px-2 py-0.5 font-mono-meta text-xs font-semibold tracking-wider uppercase">DIRECTORY</span>
+              <span id="cloud-sync-badge" class="font-mono-meta text-xs px-2.5 py-0.5 border ed-border ed-bg-soft ed-ink-2">未开启云端同步</span>
             </div>
-            <p class="mt-0.5 text-xs text-zinc-500">开启云端同步后，在页面上增删或启停订阅源会自动保存到仓库 sources.json，网页自动抓取与每日 9:00 邮件推送都会自动同步生效。</p>
+            <h2 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">四大板块一手订阅源配置</h2>
+            <p class="mt-2 text-xs leading-[1.85] ed-ink-3">开启云端同步后，在页面上增删或调整监控状态会自动保存到仓库 sources.json，每日 09:00 自动抓取同步生效。</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-reset-sources" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50">
-              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i><span>恢复默认</span>
-            </button>
-            <button id="btn-copy-sync-prompt" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-800">
-              <i data-lucide="copy" class="h-3.5 w-3.5"></i><span>复制同步指令</span>
-            </button>
+          <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-xs">
+            <button id="btn-reset-sources" type="button" class="cursor-pointer border ed-border-mid px-3.5 py-2 font-medium ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">恢复默认</button>
+            <button id="btn-copy-sync-prompt" type="button" class="yellow-stamp-btn cursor-pointer px-4 py-2 font-semibold">复制同步指令</button>
           </div>
         </div>
-        <form id="form-cloud-sync" class="flex flex-col gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 sm:flex-row sm:items-center">
+
+        <form id="form-cloud-sync" class="flex flex-col gap-3 border ed-border ed-bg-soft px-5 py-4 sm:flex-row sm:items-center">
           <div class="min-w-0 flex-1">
-            <input id="input-cloud-key" type="password" autocomplete="off" placeholder="初次使用请粘贴一次你的仓库读写凭据（仅保存在当前浏览器本地）" class="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none" />
+            <input id="input-cloud-key" type="password" autocomplete="off" placeholder="初次使用请粘贴一次你的仓库读写凭据（仅保存在当前浏览器本地）" class="w-full bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#8E8E88] focus:border-[#111111] focus:outline-none" />
           </div>
-          <div class="flex shrink-0 items-center gap-1.5">
-            <button type="submit" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700">绑定并开启自动同步</button>
-            <button id="btn-clear-cloud-key" type="button" class="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100">解除绑定</button>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="submit" class="cursor-pointer bg-[#111111] text-[#F4F4F2] px-4 py-2 text-xs font-medium hover:opacity-85 transition">绑定并开启自动同步</button>
+            <button id="btn-clear-cloud-key" type="button" class="cursor-pointer border ed-border-mid px-3 py-2 text-xs font-medium ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">解除绑定</button>
           </div>
         </form>
       </div>
 
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div class="flex flex-col rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-          <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="building-2" class="h-4 w-4"></i></span>
-              <div><h3 class="text-sm font-bold text-zinc-900">公司新鲜事</h3><p class="text-[11px] text-zinc-500">每家公司整合为一条完整动态</p></div>
+      <!-- 2x2 Editorial Directory Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-14">
+        <!-- Companies -->
+        <div class="border-t-[1.5px] ed-border-strong pt-5 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <span class="font-mono-meta text-xs ed-ytext font-semibold">01 / COMPANIES</span>
+              <h3 class="font-serif-cn text-xl font-semibold mt-0.5 ed-ink">公司新鲜事</h3>
+              <p class="text-xs ed-ink-3 mt-1">每家公司整合为一条完整官方动态</p>
             </div>
-            <span id="count-companies" class="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">0</span>
+            <span id="count-companies" class="font-mono-meta text-xs ed-ink-3">0/0</span>
           </div>
-          <form id="form-add-companies" class="mt-3 flex gap-1.5">
-            <input id="input-add-companies" type="text" placeholder="输入公司或产品名，如 Cursor" class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-800 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-            <button type="submit" class="shrink-0 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700">添加</button>
+          <form id="form-add-companies" class="mt-2 flex gap-2">
+            <input id="input-add-companies" type="text" placeholder="输入公司或产品名，如 Cursor" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+            <button type="submit" class="yellow-stamp-btn shrink-0 cursor-pointer px-3.5 py-1.5 font-mono-meta text-xs font-semibold">+ 添加</button>
           </form>
-          <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-zinc-400">快速添加：</span>
-            <button type="button" data-quick-cat="companies" data-quick-name="Cursor" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">+ Cursor</button>
-            <button type="button" data-quick-cat="companies" data-quick-name="xAI" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">+ xAI</button>
-            <button type="button" data-quick-cat="companies" data-quick-name="Mistral" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">+ Mistral</button>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="ed-ink-4">快速添加：</span>
+            <button type="button" data-quick-cat="companies" data-quick-name="Cursor" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Cursor</button>
+            <button type="button" data-quick-cat="companies" data-quick-name="xAI" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ xAI</button>
+            <button type="button" data-quick-cat="companies" data-quick-name="Mistral" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Mistral</button>
           </div>
-          <ul id="list-companies" class="mt-3 flex-1 divide-y divide-zinc-100"></ul>
+          <ul id="list-companies" class="mt-5 flex-1 divide-y divide-[#111111]/10"></ul>
         </div>
 
-        <div class="flex flex-col rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-          <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="code-2" class="h-4 w-4"></i></span>
-              <div><h3 class="text-sm font-bold text-zinc-900">工程博客进展</h3><p class="text-[11px] text-zinc-500">严格只展示已关注团队的官方工程博客</p></div>
+        <!-- Engineering Blogs -->
+        <div class="border-t-[1.5px] ed-border-strong pt-5 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <span class="font-mono-meta text-xs ed-ytext font-semibold">02 / ENGINEERING</span>
+              <h3 class="font-serif-cn text-xl font-semibold mt-0.5 ed-ink">工程博客进展</h3>
+              <p class="text-xs ed-ink-3 mt-1">严格只展示已关注团队的官方工程博客</p>
             </div>
-            <span id="count-blogs" class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">0</span>
+            <span id="count-blogs" class="font-mono-meta text-xs ed-ink-3">0/0</span>
           </div>
-          <form id="form-add-blogs" class="mt-3 space-y-1.5">
-            <div class="flex gap-1.5">
-              <input id="input-add-blogs" type="text" placeholder="团队名，如 Cloudflare Blog" class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-800 focus:border-emerald-500 focus:bg-white focus:outline-none" />
-              <button type="submit" class="shrink-0 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-700">添加</button>
+          <form id="form-add-blogs" class="mt-2 space-y-2">
+            <div class="flex gap-2">
+              <input id="input-add-blogs" type="text" placeholder="团队名，如 Cloudflare Blog" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+              <button type="submit" class="yellow-stamp-btn shrink-0 cursor-pointer px-3.5 py-1.5 font-mono-meta text-xs font-semibold">+ 添加</button>
             </div>
-            <input id="input-add-blogs-url" type="url" placeholder="博客网址（可选）" class="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-zinc-700 focus:border-emerald-500 focus:bg-white focus:outline-none" />
+            <input id="input-add-blogs-url" type="url" placeholder="博客网址（可选，如 https://blog.cloudflare.com/）" class="w-full bg-transparent border-b ed-border py-1 text-xs ed-ink-2 placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
           </form>
-          <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-zinc-400">快速添加：</span>
-            <button type="button" data-quick-cat="blogs" data-quick-name="Cloudflare Blog" data-quick-url="https://blog.cloudflare.com/" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700">+ Cloudflare</button>
-            <button type="button" data-quick-cat="blogs" data-quick-name="Stripe Engineering" data-quick-url="https://stripe.com/blog/engineering" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700">+ Stripe</button>
-            <button type="button" data-quick-cat="blogs" data-quick-name="Meta Engineering" data-quick-url="https://engineering.fb.com/" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700">+ Meta Eng</button>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="ed-ink-4">快速添加：</span>
+            <button type="button" data-quick-cat="blogs" data-quick-name="Cloudflare Blog" data-quick-url="https://blog.cloudflare.com/" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Cloudflare</button>
+            <button type="button" data-quick-cat="blogs" data-quick-name="Stripe Engineering" data-quick-url="https://stripe.com/blog/engineering" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Stripe</button>
+            <button type="button" data-quick-cat="blogs" data-quick-name="Meta Engineering" data-quick-url="https://engineering.fb.com/" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Meta Eng</button>
           </div>
-          <ul id="list-blogs" class="mt-3 flex-1 divide-y divide-zinc-100"></ul>
+          <ul id="list-blogs" class="mt-5 flex-1 divide-y divide-[#111111]/10"></ul>
         </div>
 
-        <div class="flex flex-col rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-          <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-50 text-sky-600"><i data-lucide="at-sign" class="h-4 w-4"></i></span>
-              <div><h3 class="text-sm font-bold text-zinc-900">X 博主关注</h3><p class="text-[11px] text-zinc-500">严格只展示已关注博主的最新动态</p></div>
+        <!-- X Feed -->
+        <div class="border-t-[1.5px] ed-border-strong pt-5 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <span class="font-mono-meta text-xs ed-ytext font-semibold">03 / X FEED</span>
+              <h3 class="font-serif-cn text-xl font-semibold mt-0.5 ed-ink">X 博主关注</h3>
+              <p class="text-xs ed-ink-3 mt-1">严格只展示已关注博主的最新动态</p>
             </div>
-            <span id="count-x" class="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700">0</span>
+            <span id="count-x" class="font-mono-meta text-xs ed-ink-3">0/0</span>
           </div>
-          <form id="form-add-x" class="mt-3 space-y-1.5">
-            <div class="flex gap-1.5">
-              <input id="input-add-x" type="text" placeholder="输入 X 用户名，如 @sama 或 ylecun" class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-800 focus:border-sky-500 focus:bg-white focus:outline-none" />
-              <button type="submit" class="shrink-0 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-700">添加</button>
+          <form id="form-add-x" class="mt-2 space-y-2">
+            <div class="flex gap-2">
+              <input id="input-add-x" type="text" placeholder="输入 X 用户名，如 @sama 或 ylecun" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+              <button type="submit" class="yellow-stamp-btn shrink-0 cursor-pointer px-3.5 py-1.5 font-mono-meta text-xs font-semibold">+ 添加</button>
             </div>
-            <input id="input-add-x-note" type="text" placeholder="备注（可选，如 OpenAI CEO / AI 研究员）" class="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-zinc-700 focus:border-sky-500 focus:bg-white focus:outline-none" />
+            <input id="input-add-x-note" type="text" placeholder="备注（可选，如 OpenAI CEO / AI 研究员）" class="w-full bg-transparent border-b ed-border py-1 text-xs ed-ink-2 placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
           </form>
-          <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-zinc-400">快速添加：</span>
-            <button type="button" data-quick-cat="x" data-quick-name="@sama" data-quick-note="Sam Altman (OpenAI)" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700">+ @sama</button>
-            <button type="button" data-quick-cat="x" data-quick-name="@ylecun" data-quick-note="Yann LeCun" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700">+ @ylecun</button>
-            <button type="button" data-quick-cat="x" data-quick-name="@DrJimFan" data-quick-note="Jim Fan (NVIDIA)" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700">+ @DrJimFan</button>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="ed-ink-4">快速添加：</span>
+            <button type="button" data-quick-cat="x" data-quick-name="@sama" data-quick-note="Sam Altman (OpenAI)" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ @sama</button>
+            <button type="button" data-quick-cat="x" data-quick-name="@ylecun" data-quick-note="Yann LeCun" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ @ylecun</button>
+            <button type="button" data-quick-cat="x" data-quick-name="@DrJimFan" data-quick-note="Jim Fan (NVIDIA)" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ @DrJimFan</button>
           </div>
-          <ul id="list-x" class="mt-3 flex-1 divide-y divide-zinc-100"></ul>
+          <ul id="list-x" class="mt-5 flex-1 divide-y divide-[#111111]/10"></ul>
         </div>
 
-        <div class="flex flex-col rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-          <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-50 text-violet-600"><i data-lucide="graduation-cap" class="h-4 w-4"></i></span>
-              <div><h3 class="text-sm font-bold text-zinc-900">论文方向（热门前三）</h3><p class="text-[11px] text-zinc-500">追踪 arXiv 热门 Agent / Skill 评测方向</p></div>
+        <!-- Papers -->
+        <div class="border-t-[1.5px] ed-border-strong pt-5 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <span class="font-mono-meta text-xs ed-ytext font-semibold">04 / ARXIV PAPERS</span>
+              <h3 class="font-serif-cn text-xl font-semibold mt-0.5 ed-ink">论文方向（热门前三）</h3>
+              <p class="text-xs ed-ink-3 mt-1">追踪 arXiv 热门 Agent / Skill 评测方向</p>
             </div>
-            <span id="count-papers" class="rounded-full bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700">0</span>
+            <span id="count-papers" class="font-mono-meta text-xs ed-ink-3">0/0</span>
           </div>
-          <form id="form-add-papers" class="mt-3 flex gap-1.5">
-            <input id="input-add-papers" type="text" placeholder="输入论文方向，如 Multi-Agent 评测" class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-800 focus:border-violet-500 focus:bg-white focus:outline-none" />
-            <button type="submit" class="shrink-0 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-violet-700">添加</button>
+          <form id="form-add-papers" class="mt-2 flex gap-2">
+            <input id="input-add-papers" type="text" placeholder="输入论文方向，如 Multi-Agent 评测" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+            <button type="submit" class="yellow-stamp-btn shrink-0 cursor-pointer px-3.5 py-1.5 font-mono-meta text-xs font-semibold">+ 添加</button>
           </form>
-          <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-zinc-400">快速添加：</span>
-            <button type="button" data-quick-cat="papers" data-quick-name="Multi-Agent 评测" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700">+ Multi-Agent 评测</button>
-            <button type="button" data-quick-cat="papers" data-quick-name="RAG 检索评测" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700">+ RAG 检索评测</button>
-            <button type="button" data-quick-cat="papers" data-quick-name="Prompt 优化" class="quick-add-btn rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] text-zinc-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700">+ Prompt 优化</button>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="ed-ink-4">快速添加：</span>
+            <button type="button" data-quick-cat="papers" data-quick-name="Multi-Agent 评测" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Multi-Agent 评测</button>
+            <button type="button" data-quick-cat="papers" data-quick-name="RAG 检索评测" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ RAG 检索评测</button>
+            <button type="button" data-quick-cat="papers" data-quick-name="Prompt 优化" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Prompt 优化</button>
           </div>
-          <ul id="list-papers" class="mt-3 flex-1 divide-y divide-zinc-100"></ul>
+          <ul id="list-papers" class="mt-5 flex-1 divide-y divide-[#111111]/10"></ul>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="refresh-cw" class="h-4 w-4 text-zinc-600"></i>
-            <h3 class="text-sm font-semibold text-zinc-900">定时任务同步指令预览</h3>
+      <!-- Sync Command Archival Box -->
+      <div class="border-t-[1.5px] ed-border-strong pt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono-meta text-xs ed-ytext font-semibold uppercase">SYNC SPEC</span>
+            <h3 class="font-serif-cn text-lg font-semibold ed-ink">定时任务同步指令预览</h3>
           </div>
-          <span class="text-[11px] text-zinc-500">可复制当前配置供参考</span>
+          <span class="text-xs ed-ink-3">可点击上方「复制同步指令」供参考</span>
         </div>
-        <pre id="sync-command-preview" class="mt-2.5 overflow-x-auto whitespace-pre-wrap rounded-xl bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700 ring-1 ring-zinc-200/80"></pre>
-      </div>
-    </section>
-
-    <section id="view-email" class="hidden space-y-5">
-      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div class="space-y-4 lg:col-span-5">
-          <div class="rounded-2xl border border-[#e6e4dd] bg-white p-5 shadow-xs">
-            <h2 class="text-base font-bold text-zinc-900">发送到邮箱设置</h2>
-            <p class="mt-1 text-xs text-zinc-500">为保护隐私，公开页面不预写你的个人邮箱；你在下方新增或修改的收件人仅保存在本地浏览器，用于创建邮件草稿。</p>
-            <div class="mt-4 space-y-3.5">
-              <div class="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold text-zinc-800">收件人邮箱列表（支持新增 / 修改）</span>
-                  <span id="count-recipients" class="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">0/0</span>
-                </div>
-                <form id="form-add-recipient" class="mt-2.5 space-y-1.5">
-                  <div class="flex gap-1.5">
-                    <input id="input-add-recipient" type="email" placeholder="输入收件邮箱（仅存本地浏览器）" class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-indigo-500 focus:outline-none" />
-                    <button type="submit" class="shrink-0 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700">新增</button>
-                  </div>
-                  <input id="input-add-recipient-note" type="text" placeholder="备注（可选，如 常用邮箱 / 工作邮箱）" class="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] text-zinc-700 focus:border-indigo-500 focus:outline-none" />
-                </form>
-                <ul id="list-recipients" class="mt-2.5 divide-y divide-zinc-200/70"></ul>
-              </div>
-
-              <div>
-                <label for="email-subject" class="block text-xs font-medium text-zinc-700">邮件主题</label>
-                <input id="email-subject" type="text" class="mt-1 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-              </div>
-
-              <div>
-                <span class="block text-xs font-medium text-zinc-700">邮件内容风格</span>
-                <div class="mt-1.5 grid grid-cols-2 gap-2">
-                  <button type="button" id="style-full" data-email-style="full" class="email-style-btn rounded-lg border px-3 py-2 text-xs font-medium transition">完整解读版（含实用启发）</button>
-                  <button type="button" id="style-compact" data-email-style="compact" class="email-style-btn rounded-lg border px-3 py-2 text-xs font-medium transition">1 分钟精简速览版</button>
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200/70">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-medium text-zinc-700">已勾选发送条目</span>
-                  <span id="email-selected-summary" class="text-xs font-bold text-indigo-600">0 条</span>
-                </div>
-                <div class="mt-2 flex flex-wrap gap-1.5">
-                  <button id="btn-select-latest" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">仅选本期当日</button>
-                  <button id="btn-select-recent" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100">选近 7 天全部</button>
-                  <button id="btn-select-clear" type="button" class="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-600 ring-1 ring-zinc-200 hover:bg-rose-50">清空</button>
-                </div>
-              </div>
-
-              <div class="space-y-2 pt-1">
-                <button id="btn-send-mailto" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700">
-                  <i data-lucide="send" class="h-3.5 w-3.5"></i><span>在邮件客户端中打开并发送</span>
-                </button>
-                <div class="grid grid-cols-2 gap-2">
-                  <button id="btn-copy-email-body" type="button" class="flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50">
-                    <i data-lucide="clipboard-copy" class="h-3.5 w-3.5"></i><span>复制邮件正文</span>
-                  </button>
-                  <button id="btn-download-html" type="button" class="flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50">
-                    <i data-lucide="download" class="h-3.5 w-3.5"></i><span>导出早报 HTML</span>
-                  </button>
-                </div>
-                <button id="btn-copy-auto-email-prompt" type="button" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100/70">
-                  <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i><span>复制邮件配置</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-2xl border border-[#e6e4dd] bg-white shadow-xs">
-            <div class="border-b border-zinc-100 bg-zinc-50/80 px-5 py-3.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">邮件实时预览</span>
-                <span id="preview-meta-badge" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-200">完整解读版</span>
-              </div>
-              <div class="mt-2 space-y-1 text-xs">
-                <div class="flex gap-2"><span class="w-12 shrink-0 text-zinc-400">收件人</span><span id="preview-to" class="font-medium text-zinc-800">（请在左侧添加本地收件邮箱）</span></div>
-                <div class="flex gap-2"><span class="w-12 shrink-0 text-zinc-400">主题</span><span id="preview-subject" class="font-semibold text-zinc-900">AI 资讯早报</span></div>
-              </div>
-            </div>
-            <div id="email-preview-body" class="max-h-[640px] space-y-5 overflow-y-auto p-5 text-sm leading-relaxed text-zinc-800"></div>
-          </div>
-        </div>
+        <pre id="sync-command-preview" class="overflow-x-auto whitespace-pre-wrap border ed-border ed-bg-soft p-5 font-mono-meta text-xs leading-[1.85] ed-ink-2"></pre>
       </div>
     </section>
+
+    <!-- Editorial Print Colophon Footer -->
+    <footer class="mt-24 border-t-[1.5px] ed-border-strong pt-6 flex flex-wrap items-center justify-between gap-4 text-xs ed-ink-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-masthead text-lg ed-ink tracking-wide">THE AI DAILY</span>
+        <span class="ed-ink-4">·</span>
+        <span>每日北京时间 09:00 自动精编</span>
+        <span class="ed-ink-4">·</span>
+        <button id="btn-footer-sources" type="button" class="cursor-pointer underline underline-offset-4 hover:text-[#111111] transition">调整订阅源</button>
+      </div>
+      <div class="font-mono-meta tracking-wider ed-ink-4">FIRST-PARTY SOURCES ONLY · ZERO AGGREGATORS</div>
+    </footer>
   </main>
 
-  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+  <div id="toast-container" class="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
 
   <script>
     (async function () {
       const STORAGE_KEYS = {
         sources: 'ai_brief_sources_pub_v1',
-        starred: 'ai_brief_starred_pub_v1',
-        email: 'ai_brief_email_pub_v1',
         cloudAuth: 'ai_brief_octokit_local_v1'
       };
 
@@ -371,30 +406,195 @@
         ]
       };
 
+      const CATEGORY_META = {
+        companies: { label: '公司新鲜事', en: 'COMPANIES' },
+        blogs: { label: '工程博客进展', en: 'ENGINEERING' },
+        x: { label: 'X 最新动态', en: 'X FEED' },
+        papers: { label: '论文精选（Agent / Skill 评测）', en: 'ARXIV PAPERS' }
+      };
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatChineseEditorialDate(month, day) {
+        const cnMonths = ['', '一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+        const cnDigits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+        let cnDay = '';
+        if (day <= 10) cnDay = day === 10 ? '十日' : '初' + cnDigits[day];
+        else if (day < 20) cnDay = '十' + cnDigits[day - 10] + '日';
+        else if (day === 20) cnDay = '二十日';
+        else if (day < 30) cnDay = '廿' + cnDigits[day - 20];
+        else if (day === 30) cnDay = '三十日';
+        else cnDay = '三十一日';
+        return (cnMonths[month] || (month + '月')) + ' · ' + cnDay;
+      }
+
+      function computeDayOfYear(y, m, d) {
+        const start = Date.UTC(y, 0, 0);
+        const cur = Date.UTC(y, m - 1, d);
+        return Math.max(1, Math.floor((cur - start) / 86400000));
+      }
+
+      function hashStr(s) {
+        let h = 0;
+        for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+        return Math.abs(h);
+      }
+
+      /* Deterministic Swiss Cold-Grey × Lemon Yellow Scientific Etching SVGs */
+      function svgLeadEtching(item) {
+        const seed = hashStr((item.source || '') + '|' + (item.id || '')) % 3;
+        const figLabel = 'FIG.01 / ' + escapeHtml((item.source || 'AI').toUpperCase().slice(0, 20)) + ' DISPATCH';
+        const ink = '#111111';
+        const yellow = '#F4CE2A';
+        const yFill = 'rgba(244,206,42,0.30)';
+        const bg = '#F4F4F2';
+        const muted = '#757570';
+
+        if (seed === 1) {
+          // Isometric cellular / prism architecture
+          return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
+            <line x1="190" y1="18" x2="190" y2="234" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
+            <line x1="22" y1="128" x2="358" y2="128" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
+            <polygon points="190,46 272,92 272,164 190,210 108,164 108,92" stroke="${ink}" stroke-width="0.9" stroke-opacity="0.72"/>
+            <polygon points="190,74 246,105 246,151 190,182 134,151 134,105" fill="${yFill}" stroke="${ink}" stroke-width="0.85"/>
+            <line x1="190" y1="46" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
+            <line x1="272" y1="92" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
+            <line x1="108" y1="92" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
+            <line x1="190" y1="210" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+            <circle cx="190" cy="128" r="8" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="272" cy="92" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.1"/>
+            <circle cx="108" cy="164" r="3.5" fill="${ink}"/>
+            <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
+            <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
+            <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
+          </svg>`;
+        }
+        if (seed === 2) {
+          // Harmonic wave interference grid
+          return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
+            <path d="M24 128 Q 107 42, 190 128 T 356 128" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.75"/>
+            <path d="M24 128 Q 107 72, 190 128 T 356 128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
+            <path d="M24 128 Q 107 188, 190 128 T 356 128" stroke="${ink}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+            <circle cx="190" cy="128" r="56" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.4"/>
+            <circle cx="190" cy="128" r="28" fill="${yFill}"/>
+            <circle cx="190" cy="128" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="107" cy="85" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="273" cy="171" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+            <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
+            <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
+            <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
+          </svg>`;
+        }
+        // Orbital meridian sphere (classic edition)
+        return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
+          <line x1="190" y1="18" x2="190" y2="236" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
+          <line x1="22" y1="128" x2="358" y2="128" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
+          <circle cx="190" cy="128" r="32" fill="${yFill}"/>
+          <ellipse cx="190" cy="128" rx="142" ry="52" transform="rotate(-17 190 128)" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.68"/>
+          <ellipse cx="190" cy="128" rx="122" ry="44" transform="rotate(-17 190 128)" stroke="${ink}" stroke-width="0.55" stroke-opacity="0.28"/>
+          <ellipse cx="190" cy="128" rx="142" ry="52" transform="rotate(23 190 128)" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.45"/>
+          <circle cx="190" cy="128" r="88" stroke="${ink}" stroke-width="0.65" stroke-dasharray="3 3" stroke-opacity="0.30"/>
+          <circle cx="190" cy="128" r="46" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.85"/>
+          <ellipse cx="190" cy="128" rx="22" ry="46" stroke="${ink}" stroke-width="0.65" stroke-opacity="0.48"/>
+          <ellipse cx="190" cy="128" rx="46" ry="18" stroke="${ink}" stroke-width="0.65" stroke-opacity="0.48"/>
+          <circle cx="190" cy="128" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+          <circle cx="312" cy="90" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
+          <circle cx="76" cy="172" r="3.5" fill="${ink}"/>
+          <circle cx="250" cy="184" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+          <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
+          <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
+          <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
+        </svg>`;
+      }
+
+      function svgPaperMiniEtching(variant) {
+        const ink = '#111111';
+        const yellow = '#F4CE2A';
+        const yFill = 'rgba(244,206,42,0.34)';
+        const bg = '#F4F4F2';
+        if (variant % 3 === 0) {
+          return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="44" x2="250" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
+            <rect x="28" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
+            <rect x="104" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
+            <rect x="180" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <rect x="192" y="30" width="28" height="28" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
+            <path d="M80 44h24M156 44h24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.7"/>
+            <circle cx="54" cy="44" r="2.5" fill="${ink}"/>
+            <circle cx="130" cy="44" r="2.5" fill="${ink}"/>
+            <circle cx="206" cy="44" r="2.5" fill="${ink}"/>
+          </svg>`;
+        }
+        if (variant % 3 === 1) {
+          return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 68 Q 76 12, 130 44 T 238 22" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.78"/>
+            <path d="M22 68 Q 92 42, 148 56 T 238 42" stroke="${ink}" stroke-width="0.65" stroke-dasharray="3 3" stroke-opacity="0.40"/>
+            <line x1="22" y1="68" x2="238" y2="68" stroke="${ink}" stroke-opacity="0.18"/>
+            <circle cx="22" cy="68" r="2.5" fill="${ink}"/>
+            <circle cx="130" cy="44" r="3" fill="${bg}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="186" cy="46" r="2.5" fill="${ink}"/>
+            <circle cx="238" cy="22" r="10" fill="${yFill}"/>
+            <circle cx="238" cy="22" r="4.5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="130" cy="44" r="34" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.32"/>
+          <circle cx="130" cy="44" r="22" stroke="${ink}" stroke-width="0.7" stroke-dasharray="2 3" stroke-opacity="0.48"/>
+          <circle cx="130" cy="44" r="11" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
+          <line x1="34" y1="44" x2="226" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
+          <line x1="130" y1="6" x2="130" y2="82" stroke="${ink}" stroke-opacity="0.14"/>
+          <circle cx="130" cy="44" r="2.2" fill="${ink}"/>
+          <circle cx="164" cy="44" r="2.5" fill="${ink}"/>
+          <circle cx="108" cy="26" r="2.5" fill="${ink}"/>
+          <circle cx="152" cy="62" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/>
+        </svg>`;
+      }
+
+      function iconArrow(cls) {
+        return '<svg class="' + (cls || 'w-3.5 h-3.5') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+      }
+      function iconStar(filled, cls) {
+        return '<svg class="' + (cls || 'w-3.5 h-3.5') + '" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      }
+      function iconTrash() {
+        return '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+      }
+      function iconPencil() {
+        return '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+      }
+
       let brief;
-      const banner = document.querySelector('#freshness-banner .leading-relaxed');
       try {
-        const response = await fetch('./latest.json', {cache: 'no-cache'});
+        const response = await fetch('./latest.json', { cache: 'no-cache' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         brief = await response.json();
       } catch (error) {
-        banner.textContent = '本期数据暂时无法加载，请稍后刷新。';
+        document.getElementById('ticker-inner').innerHTML = '<span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">NOTICE</span>本期数据暂时无法加载，请稍后刷新。</span>';
+        document.getElementById('news-feed').innerHTML = '<div class="py-24 text-center space-y-2"><div class="font-serif-cn text-xl ed-ink">本期早报数据暂时无法加载</div><p class="text-xs ed-ink-3">请检查网络连接或稍后刷新页面重试。</p></div>';
         return;
       }
-      const NEWS_ITEMS = brief.items;
-      const [year, month, day] = brief.date.split('-').map(Number);
-      const editionDate = year + '年' + month + '月' + day + '日';
-      document.title += ' · ' + editionDate;
-      document.getElementById('edition-date').textContent = editionDate;
-      banner.textContent = '仅收录官方一手信源（官网博客、工程团队与 arXiv），中文精编并附实用启发，零聚合站转载。'
-        + (brief.failed.length ? ' 本次暂未更新：' + brief.failed.join('、') + '。' : '');
 
-      const CATEGORY_META = {
-        companies: { label: '公司新鲜事', badgeCls: 'bg-indigo-50 text-indigo-700 ring-indigo-200/80' },
-        blogs: { label: '工程博客进展', badgeCls: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80' },
-        x: { label: 'X 最新动态', badgeCls: 'bg-sky-50 text-sky-700 ring-sky-200/80' },
-        papers: { label: '论文精选（Agent / Skill 评测）', badgeCls: 'bg-violet-50 text-violet-700 ring-violet-200/80' }
-      };
+      const NEWS_ITEMS = Array.isArray(brief.items) ? brief.items : [];
+      const [year, month, day] = String(brief.date || '2026-12-01').split('-').map(Number);
+      const editionDate = year + '年' + month + '月' + day + '日';
+      const issueNum = String(computeDayOfYear(year, month, day)).padStart(3, '0');
+      const isoDate = year + '.' + String(month).padStart(2, '0') + '.' + String(day).padStart(2, '0');
+
+      document.title = 'THE AI DAILY · ' + editionDate;
+      document.getElementById('folio-issue').textContent = 'NO. ' + issueNum;
+      document.getElementById('folio-date-iso').textContent = isoDate;
+      document.getElementById('edition-date-cn').textContent = formatChineseEditorialDate(month, day);
+
+      if (Array.isArray(brief.failed) && brief.failed.length) {
+        const noteEl = document.getElementById('failed-sources-note');
+        noteEl.textContent = '本次暂未更新：' + brief.failed.join('、');
+        noteEl.classList.remove('hidden');
+      }
 
       function safeReadStorage(key, fallback) {
         try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -412,8 +612,6 @@
       }
 
       const localSources = safeReadStorage(STORAGE_KEYS.sources, null);
-      const savedStarred = safeReadStorage(STORAGE_KEYS.starred, []);
-      const savedEmail = safeReadStorage(STORAGE_KEYS.email, null);
       const savedCloudAuth = safeReadStorage(STORAGE_KEYS.cloudAuth, '');
 
       let remoteSources = null;
@@ -457,30 +655,22 @@
         editionFilter: NEWS_ITEMS.some(i => i.bucket === 'latest') ? 'latest' : 'recent',
         categoryFilter: 'all',
         searchQuery: '',
-        onlyStarred: false,
         onlyEnabledSources: true,
-        editingRecipientId: null,
         cloudAuth: typeof savedCloudAuth === 'string' ? savedCloudAuth : '',
         syncingCloud: false,
-        sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources(),
-        starredIds: new Set(Array.isArray(savedStarred) ? savedStarred : []),
-        selectedForEmail: new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest' || i.bucket === 'recent').map(i => i.id)),
-        emailConfig: {
-          recipients: savedEmail && Array.isArray(savedEmail.recipients) ? savedEmail.recipients : [],
-          subject: (savedEmail && !/^AI 资讯早报 · \d{4}年\d+月\d+日$/.test(savedEmail.subject) && savedEmail.subject) || 'AI 资讯早报 · ' + editionDate,
-          style: savedEmail && savedEmail.style === 'compact' ? 'compact' : 'full'
-        }
+        sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources()
       };
-
-      function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim()); }
-      function getEnabledRecipientEmails() { return state.emailConfig.recipients.filter(r => r.enabled).map(r => r.email); }
 
       function showToast(message, type) {
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');
-        const bg = type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-700' : 'bg-zinc-900';
-        toast.className = 'toast-enter pointer-events-auto flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium text-white shadow-lg ' + bg;
+        const cls = type === 'error'
+          ? 'bg-[#B91C1C] text-white'
+          : type === 'success'
+            ? 'yellow-stamp border border-[#111111]/20 font-semibold'
+            : 'bg-[#111111] text-[#F4F4F2]';
+        toast.className = 'toast-enter pointer-events-auto flex items-center gap-2 px-4 py-2.5 text-xs shadow-lg ' + cls;
         toast.textContent = message;
         container.appendChild(toast);
         setTimeout(function () {
@@ -507,10 +697,6 @@
         } catch (e) { showToast('复制失败，请手动选中复制', 'error'); }
       }
 
-      function escapeHtml(str) {
-        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
-
       function getEnabledSourceNames(cat) {
         return new Set(state.sources[cat].filter(s => s.enabled).map(s => s.name.toLowerCase()));
       }
@@ -529,8 +715,7 @@
           if (!isWithinSevenDays(item.date)) return false;
           if (state.editionFilter === 'latest' && item.bucket !== 'latest') return false;
           if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
-          if (state.onlyStarred && !state.starredIds.has(item.id)) return false;
-          if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(item.source.toLowerCase())) return false;
+          if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(String(item.source || '').toLowerCase())) return false;
           if (q) {
             const hay = (item.title + ' ' + item.summary + ' ' + item.takeaway + ' ' + item.source + ' ' + (item.tag || '')).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
@@ -548,87 +733,54 @@
         const pNames = state.sources.papers.filter(s => s.enabled).map(s => s.name);
         const lines = [
           '请帮我更新每天美国山地时间 18:00 的「AI 资讯早报」定时任务订阅源（只引用官方站，禁用聚合站）：',
-          '1. 公司新鲜事（每家公司整合一条）：' + (cNames.length ? cNames.join('、') : '（暂未启用）'),
-          '2. 工程博客进展（仅追踪以下团队）：' + (bNames.length ? bNames.join('、') : '（暂未启用）'),
-          '3. X 博主关注（仅追踪以下账号）：' + (xNames.length ? xNames.join('、') : '（暂未启用）'),
-          '4. 论文精选（热门前三方向）：' + (pNames.length ? pNames.join('、') : '（暂未启用）')
+          '1. 公司新鲜事（每家公司整合一条）：' + (cNames.length ? cNames.join('、') : '（暂未监控）'),
+          '2. 工程博客进展（仅追踪以下团队）：' + (bNames.length ? bNames.join('、') : '（暂未监控）'),
+          '3. X 博主关注（仅追踪以下账号）：' + (xNames.length ? xNames.join('、') : '（暂未监控）'),
+          '4. 论文精选（热门前三方向）：' + (pNames.length ? pNames.join('、') : '（暂未监控）')
         ];
-        const activeEmails = getEnabledRecipientEmails();
-        if (activeEmails.length) {
-          lines.push('5. 邮件推送收件人：' + activeEmails.join('、') + '（风格：' + (state.emailConfig.style === 'compact' ? '精简速览版' : '完整解读版') + '）');
-        }
         return lines.join('\n');
       }
 
-      function getSelectedNewsItems() { return NEWS_ITEMS.filter(item => state.selectedForEmail.has(item.id)); }
-
-      function buildPlainEmailBody() {
-        const items = getSelectedNewsItems();
-        const isCompact = state.emailConfig.style === 'compact';
-        if (!items.length) return '（当前未勾选任何早报条目）';
-        const parts = ['AI 资讯早报（' + editionDate + '）', ''];
-        ['companies', 'blogs', 'x', 'papers'].forEach(function (sec) {
-          const secItems = items.filter(i => i.category === sec);
-          if (!secItems.length) return;
-          parts.push('【' + CATEGORY_META[sec].label + '】');
-          secItems.forEach(function (item, idx) {
-            parts.push((idx + 1) + '. ' + item.title + '（' + item.date + ' · ' + item.source + '）');
-            if (!isCompact) { parts.push('   摘要：' + item.summary); if (item.takeaway) parts.push('   实用启发：' + item.takeaway); }
-            else { parts.push('   要点：' + (item.takeaway || item.summary.slice(0, 160))); }
-            if (item.links && item.links.length) parts.push('   链接：' + item.links[0].url);
-            parts.push('');
-          });
-        });
-        return parts.join('\n').trim();
-      }
-
-      function buildStandaloneEmailHtml() {
-        const items = getSelectedNewsItems();
-        const isCompact = state.emailConfig.style === 'compact';
-        let bodyHtml = '';
-        ['companies', 'blogs', 'x', 'papers'].forEach(function (sec) {
-          const secItems = items.filter(i => i.category === sec);
-          if (!secItems.length) return;
-          bodyHtml += '<h2 style="font-size:16px;color:#18181b;border-bottom:1px solid #e4e4e7;padding-bottom:6px;margin-top:24px;">' + escapeHtml(CATEGORY_META[sec].label) + '</h2>';
-          secItems.forEach(function (item) {
-            bodyHtml += '<div style="margin:14px 0;padding:12px 14px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;">';
-            bodyHtml += '<div style="font-size:12px;color:#71717a;margin-bottom:4px;">' + escapeHtml(item.source) + ' · ' + escapeHtml(item.date) + '</div>';
-            bodyHtml += '<div style="font-size:15px;font-weight:700;color:#18181b;margin-bottom:6px;">' + escapeHtml(item.title) + '</div>';
-            if (!isCompact) bodyHtml += '<p style="font-size:13px;color:#3f3f46;line-height:1.6;margin:0 0 8px 0;">' + escapeHtml(item.summary) + '</p>';
-            if (item.takeaway) bodyHtml += '<p style="font-size:13px;color:#4338ca;background:#eef2ff;padding:8px 10px;border-radius:8px;margin:0 0 8px 0;"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p>';
-            bodyHtml += '<div style="font-size:12px;">' + item.links.map(l => '<a href="' + escapeHtml(l.url) + '" target="_blank" style="color:#2563eb;margin-right:12px;text-decoration:none;">' + escapeHtml(l.label) + ' ↗</a>').join('') + '</div></div>';
-          });
-        });
-        return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>' + escapeHtml(state.emailConfig.subject) + '</title></head><body style="font-family:-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif;max-width:680px;margin:0 auto;padding:24px;color:#18181b;background:#ffffff;"><h1 style="font-size:20px;margin-bottom:4px;">' + escapeHtml(state.emailConfig.subject) + '</h1><p style="font-size:12px;color:#71717a;margin-top:0;">由 AI 资讯早报中心导出 · 共 ' + items.length + ' 条精选</p>' + bodyHtml + '</body></html>';
+      function renderTicker() {
+        const tickerSource = NEWS_ITEMS.filter(i => i.bucket === 'latest');
+        const list = tickerSource.length ? tickerSource : NEWS_ITEMS.slice(0, 6);
+        if (!list.length) return;
+        const text = list.map(i => '<span class="ed-ink font-medium">' + escapeHtml(i.source) + '</span> — ' + escapeHtml(i.title)).join(' <span class="mx-4 ed-ytext">✦</span> ');
+        const chunk = '<span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">BRIEF 09:00</span>' + text + '</span>';
+        document.getElementById('ticker-inner').innerHTML = chunk + chunk;
       }
 
       function renderHeaderBadges() {
         const totalEnabled = state.sources.companies.filter(s => s.enabled).length + state.sources.blogs.filter(s => s.enabled).length + state.sources.x.filter(s => s.enabled).length + state.sources.papers.filter(s => s.enabled).length;
         document.getElementById('badge-sources-count').textContent = String(totalEnabled);
-        document.getElementById('badge-email-count').textContent = String(state.selectedForEmail.size);
       }
 
       function renderTabs() {
-        ['brief', 'sources', 'email'].forEach(function (tab) {
+        ['brief', 'sources'].forEach(function (tab) {
           const btn = document.getElementById('tab-' + tab);
           const view = document.getElementById('view-' + tab);
           const active = state.activeTab === tab;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.style.borderBottom = active ? '2.5px solid var(--ed-yellow)' : '2.5px solid transparent';
+          btn.style.color = active ? 'var(--ed-ink)' : 'var(--ed-ink-3)';
+          btn.style.fontWeight = active ? '600' : '400';
           view.classList.toggle('hidden', !active);
         });
+        document.getElementById('masthead-hero').classList.toggle('hidden', state.activeTab !== 'brief');
       }
 
       function renderBriefControls() {
         document.querySelectorAll('.edition-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-edition') === state.editionFilter;
-          btn.className = 'edition-btn rounded-lg px-3 py-1.5 text-xs font-medium transition ' + (active ? 'bg-zinc-900 text-white shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/80');
+          btn.style.color = active ? 'var(--ed-ink)' : 'var(--ed-ink-4)';
+          btn.style.fontWeight = active ? '600' : '400';
+          btn.style.borderBottom = active ? '2px solid var(--ed-yellow)' : '2px solid transparent';
         });
+
         document.querySelectorAll('.cat-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-cat') === state.categoryFilter;
-          btn.className = 'cat-btn rounded-full px-3 py-1 text-xs font-medium transition ' + (active ? 'bg-indigo-600 text-white' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/80');
+          btn.className = 'cat-btn cursor-pointer text-xs transition focus:outline-none ' + (active ? 'yellow-stamp px-2.5 py-1 font-semibold' : 'ed-ink-3 hover:text-[#111111] py-1');
         });
-        document.getElementById('toggle-starred').className = 'flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ' + (state.onlyStarred ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50');
-        document.getElementById('toggle-only-enabled').className = 'flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ' + (state.onlyEnabledSources ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50');
 
         const customAdded = []
           .concat(state.sources.companies.filter(s => !s.builtIn && s.enabled).map(s => s.name))
@@ -639,123 +791,194 @@
         if (customAdded.length > 0) {
           customBanner.classList.remove('hidden');
           document.getElementById('custom-sources-banner-text').textContent = '你新增了 ' + customAdded.length + ' 个自定义订阅源（' + customAdded.join('、') + '），已保存到本机。';
-        } else { customBanner.classList.add('hidden'); }
+        } else {
+          customBanner.classList.add('hidden');
+        }
+      }
+
+      function renderLinksInline(links, underlineYellow) {
+        return (links || []).map(function (l) {
+          const style = underlineYellow ? ' style="border-bottom: 2px solid var(--ed-yellow);"' : '';
+          return '<a href="' + escapeHtml(l.url) + '" title="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 text-xs font-semibold ed-ink pb-0.5 hover:opacity-65 transition"' + style + '><span>' + escapeHtml(l.label) + '</span>' + iconArrow('w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5') + '</a>';
+        }).join('');
       }
 
       function renderNewsFeed() {
         const items = getFilteredNews();
-        document.getElementById('visible-items-stat').textContent = '共显示 ' + items.length + ' 条';
         const container = document.getElementById('news-feed');
-        const groupsToShow = state.categoryFilter === 'all' ? ['companies', 'blogs', 'x', 'papers'] : [state.categoryFilter];
+
+        if (!items.length) {
+          let emptyTitle = '当前筛选条件下暂无新动态';
+          let emptySub = '可切换「近 7 天」或清空搜索关键词查看往期内容。';
+          if (state.categoryFilter === 'x' && state.editionFilter === 'latest') {
+            emptyTitle = 'X 关注博主今日暂无新动态';
+            emptySub = 'Andrej Karpathy（@karpathy）等已关注账号当日暂无新帖，可点击下方查看近 7 天动态。';
+          }
+          container.innerHTML = '<div class="py-24 text-center space-y-3"><div class="font-serif-cn text-2xl ed-ink">' + emptyTitle + '</div><p class="text-xs ed-ink-3">' + emptySub + '</p>' + (state.editionFilter === 'latest' ? '<div class="pt-2"><button type="button" data-action="switch-recent" class="yellow-stamp-btn cursor-pointer px-4 py-2 text-xs font-semibold">查看近 7 天动态</button></div>' : '') + '</div>';
+          return;
+        }
+
+        const papers = items.filter(i => i.category === 'papers');
+        const nonPapers = items.filter(i => i.category !== 'papers');
+        const showPapersOnly = state.categoryFilter === 'papers' || (!nonPapers.length && papers.length);
+
+        function pickLeadItem(list) {
+          if (!list.length) return null;
+          const newestDate = list[0].date;
+          const sameDay = list.filter(i => i.date === newestDate);
+          const aiLead = sameDay.find(i => i.is_lead === true);
+          if (aiLead) return aiLead;
+          const catPriority = { companies: 3, blogs: 2, x: 1 };
+          return sameDay.slice().sort(function (a, b) {
+            const catDiff = (catPriority[b.category] || 0) - (catPriority[a.category] || 0);
+            if (catDiff !== 0) return catDiff;
+            const linkDiff = ((b.links && b.links.length) || 0) - ((a.links && a.links.length) || 0);
+            if (linkDiff !== 0) return linkDiff;
+            return String(b.summary || '').length - String(a.summary || '').length;
+          })[0];
+        }
+
+        const lead = showPapersOnly ? null : pickLeadItem(nonPapers);
+        const restNonPapers = lead ? nonPapers.filter(i => i.id !== lead.id) : [];
+        const orderedIndex = (lead ? [lead] : []).concat(restNonPapers).concat(papers);
+
         let html = '';
 
-        groupsToShow.forEach(function (cat) {
-          const groupItems = items.filter(i => i.category === cat);
-          const meta = CATEGORY_META[cat];
-          html += '<div class="space-y-3"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ' + meta.badgeCls + '">' + meta.label + '</span><span class="text-xs text-zinc-400">' + groupItems.length + ' 条</span></div></div>';
+        // 1. LEAD STORY SPREAD
+        if (lead) {
+          html += '<section id="item-' + escapeHtml(lead.id) + '" class="pt-10 pb-16 sm:pt-14 sm:pb-20 scroll-mt-10">';
+          html += '<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">';
 
-          if (!groupItems.length) {
-            let emptyMsg = '当前筛选条件下暂无新动态。';
-            if (cat === 'x') emptyMsg = 'Andrej Karpathy（@karpathy）今日暂无新帖，可点击右侧查看最近一条动态。';
-            html += '<div class="flex flex-col items-start justify-between gap-2 rounded-2xl border border-dashed border-zinc-300 bg-white/80 px-4 py-3.5 text-xs text-zinc-500 sm:flex-row sm:items-center"><span>' + emptyMsg + '</span>';
-            if (state.editionFilter === 'latest') html += '<button type="button" data-action="switch-recent" class="shrink-0 rounded-lg bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-zinc-800">查看近 7 天动态</button>';
-            html += '</div></div>';
-            return;
+          // Left 7 cols
+          html += '<div class="lg:col-span-7">';
+          html += '<div class="flex flex-wrap items-center gap-2.5 font-mono-meta text-xs mb-5"><span class="yellow-stamp px-2 py-0.5 font-semibold tracking-wider">LEAD · 头版</span><span class="ed-ink font-semibold">' + escapeHtml(lead.source) + '</span>' + (lead.tag ? '<span class="ed-ink-4">/</span><span class="ed-ytext font-medium">' + escapeHtml(lead.tag) + '</span>' : '') + '<span class="ed-ink-4">/</span><span class="ed-ink-3">' + escapeHtml(lead.date) + '</span></div>';
+
+          html += '<h2 class="font-serif-cn text-2xl sm:text-[34px] font-semibold leading-[1.36] tracking-[-0.01em] ed-ink">' + escapeHtml(lead.title) + '</h2>';
+          html += '<p class="drop-cap mt-6 text-[15px] leading-[1.94] ed-ink-2">' + escapeHtml(lead.summary) + '</p>';
+          if (lead.takeaway) {
+            html += '<div class="mt-8 px-6 py-5" style="background-color: var(--ed-bg-note); border-left: 3.5px solid var(--ed-yellow);"><div class="font-mono-meta text-xs tracking-[0.18em] ed-ytext uppercase font-semibold mb-1.5">TAKEAWAY</div><p class="text-[14px] leading-[1.86] ed-ink">' + escapeHtml(lead.takeaway) + '</p></div>';
           }
+          html += '<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(lead.links, true) + '</div>';
+          html += '</div>';
 
-          html += '<div class="grid grid-cols-1 gap-3.5 md:grid-cols-2">';
-          groupItems.forEach(function (item) {
-            const isStarred = state.starredIds.has(item.id);
-            const isSelected = state.selectedForEmail.has(item.id);
-            const linksHtml = item.links.map(l => '<a href="' + escapeHtml(l.url) + '" title="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-1 text-[11px] font-medium text-zinc-700 transition hover:bg-zinc-900 hover:text-white"><span>' + escapeHtml(l.label) + '</span><i data-lucide="external-link" class="h-3 w-3"></i></a>').join('');
-            html += '<article class="card-hover flex flex-col justify-between rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-xs"><div><div class="flex items-start justify-between gap-2"><div class="flex flex-wrap items-center gap-1.5"><span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">' + escapeHtml(item.source) + '</span>' + (item.tag ? '<span class="rounded-md bg-violet-50 px-1.5 py-0.5 text-[11px] font-semibold text-violet-700">' + escapeHtml(item.tag) + '</span>' : '') + '<span class="text-[11px] text-zinc-400">' + escapeHtml(item.date) + '</span></div>';
-            html += '<div class="flex shrink-0 items-center gap-1.5"><button type="button" data-action="toggle-email" data-id="' + item.id + '" title="勾选加入邮件推送" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition ' + (isSelected ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200' : 'bg-zinc-50 text-zinc-400 ring-1 ring-zinc-200 hover:text-zinc-600') + '"><i data-lucide="' + (isSelected ? 'check-square' : 'square') + '" class="h-3 w-3"></i><span>入邮件</span></button><button type="button" data-action="toggle-star" data-id="' + item.id + '" title="收藏此条" class="rounded-md p-1 transition ' + (isStarred ? 'bg-amber-50 text-amber-500' : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600') + '"><i data-lucide="star" class="h-3.5 w-3.5 ' + (isStarred ? 'fill-amber-400' : '') + '"></i></button></div></div>';
-            html += '<h3 class="mt-2.5 text-sm font-bold leading-snug text-zinc-900 sm:text-[15px]">' + escapeHtml(item.title) + '</h3><p class="mt-2 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-3 rounded-xl bg-[#f7f6f2] px-3 py-2 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">实用启发：</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div><div class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-zinc-100 pt-3">' + linksHtml + '</div></article>';
+          // Right 5 cols: Scientific Etching Plate + Clickable Index
+          html += '<div class="lg:col-span-5 space-y-8">';
+          html += '<div class="aspect-[380/270] w-full ed-bg-soft p-3">' + svgLeadEtching(lead) + '</div>';
+          html += '<div class="border-t ed-border-mid pt-5 space-y-3">';
+          html += '<div class="flex items-center justify-between font-mono-meta text-xs tracking-widest ed-ink-3 uppercase"><span>本期导览 · INDEX</span><span>' + String(orderedIndex.length).padStart(2, '0') + ' ITEMS</span></div>';
+          orderedIndex.forEach(function (it, idx) {
+            html += '<a href="#item-' + escapeHtml(it.id) + '" class="group flex items-baseline gap-3 text-xs leading-relaxed py-0.5 hover:opacity-65 transition"><span class="font-mono-meta ed-ytext font-semibold shrink-0">' + String(idx + 1).padStart(2, '0') + '</span><span class="ed-ink font-medium shrink-0">' + escapeHtml(it.source) + '</span><span class="ed-ink-3 truncate flex-1">' + escapeHtml(it.title) + '</span></a>';
           });
           html += '</div></div>';
-        });
+
+          html += '</div></section>';
+        }
+
+        // 2. SECONDARY EDITORIAL SPREAD (Companies / Blogs / X)
+        if (restNonPapers.length) {
+          const secTitle = state.categoryFilter === 'all' ? '行业与工程进展' : (CATEGORY_META[state.categoryFilter] ? CATEGORY_META[state.categoryFilter].label : '行业与工程进展');
+          html += '<section class="border-t-[1.5px] ed-border-strong pt-6 pb-20">';
+          html += '<div class="flex items-baseline justify-between mb-10"><div class="flex items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 01</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">' + escapeHtml(secTitle) + '</h3></div><span class="font-mono-meta text-xs ed-ink-4">' + String(restNonPapers.length).padStart(2, '0') + ' STORIES</span></div>';
+
+          if (restNonPapers.length === 1) {
+            // Balanced full-width asymmetric row so a single story never leaves a blank right half
+            const item = restNonPapers[0];
+            html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">';
+            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn text-xl sm:text-2xl font-semibold leading-[1.42] ed-ink">' + escapeHtml(item.title) + '</h4></div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 lg:border-l ed-border"><p class="text-[14.5px] leading-[1.9] ed-ink-2">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-6 pl-4 py-1 text-[13.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div>';
+            html += '</article>';
+          } else {
+            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-14 md:gap-y-16">';
+            restNonPapers.forEach(function (item, idx) {
+              const isRight = idx % 2 === 1;
+              const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : '';
+              html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 flex flex-col justify-between ' + (isRight ? 'md:pl-12 md:border-l ed-border' : 'md:pr-12') + rowTopRule + '">';
+              html += '<div>';
+              html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
+              html += '<h4 class="font-serif-cn text-xl sm:text-[22px] font-semibold leading-[1.44] ed-ink">' + escapeHtml(item.title) + '</h4>';
+              html += '<p class="mt-4 text-[14.5px] leading-[1.9] ed-ink-2">' + escapeHtml(item.summary) + '</p>';
+              if (item.takeaway) {
+                html += '<div class="mt-6 pl-4 py-1 text-[13.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>';
+              }
+              html += '</div>';
+              html += '<div class="mt-7 pt-4 border-t ed-border flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div>';
+              html += '</article>';
+            });
+            html += '</div>';
+          }
+          html += '</section>';
+        }
+
+        // 3. UNIFIED LIGHT-PAPER ARXIV RESEARCH FOLIO (No Dark Band!)
+        if (papers.length) {
+          html += '<section class="' + (lead ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10') + '">';
+          html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + (lead ? 'SEC 02' : 'ARXIV') + '</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">追踪 arXiv 前沿论文，提炼可落地的工程方法与启发。</p></div>';
+
+          html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
+          papers.forEach(function (p, idx) {
+            const citation = p.tag ? p.tag.split(' · ')[0] : p.date;
+            html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-7 sm:p-9 flex flex-col justify-between">';
+            html += '<div>';
+            html += '<div class="flex items-baseline gap-2.5 mb-5"><span class="font-masthead text-4xl leading-none ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-0.5">' + escapeHtml(citation) + '</div></div></div>';
+            html += '<div class="h-20 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgPaperMiniEtching(idx) + '</div>';
+            html += '<h4 class="font-serif-cn text-[18px] font-semibold leading-[1.48] ed-ink">' + escapeHtml(p.title) + '</h4>';
+            html += '<p class="mt-4 text-[13.5px] leading-[1.88] ed-ink-2">' + escapeHtml(p.summary) + '</p>';
+            if (p.takeaway) {
+              html += '<div class="mt-5 pl-4 py-1 text-[13px] leading-[1.82] ed-ink" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(p.takeaway) + '</div>';
+            }
+            html += '</div>';
+            html += '<div class="mt-7 pt-4 border-t ed-border flex items-center justify-between gap-3 text-xs"><div class="flex flex-wrap gap-3">' + renderLinksInline(p.links, false) + '</div><span class="font-mono-meta ed-ink-4 shrink-0">' + escapeHtml(p.date) + '</span></div>';
+            html += '</article>';
+          });
+          html += '</div></div></section>';
+        }
 
         container.innerHTML = html;
-        if (window.lucide) window.lucide.createIcons();
       }
 
       function renderSources() {
         ['companies', 'blogs', 'x', 'papers'].forEach(function (cat) {
           const list = state.sources[cat];
-          document.getElementById('count-' + cat).textContent = list.filter(s => s.enabled).length + '/' + list.length;
+          document.getElementById('count-' + cat).textContent = list.filter(s => s.enabled).length + ' / ' + list.length + ' TRACKING';
           const ul = document.getElementById('list-' + cat);
-          if (!list.length) { ul.innerHTML = '<li class="py-6 text-center text-xs text-zinc-400">暂无订阅源，请在上方添加</li>'; return; }
+          if (!list.length) {
+            ul.innerHTML = '<li class="py-8 text-center text-xs ed-ink-4">暂无订阅源，请在上方添加</li>';
+            return;
+          }
           ul.innerHTML = list.map(function (src) {
             const subInfo = src.note ? escapeHtml(src.note) : (src.url ? escapeHtml(src.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) : (src.builtIn ? '默认订阅' : '自定义新增'));
-            return '<li class="flex items-center justify-between gap-2 py-2.5"><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><span class="truncate text-xs font-semibold ' + (src.enabled ? 'text-zinc-900' : 'text-zinc-400 line-through') + '">' + escapeHtml(src.name) + '</span>' + (!src.builtIn ? '<span class="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-600">新增</span>' : '') + '</div><p class="truncate text-[11px] text-zinc-400">' + subInfo + '</p></div><div class="flex shrink-0 items-center gap-1.5"><button type="button" data-src-action="toggle" data-src-cat="' + cat + '" data-src-id="' + src.id + '" class="rounded-full px-2.5 py-1 text-[11px] font-medium transition ' + (src.enabled ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100' : 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200') + '">' + (src.enabled ? '已启用' : '已暂停') + '</button><button type="button" data-src-action="delete" data-src-cat="' + cat + '" data-src-id="' + src.id + '" title="删除订阅源" class="rounded-md p-1 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button></div></li>';
+            return '<li class="flex items-center justify-between gap-3 py-3"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="truncate text-xs font-semibold ' + (src.enabled ? 'ed-ink' : 'ed-ink-4 line-through') + '">' + escapeHtml(src.name) + '</span>' + (!src.builtIn ? '<span class="yellow-stamp px-1.5 py-0.5 font-mono-meta text-[10px] font-semibold">NEW</span>' : '') + '</div><p class="truncate font-mono-meta text-[11px] ed-ink-4 mt-0.5">' + subInfo + '</p></div><div class="flex shrink-0 items-center gap-2"><button type="button" data-src-action="toggle" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs px-2.5 py-1 border transition ' + (src.enabled ? 'border-[#111111]/25 ed-ink hover:border-[#111111]' : 'ed-border ed-ink-4 hover:text-[#111111]') + '">' + (src.enabled ? '● 已监控' : '○ 已暂停') + '</button><button type="button" data-src-action="delete" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" title="删除订阅源" class="cursor-pointer p-1 ed-ink-4 hover:text-[#B91C1C] transition">' + iconTrash() + '</button></div></li>';
           }).join('');
         });
         document.getElementById('sync-command-preview').textContent = buildSyncCommand();
-        if (window.lucide) window.lucide.createIcons();
       }
-
-      function renderRecipientsList() {
-        const list = state.emailConfig.recipients;
-        document.getElementById('count-recipients').textContent = list.filter(r => r.enabled).length + '/' + list.length;
-        const ul = document.getElementById('list-recipients');
-        if (!list.length) { ul.innerHTML = '<li class="py-3 text-center text-xs text-zinc-400">暂无本地收件人，请在上方新增（仅存浏览器本地）</li>'; return; }
-        ul.innerHTML = list.map(function (rec) {
-          if (state.editingRecipientId === rec.id) {
-            return '<li class="space-y-1.5 py-2.5"><input type="email" data-edit-email-id="' + rec.id + '" value="' + escapeHtml(rec.email) + '" class="w-full rounded-lg border border-indigo-400 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:outline-none" /><input type="text" data-edit-note-id="' + rec.id + '" value="' + escapeHtml(rec.note || '') + '" placeholder="备注（可选）" class="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] text-zinc-700 focus:border-indigo-400 focus:outline-none" /><div class="flex items-center justify-end gap-1.5"><button type="button" data-rec-action="cancel-edit" data-rec-id="' + rec.id + '" class="rounded-md bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100">取消</button><button type="button" data-rec-action="save-edit" data-rec-id="' + rec.id + '" class="rounded-md bg-indigo-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-indigo-700">保存修改</button></div></li>';
-          }
-          return '<li class="flex items-center justify-between gap-2 py-2"><div class="min-w-0 flex-1"><div class="truncate text-xs font-semibold ' + (rec.enabled ? 'text-zinc-900' : 'text-zinc-400 line-through') + '">' + escapeHtml(rec.email) + '</div>' + (rec.note ? '<div class="truncate text-[11px] text-zinc-400">' + escapeHtml(rec.note) + '</div>' : '') + '</div><div class="flex shrink-0 items-center gap-1"><button type="button" data-rec-action="toggle" data-rec-id="' + rec.id + '" class="rounded-full px-2 py-0.5 text-[11px] font-medium transition ' + (rec.enabled ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100' : 'bg-zinc-200/70 text-zinc-500 hover:bg-zinc-200') + '">' + (rec.enabled ? '启用' : '暂停') + '</button><button type="button" data-rec-action="start-edit" data-rec-id="' + rec.id + '" title="修改邮箱" class="rounded-md p-1 text-zinc-500 transition hover:bg-indigo-50 hover:text-indigo-600"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button><button type="button" data-rec-action="delete" data-rec-id="' + rec.id + '" title="删除邮箱" class="rounded-md p-1 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button></div></li>';
-        }).join('');
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      function renderEmailView() {
-        renderRecipientsList();
-        document.getElementById('email-subject').value = state.emailConfig.subject;
-        document.querySelectorAll('.email-style-btn').forEach(function (btn) {
-          const active = btn.getAttribute('data-email-style') === state.emailConfig.style;
-          btn.className = 'email-style-btn rounded-lg border px-3 py-2 text-xs font-medium transition ' + (active ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50');
-        });
-        const selected = getSelectedNewsItems();
-        const activeEmails = getEnabledRecipientEmails();
-        document.getElementById('email-selected-summary').textContent = selected.length + ' 条';
-        document.getElementById('preview-to').textContent = activeEmails.length ? activeEmails.join(', ') : '（请在左侧添加本地收件邮箱）';
-        document.getElementById('preview-subject').textContent = state.emailConfig.subject.trim() || 'AI 资讯早报';
-        document.getElementById('preview-meta-badge').textContent = state.emailConfig.style === 'compact' ? '1 分钟精简速览版' : '完整解读版';
-
-        const preview = document.getElementById('email-preview-body');
-        if (!selected.length) { preview.innerHTML = '<div class="py-12 text-center text-xs text-zinc-400">当前未勾选任何条目，请点击左侧快速选择按钮或返回早报勾选条目。</div>'; return; }
-        const isCompact = state.emailConfig.style === 'compact';
-        let html = '<p class="text-xs text-zinc-500">你好，这是为你整理的 <strong>' + editionDate + ' AI 资讯早报</strong>（共 ' + selected.length + ' 条）：</p>';
-        ['companies', 'blogs', 'x', 'papers'].forEach(function (sec) {
-          const secItems = selected.filter(i => i.category === sec);
-          if (!secItems.length) return;
-          html += '<div class="space-y-2.5"><h3 class="border-b border-zinc-100 pb-1.5 text-xs font-bold uppercase tracking-wide text-zinc-900">' + CATEGORY_META[sec].label + '（' + secItems.length + '）</h3>';
-          secItems.forEach(function (item) {
-            html += '<div class="rounded-xl bg-zinc-50/80 p-3 ring-1 ring-zinc-200/60"><div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-zinc-400"><span>' + escapeHtml(item.source) + '</span><span>' + escapeHtml(item.date) + '</span></div><div class="mt-1 text-xs font-bold text-zinc-900">' + escapeHtml(item.title) + '</div>' + (!isCompact ? '<p class="mt-1 text-xs leading-relaxed text-zinc-600">' + escapeHtml(item.summary) + '</p>' : '') + (item.takeaway ? '<p class="mt-1.5 text-xs text-indigo-700"><strong>实用启发：</strong>' + escapeHtml(item.takeaway) + '</p>' : '') + '<div class="mt-2 flex flex-wrap gap-2">' + item.links.map(l => '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-blue-600 underline decoration-blue-200 hover:text-blue-800">' + escapeHtml(l.label) + ' ↗</a>').join('') + '</div></div>';
-          });
-          html += '</div>';
-        });
-        preview.innerHTML = html;
-      }
-
-      function renderAll() { renderHeaderBadges(); renderTabs(); renderBriefControls(); renderNewsFeed(); renderSources(); renderEmailView(); }
 
       function renderCloudSyncStatus() {
         const badge = document.getElementById('cloud-sync-badge');
         const inp = document.getElementById('input-cloud-key');
         if (!badge || !inp) return;
         if (state.syncingCloud) {
-          badge.className = 'rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 ring-1 ring-indigo-200';
+          badge.className = 'font-mono-meta text-xs px-2.5 py-0.5 yellow-stamp font-semibold';
           badge.textContent = '正在同步云端…';
         } else if (state.cloudAuth) {
-          badge.className = 'rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200';
-          badge.textContent = '已开启云端自动同步';
+          badge.className = 'font-mono-meta text-xs px-2.5 py-0.5 bg-[#111111] text-[#F4F4F2]';
+          badge.textContent = '● 已开启云端自动同步';
           if (!inp.value) inp.placeholder = '已绑定在本机浏览器（修改订阅源将自动同步至云端与每日邮件）';
         } else {
-          badge.className = 'rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200';
-          badge.textContent = '未开启云端同步';
+          badge.className = 'font-mono-meta text-xs px-2.5 py-0.5 border ed-border ed-bg-soft ed-ink-2';
+          badge.textContent = '○ 未开启云端同步';
           inp.placeholder = '初次使用请粘贴一次你的仓库读写凭据（仅保存在当前浏览器本地）';
         }
+      }
+
+      function renderAll() {
+        renderTicker();
+        renderHeaderBadges();
+        renderTabs();
+        renderBriefControls();
+        renderNewsFeed();
+        renderSources();
+        renderCloudSyncStatus();
       }
 
       function encodeUtf8Base64(str) {
@@ -862,22 +1085,18 @@
         showToast('已解除本机绑定');
       });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.getAttribute('data-tab'); renderTabs(); renderCloudSyncStatus(); }));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.getAttribute('data-tab'); renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
       document.getElementById('edition-filter-group').addEventListener('click', e => { const btn = e.target.closest('.edition-btn'); if (!btn) return; state.editionFilter = btn.getAttribute('data-edition'); renderBriefControls(); renderNewsFeed(); });
       document.getElementById('category-filter-group').addEventListener('click', e => { const btn = e.target.closest('.cat-btn'); if (!btn) return; state.categoryFilter = btn.getAttribute('data-cat'); renderBriefControls(); renderNewsFeed(); });
       document.getElementById('search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderNewsFeed(); });
-      document.getElementById('toggle-starred').addEventListener('click', () => { state.onlyStarred = !state.onlyStarred; renderBriefControls(); renderNewsFeed(); });
-      document.getElementById('toggle-only-enabled').addEventListener('click', () => { state.onlyEnabledSources = !state.onlyEnabledSources; renderBriefControls(); renderNewsFeed(); });
-      document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); });
-      document.getElementById('btn-go-email-quick').addEventListener('click', () => { state.activeTab = 'email'; renderTabs(); });
+      document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.getElementById('btn-footer-sources').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
 
       document.getElementById('news-feed').addEventListener('click', e => {
         const btn = e.target.closest('button[data-action]'); if (!btn) return;
-        const action = btn.getAttribute('data-action'), id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
         if (action === 'switch-recent') { state.editionFilter = 'recent'; renderBriefControls(); renderNewsFeed(); }
-        else if (action === 'toggle-star') { state.starredIds.has(id) ? state.starredIds.delete(id) : state.starredIds.add(id); safeWriteStorage(STORAGE_KEYS.starred, Array.from(state.starredIds)); renderNewsFeed(); }
-        else if (action === 'toggle-email') { state.selectedForEmail.has(id) ? state.selectedForEmail.delete(id) : state.selectedForEmail.add(id); renderHeaderBadges(); renderNewsFeed(); renderEmailView(); }
       });
 
       document.getElementById('form-add-companies').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-companies'); if (addSource('companies', inp.value)) inp.value = ''; });
@@ -896,71 +1115,6 @@
 
       document.getElementById('btn-reset-sources').addEventListener('click', () => { state.sources = cloneDefaultSources(); renderAll(); if (!state.cloudAuth) showToast('已恢复默认订阅源', 'success'); syncSourcesToCloud('reset'); });
       document.getElementById('btn-copy-sync-prompt').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
-      renderCloudSyncStatus();
-
-      document.getElementById('form-add-recipient').addEventListener('submit', e => {
-        e.preventDefault();
-        const emailInp = document.getElementById('input-add-recipient'), noteInp = document.getElementById('input-add-recipient-note');
-        const email = emailInp.value.trim(), note = noteInp.value.trim();
-        if (!isValidEmail(email)) { showToast('请输入有效的邮箱地址', 'error'); emailInp.focus(); return; }
-        if (state.emailConfig.recipients.some(r => r.email.toLowerCase() === email.toLowerCase())) { showToast('该邮箱已在收件人列表中', 'error'); return; }
-        state.emailConfig.recipients.push({ id: 'rec-' + Date.now() + '-' + Math.floor(Math.random() * 1000), email: email, note: note, enabled: true });
-        safeWriteStorage(STORAGE_KEYS.email, state.emailConfig);
-        emailInp.value = ''; noteInp.value = '';
-        renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand();
-        showToast('已新增收件邮箱：' + email, 'success');
-      });
-
-      document.getElementById('list-recipients').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-rec-action]'); if (!btn) return;
-        const action = btn.getAttribute('data-rec-action'), id = btn.getAttribute('data-rec-id');
-        const idx = state.emailConfig.recipients.findIndex(r => r.id === id); if (idx === -1) return;
-        if (action === 'toggle') { state.emailConfig.recipients[idx].enabled = !state.emailConfig.recipients[idx].enabled; safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand(); }
-        else if (action === 'start-edit') { state.editingRecipientId = id; renderRecipientsList(); }
-        else if (action === 'cancel-edit') { state.editingRecipientId = null; renderRecipientsList(); }
-        else if (action === 'save-edit') {
-          const emailEl = document.querySelector('input[data-edit-email-id="' + id + '"]'), noteEl = document.querySelector('input[data-edit-note-id="' + id + '"]');
-          const newEmail = emailEl ? emailEl.value.trim() : '', newNote = noteEl ? noteEl.value.trim() : '';
-          if (!isValidEmail(newEmail)) { showToast('请输入有效的邮箱地址', 'error'); if (emailEl) emailEl.focus(); return; }
-          if (state.emailConfig.recipients.some(r => r.id !== id && r.email.toLowerCase() === newEmail.toLowerCase())) { showToast('列表中已存在相同邮箱', 'error'); return; }
-          state.emailConfig.recipients[idx].email = newEmail; state.emailConfig.recipients[idx].note = newNote; state.editingRecipientId = null;
-          safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand();
-          showToast('已保存邮箱修改：' + newEmail, 'success');
-        } else if (action === 'delete') {
-          const removed = state.emailConfig.recipients.splice(idx, 1)[0]; if (state.editingRecipientId === id) state.editingRecipientId = null;
-          safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand();
-          showToast('已删除收件邮箱：' + removed.email);
-        }
-      });
-
-      document.getElementById('email-subject').addEventListener('input', e => { state.emailConfig.subject = e.target.value; safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); document.getElementById('preview-subject').textContent = state.emailConfig.subject.trim() || 'AI 资讯早报'; });
-      document.querySelectorAll('.email-style-btn').forEach(btn => btn.addEventListener('click', () => { state.emailConfig.style = btn.getAttribute('data-email-style'); safeWriteStorage(STORAGE_KEYS.email, state.emailConfig); renderEmailView(); document.getElementById('sync-command-preview').textContent = buildSyncCommand(); }));
-      document.getElementById('btn-select-latest').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.filter(i => i.bucket === 'latest').map(i => i.id)); renderAll(); showToast('已勾选 ' + editionDate + ' 最新条目'); });
-      document.getElementById('btn-select-recent').addEventListener('click', () => { state.selectedForEmail = new Set(NEWS_ITEMS.filter(i => isWithinSevenDays(i.date)).map(i => i.id)); renderAll(); showToast('已勾选近 7 天全部条目'); });
-      document.getElementById('btn-select-clear').addEventListener('click', () => { state.selectedForEmail.clear(); renderAll(); showToast('已清空勾选'); });
-
-      document.getElementById('btn-send-mailto').addEventListener('click', () => {
-        const to = getEnabledRecipientEmails().join(','), items = getSelectedNewsItems();
-        if (!items.length) { showToast('请至少勾选 1 条早报内容再发送', 'error'); return; }
-        const subject = state.emailConfig.subject.trim() || 'AI 资讯早报 · ' + editionDate;
-        let body = buildPlainEmailBody();
-        if (body.length > 1800) body = body.slice(0, 1760) + '\n\n（内容较长已自动截断，建议使用「复制邮件正文」粘贴完整内容）';
-        const a = document.createElement('a'); a.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); a.click();
-        showToast(to ? '正在调起邮件客户端发往 ' + to : '已调起邮件客户端（请补填收件人）', 'success');
-      });
-
-      document.getElementById('btn-copy-email-body').addEventListener('click', () => { if (!getSelectedNewsItems().length) { showToast('请至少勾选 1 条内容', 'error'); return; } copyToClipboard(buildPlainEmailBody(), '已复制邮件正文，可直接粘贴到 Gmail 发送'); });
-      document.getElementById('btn-download-html').addEventListener('click', () => {
-        if (!getSelectedNewsItems().length) { showToast('请至少勾选 1 条内容', 'error'); return; }
-        const blob = new Blob([buildStandaloneEmailHtml()], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'ai-daily-brief-' + brief.date + '.html';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('已导出离线早报 HTML 文件', 'success');
-      });
-      document.getElementById('btn-copy-auto-email-prompt').addEventListener('click', () => {
-        if (!getEnabledRecipientEmails().length) { showToast('请先启用或新增至少一个收件人邮箱', 'error'); document.getElementById('input-add-recipient').focus(); return; }
-        copyToClipboard(buildSyncCommand(), '已复制当前配置');
-      });
 
       renderAll();
     })();

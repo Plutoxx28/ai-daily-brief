@@ -326,6 +326,36 @@ def extract_json_object(raw_text: str):
     return json.loads(cleaned)
 
 
+def ensure_single_lead(items: list) -> list:
+    """Guarantee at most one non-paper item is flagged is_lead=True and placed first."""
+    cat_rank = {"companies": 3, "blogs": 2, "x": 1, "papers": 0}
+    non_papers = [it for it in items if it.get("category") != "papers"]
+    if not non_papers:
+        for it in items:
+            it.pop("is_lead", None)
+        return items
+
+    flagged = [it for it in non_papers if it.get("is_lead")]
+    if flagged:
+        chosen = max(
+            flagged,
+            key=lambda it: (cat_rank.get(it.get("category", ""), 0), len(it.get("links") or []), len(it.get("summary") or "")),
+        )
+    else:
+        chosen = max(
+            non_papers,
+            key=lambda it: (cat_rank.get(it.get("category", ""), 0), len(it.get("links") or []), len(it.get("summary") or "")),
+        )
+
+    for it in items:
+        if it is chosen:
+            it["is_lead"] = True
+        else:
+            it.pop("is_lead", None)
+
+    return [chosen] + [it for it in items if it is not chosen]
+
+
 def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) -> list:
     from google import genai
     from google.genai import types
@@ -356,7 +386,10 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
 4. 论文精选（category="papers"）：
    - 若论文方向已启用，严格挑选与已启用方向最相关的热门前 3 篇（Top 3）！
    - source 必须使用上方已启用的论文方向名称（如 "Agent 评测" 或 "Skill 评测"）；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
-5. 语言与字段规范：
+5. 头版头条评选（is_lead）：
+   - 综合评估本次所有非论文条目（优先公司新鲜事、其次重磅工程博客，仅在当日无公司/工程进展时考虑 X 动态）的行业影响力、技术突破性与读者实用价值，严格只选出 1 条当天最重磅的新闻标记 `"is_lead": true`（其余条目均为 `false`）。
+   - 同板块内也请按重要程度从高到低排序输出。
+6. 语言与字段规范：
    - title、summary、takeaway 全部使用自然、清晰的简体中文（保留模型名、基准名、CVE 编号等英文专有名词）。
    - summary（80~180 字）：讲清核心发布内容、关键数据指标与机制。
    - takeaway（40~90 字）：给出面向个人学习、日常 AI 工作流或个人产品搭建的具体实用启发。
@@ -370,6 +403,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
       "source": "与上方启用列表完全一致的名称",
       "tag": "仅论文填写如 arXiv:2611.37670 · Top 1，其他留空字符串",
       "date": "YYYY-MM-DD",
+      "is_lead": true,
       "title": "中文标题",
       "summary": "精炼中文摘要（含核心指标）",
       "takeaway": "实用启发",
@@ -452,8 +486,11 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                     }
                     if raw_item.get("tag"):
                         entry["tag"] = raw_item["tag"].strip()
+                    if cat != "papers" and raw_item.get("is_lead") is True:
+                        entry["is_lead"] = True
                     curated.append(entry)
                 if curated:
+                    curated = ensure_single_lead(curated)
                     print(f"Curated {len(curated)} Chinese items via {model} (search={use_search})", flush=True)
                     return curated
                 last_err = f"{model}(search={use_search}): 0 valid items out of {len(raw_items)} raw items"
@@ -646,6 +683,7 @@ def main():
             continue
         if old_item.get("bucket") == "latest" and old_item.get("date") != today_str:
             old_item = dict(old_item, bucket="recent")
+            old_item.pop("is_lead", None)
         merged.append(old_item)
 
     write_outputs({"date": today_str, "failed": failed, "items": merged})

@@ -8,6 +8,7 @@
       "source": "OpenAI",
       "date": "2026-12-01",
       "bucket": "latest",
+      "is_lead": true,
       "title": "OpenAI 与 AWS 在 re:Invent 2026 扩大合作，上线 Bedrock 托管 Agent 并提供 2,500 万美元算力额度",
       "summary": "OpenAI 与 AWS 宣布扩大战略合作：Amazon Bedrock Managed Agents for OpenAI 开启公测，符合条件的 AWS 客户可通过 Daybreak Red 访问 GPT-6 Cyber、通过 Daybreak Blue 访问 GPT-6 Sol 与 GPT-6 Luna，GPT-6.2 Cyber 也将陆续登陆 Bedrock。OpenAI 同步出资最高 2,500 万美元 AWS 额度，为符合条件的关键基础设施与公共服务机构各提供 5 万美元（有效期至 2027 年 3 月 31 日）；双方还打通 AWS Continuum、Daybreak 与 Codex，在打补丁前先结合网络路径与权限验证漏洞可利用性，并启动联合前线部署工程（FDE）项目。",
       "takeaway": "大模型与云平台正从单纯调用 API 转向“托管 Agent + 真实权限验证”的深度融合；自己搭自动化工作流时，也可以优先选支持托管运行与权限边界校验的云端 Agent 方案，减少运维负担。",
