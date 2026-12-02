@@ -63,15 +63,42 @@
     .drop-cap::first-letter {
       float: left;
       font-family: "Noto Serif SC", "Songti SC", "STSong", "Georgia", serif;
-      font-size: 3.1rem;
+      font-size: clamp(2.55rem, 3.1vw, 3.45rem);
       line-height: 0.88;
       padding: 0.24rem 0.5rem 0.16rem 0.44rem;
-      margin-right: 0.48rem;
+      margin-right: 0.5rem;
       margin-top: 0.12rem;
       font-weight: 600;
       background-color: var(--ed-yellow);
       color: var(--ed-yellow-on);
     }
+
+    /* True fluid editorial container: full-bleed on mobile, graceful expansion up to 1640px on ultrawide monitors */
+    .ed-shell {
+      width: 100%;
+      max-width: min(92vw, 1640px);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1.25rem, 3vw, 3rem);
+      padding-right: clamp(1.25rem, 3vw, 3rem);
+    }
+    @media (max-width: 639px) {
+      .ed-shell {
+        max-width: 100%;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+
+    /* Fluid editorial typographic scale */
+    .ed-masthead-title { font-size: clamp(2.85rem, 5.2vw, 6.25rem); line-height: 0.92; letter-spacing: -0.025em; }
+    .ed-masthead-date  { font-size: clamp(1.65rem, 2.25vw, 2.5rem); }
+    .ed-lead-title     { font-size: clamp(1.5rem, 2.2vw, 2.45rem); line-height: 1.35; letter-spacing: -0.012em; }
+    .ed-lead-body      { font-size: clamp(0.9375rem, 0.95vw, 1.03125rem); line-height: 1.94; }
+    .ed-sec-title      { font-size: clamp(1.2rem, 1.4vw, 1.5rem); line-height: 1.42; }
+    .ed-sec-body       { font-size: clamp(0.9rem, 0.9vw, 0.975rem); line-height: 1.9; }
+    .ed-paper-title    { font-size: clamp(1.08rem, 1.15vw, 1.24rem); line-height: 1.46; }
+    .ed-paper-body     { font-size: clamp(0.84375rem, 0.85vw, 0.9375rem); line-height: 1.88; }
 
     .yellow-stamp {
       background-color: var(--ed-yellow);
@@ -120,7 +147,7 @@
   </div>
 
   <!-- 2. Editorial Masthead & Minimalist Navigation -->
-  <header class="mx-auto max-w-[1160px] px-5 sm:px-10 lg:px-12 pt-6 pb-8">
+  <header class="ed-shell pt-6 pb-8">
     <!-- Top Folio Line -->
     <div class="flex flex-wrap items-center justify-between gap-4 border-b ed-border pb-4 text-xs">
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono-meta tracking-wider ed-ink-3">
@@ -145,18 +172,18 @@
     </div>
 
     <!-- Dramatic Print Masthead (Brief View Only) -->
-    <div id="masthead-hero" class="py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+    <div id="masthead-hero" class="py-8 sm:py-14 xl:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
       <div class="lg:col-span-8">
         <div class="inline-flex flex-wrap items-center gap-2.5 mb-3.5">
           <span class="yellow-stamp px-2 py-0.5 font-mono-meta text-xs font-semibold tracking-[0.18em] uppercase">FIRST-PARTY AI</span>
           <span class="font-mono-meta text-xs tracking-[0.22em] ed-ink-3 uppercase">MORNING DISPATCH</span>
         </div>
-        <h1 class="font-masthead text-5xl sm:text-[78px] leading-[0.92] tracking-[-0.025em] ed-ink">
+        <h1 class="font-masthead ed-masthead-title ed-ink">
           THE AI DAILY
         </h1>
       </div>
       <div class="lg:col-span-4 lg:text-right space-y-2.5">
-        <div class="font-serif-cn text-3xl sm:text-[34px] tracking-wider ed-ink">
+        <div class="font-serif-cn ed-masthead-date tracking-wider ed-ink">
           <span id="edition-date-cn" class="yellow-marker px-1">AI 资讯早报</span>
         </div>
         <p id="masthead-subtitle" class="text-xs leading-[1.85] ed-ink-3">
@@ -171,7 +198,7 @@
     <div class="border-t-[1.5px] border-b h-[5px]" style="border-color: var(--ed-rule-strong);"></div>
   </header>
 
-  <main class="mx-auto max-w-[1160px] px-5 sm:px-10 lg:px-12 pb-24">
+  <main class="ed-shell pb-24">
 
     <!-- ==================== VIEW 1: 今日早报 ==================== -->
     <section id="view-brief" class="page-fade">
@@ -185,16 +212,16 @@
           <button type="button" data-cat="papers" class="cat-btn cursor-pointer text-xs transition">论文精选</button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs">
-          <div class="flex items-center gap-2 font-mono-meta" id="edition-filter-group">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs w-full lg:w-auto justify-between lg:justify-end">
+          <div class="flex items-center gap-2 font-mono-meta shrink-0" id="edition-filter-group">
             <button type="button" data-edition="latest" class="edition-btn cursor-pointer pb-0.5 transition focus:outline-none">当日</button>
             <span class="ed-ink-4">/</span>
             <button type="button" data-edition="recent" class="edition-btn cursor-pointer pb-0.5 transition focus:outline-none">近 7 天</button>
           </div>
           <span class="ed-ink-4 hidden sm:inline">|</span>
-          <div class="relative flex items-center">
+          <div class="relative flex items-center flex-1 min-w-[150px] sm:flex-none">
             <svg class="w-3.5 h-3.5 ed-ink-4 mr-1.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search-input" type="text" placeholder="检索关键词..." class="w-36 sm:w-48 bg-transparent border-b ed-border-mid pb-0.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none transition" />
+            <input id="search-input" type="text" placeholder="检索关键词..." class="w-full sm:w-48 xl:w-64 bg-transparent border-b ed-border-mid pb-0.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none transition" />
           </div>
         </div>
       </div>
@@ -246,7 +273,7 @@
       </div>
 
       <!-- 2x2 Editorial Directory Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 xl:gap-x-20 gap-y-14">
         <!-- Companies -->
         <div class="border-t-[1.5px] ed-border-strong pt-5 flex flex-col">
           <div class="flex items-baseline justify-between mb-4">
@@ -846,24 +873,24 @@
 
         // 1. LEAD STORY SPREAD
         if (lead) {
-          html += '<section id="item-' + escapeHtml(lead.id) + '" class="pt-10 pb-16 sm:pt-14 sm:pb-20 scroll-mt-10">';
-          html += '<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">';
+          html += '<section id="item-' + escapeHtml(lead.id) + '" class="pt-9 pb-14 sm:pt-14 sm:pb-20 xl:pt-16 xl:pb-24 scroll-mt-10">';
+          html += '<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-start">';
 
           // Left 7 cols
           html += '<div class="lg:col-span-7">';
           html += '<div class="flex flex-wrap items-center gap-2.5 font-mono-meta text-xs mb-5"><span class="yellow-stamp px-2 py-0.5 font-semibold tracking-wider">LEAD · 头版</span><span class="ed-ink font-semibold">' + escapeHtml(lead.source) + '</span>' + (lead.tag ? '<span class="ed-ink-4">/</span><span class="ed-ytext font-medium">' + escapeHtml(lead.tag) + '</span>' : '') + '<span class="ed-ink-4">/</span><span class="ed-ink-3">' + escapeHtml(lead.date) + '</span></div>';
 
-          html += '<h2 class="font-serif-cn text-2xl sm:text-[34px] font-semibold leading-[1.36] tracking-[-0.01em] ed-ink">' + escapeHtml(lead.title) + '</h2>';
-          html += '<p class="drop-cap mt-6 text-[15px] leading-[1.94] ed-ink-2">' + escapeHtml(lead.summary) + '</p>';
+          html += '<h2 class="font-serif-cn ed-lead-title font-semibold ed-ink">' + escapeHtml(lead.title) + '</h2>';
+          html += '<p class="drop-cap mt-6 ed-lead-body ed-ink-2">' + escapeHtml(lead.summary) + '</p>';
           if (lead.takeaway) {
-            html += '<div class="mt-8 px-6 py-5" style="background-color: var(--ed-bg-note); border-left: 3.5px solid var(--ed-yellow);"><div class="font-mono-meta text-xs tracking-[0.18em] ed-ytext uppercase font-semibold mb-1.5">TAKEAWAY</div><p class="text-[14px] leading-[1.86] ed-ink">' + escapeHtml(lead.takeaway) + '</p></div>';
+            html += '<div class="mt-8 px-5 sm:px-6 py-5" style="background-color: var(--ed-bg-note); border-left: 3.5px solid var(--ed-yellow);"><div class="font-mono-meta text-xs tracking-[0.18em] ed-ytext uppercase font-semibold mb-1.5">TAKEAWAY</div><p class="text-[14px] xl:text-[15px] leading-[1.86] ed-ink">' + escapeHtml(lead.takeaway) + '</p></div>';
           }
           html += '<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(lead.links, true) + '</div>';
           html += '</div>';
 
           // Right 5 cols: Scientific Etching Plate + Clickable Index
           html += '<div class="lg:col-span-5 space-y-8">';
-          html += '<div class="aspect-[380/270] w-full ed-bg-soft p-3">' + svgLeadEtching(lead) + '</div>';
+          html += '<div class="aspect-[380/270] w-full ed-bg-soft p-3 xl:p-4">' + svgLeadEtching(lead) + '</div>';
           html += '<div class="border-t ed-border-mid pt-5 space-y-3">';
           html += '<div class="flex items-center justify-between font-mono-meta text-xs tracking-widest ed-ink-3 uppercase"><span>本期导览 · INDEX</span><span>' + String(orderedIndex.length).padStart(2, '0') + ' ITEMS</span></div>';
           orderedIndex.forEach(function (it, idx) {
@@ -877,28 +904,28 @@
         // 2. SECONDARY EDITORIAL SPREAD (Companies / Blogs / X)
         if (restNonPapers.length) {
           const secTitle = state.categoryFilter === 'all' ? '行业与工程进展' : (CATEGORY_META[state.categoryFilter] ? CATEGORY_META[state.categoryFilter].label : '行业与工程进展');
-          html += '<section class="border-t-[1.5px] ed-border-strong pt-6 pb-20">';
+          html += '<section class="border-t-[1.5px] ed-border-strong pt-6 pb-20 xl:pb-24">';
           html += '<div class="flex items-baseline justify-between mb-10"><div class="flex items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 01</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">' + escapeHtml(secTitle) + '</h3></div><span class="font-mono-meta text-xs ed-ink-4">' + String(restNonPapers.length).padStart(2, '0') + ' STORIES</span></div>';
 
           if (restNonPapers.length === 1) {
             // Balanced full-width asymmetric row so a single story never leaves a blank right half
             const item = restNonPapers[0];
-            html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">';
-            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn text-xl sm:text-2xl font-semibold leading-[1.42] ed-ink">' + escapeHtml(item.title) + '</h4></div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 lg:border-l ed-border"><p class="text-[14.5px] leading-[1.9] ed-ink-2">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-6 pl-4 py-1 text-[13.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div>';
+            html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
+            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4></div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-6 pl-4 py-1 text-[13.5px] xl:text-[14.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div>';
             html += '</article>';
           } else {
-            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-14 md:gap-y-16">';
+            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
             restNonPapers.forEach(function (item, idx) {
               const isRight = idx % 2 === 1;
-              const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : '';
-              html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 flex flex-col justify-between ' + (isRight ? 'md:pl-12 md:border-l ed-border' : 'md:pr-12') + rowTopRule + '">';
+              const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : (idx === 1 ? ' pt-12 border-t ed-border md:pt-0 md:border-t-0' : '');
+              html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 flex flex-col justify-between ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
               html += '<div>';
               html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
-              html += '<h4 class="font-serif-cn text-xl sm:text-[22px] font-semibold leading-[1.44] ed-ink">' + escapeHtml(item.title) + '</h4>';
-              html += '<p class="mt-4 text-[14.5px] leading-[1.9] ed-ink-2">' + escapeHtml(item.summary) + '</p>';
+              html += '<h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>';
+              html += '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>';
               if (item.takeaway) {
-                html += '<div class="mt-6 pl-4 py-1 text-[13.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>';
+                html += '<div class="mt-6 pl-4 py-1 text-[13.5px] xl:text-[14.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>';
               }
               html += '</div>';
               html += '<div class="mt-7 pt-4 border-t ed-border flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div>';
@@ -917,14 +944,14 @@
           html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
           papers.forEach(function (p, idx) {
             const citation = p.tag ? p.tag.split(' · ')[0] : p.date;
-            html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-7 sm:p-9 flex flex-col justify-between">';
+            html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
             html += '<div>';
-            html += '<div class="flex items-baseline gap-2.5 mb-5"><span class="font-masthead text-4xl leading-none ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-0.5">' + escapeHtml(citation) + '</div></div></div>';
-            html += '<div class="h-20 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgPaperMiniEtching(idx) + '</div>';
-            html += '<h4 class="font-serif-cn text-[18px] font-semibold leading-[1.48] ed-ink">' + escapeHtml(p.title) + '</h4>';
-            html += '<p class="mt-4 text-[13.5px] leading-[1.88] ed-ink-2">' + escapeHtml(p.summary) + '</p>';
+            html += '<div class="flex items-baseline gap-2.5 mb-5"><span class="font-masthead text-4xl xl:text-[42px] leading-none ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-0.5">' + escapeHtml(citation) + '</div></div></div>';
+            html += '<div class="h-20 xl:h-24 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgPaperMiniEtching(idx) + '</div>';
+            html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
+            html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
             if (p.takeaway) {
-              html += '<div class="mt-5 pl-4 py-1 text-[13px] leading-[1.82] ed-ink" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(p.takeaway) + '</div>';
+              html += '<div class="mt-5 pl-4 py-1 text-[13px] xl:text-[14px] leading-[1.82] ed-ink" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(p.takeaway) + '</div>';
             }
             html += '</div>';
             html += '<div class="mt-7 pt-4 border-t ed-border flex items-center justify-between gap-3 text-xs"><div class="flex flex-wrap gap-3">' + renderLinksInline(p.links, false) + '</div><span class="font-mono-meta ed-ink-4 shrink-0">' + escapeHtml(p.date) + '</span></div>';
