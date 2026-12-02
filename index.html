@@ -1222,7 +1222,9 @@
             path: 'sources.json',
             message: 'chore: sync sources.json (' + (note || 'web') + ')',
             content: encodeUtf8Base64(JSON.stringify(doc, null, 2) + '\n'),
-            sha: sha
+            sha: sha,
+            author: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' },
+            committer: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' }
           });
           showToast('已自动同步到云端（网页与每日邮件均已生效）', 'success');
         } catch (err) {
