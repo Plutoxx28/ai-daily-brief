@@ -49,30 +49,6 @@
       font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
     }
 
-    @keyframes tickerRun {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerRun 44s linear infinite;
-    }
-    .ticker-track:hover { animation-play-state: paused; }
-
-    .drop-cap::first-letter {
-      float: left;
-      font-family: "Noto Serif SC", "Songti SC", "STSong", "Georgia", serif;
-      font-size: clamp(2.55rem, 3.1vw, 3.45rem);
-      line-height: 0.88;
-      padding: 0.24rem 0.5rem 0.16rem 0.44rem;
-      margin-right: 0.5rem;
-      margin-top: 0.12rem;
-      font-weight: 600;
-      background-color: var(--ed-yellow);
-      color: var(--ed-yellow-on);
-    }
-
     /* True fluid editorial container: full-bleed on mobile, graceful expansion up to 1640px on ultrawide monitors */
     .ed-shell {
       width: 100%;
@@ -99,6 +75,16 @@
     .ed-sec-body       { font-size: clamp(0.9rem, 0.9vw, 0.975rem); line-height: 1.9; }
     .ed-paper-title    { font-size: clamp(1.08rem, 1.15vw, 1.24rem); line-height: 1.46; }
     .ed-paper-body     { font-size: clamp(0.84375rem, 0.85vw, 0.9375rem); line-height: 1.88; }
+
+    /* Tier A official cover editorial print treatment */
+    .ed-cover-img {
+      filter: grayscale(62%) contrast(1.06);
+      transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ed-fig-frame:hover .ed-cover-img {
+      filter: grayscale(0%) contrast(1.02);
+      transform: scale(1.018);
+    }
 
     .yellow-stamp {
       background-color: var(--ed-yellow);
@@ -139,26 +125,13 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- 1. Whisper-Light Ticker Ribbon -->
-  <div id="ticker-bar" class="overflow-hidden border-b ed-border py-2" style="background-color: var(--ed-bg-ticker);">
-    <div id="ticker-inner" class="ticker-track font-mono-meta text-xs tracking-wide ed-ink-3">
-      <span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">BRIEF 09:00</span>正在加载本期官方一手早报…</span>
-    </div>
-  </div>
-
-  <!-- 2. Editorial Masthead & Minimalist Navigation -->
+  <!-- Editorial Masthead & Minimalist Navigation -->
   <header class="ed-shell pt-6 pb-8">
     <!-- Top Folio Line -->
     <div class="flex flex-wrap items-center justify-between gap-4 border-b ed-border pb-4 text-xs">
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono-meta tracking-wider ed-ink-3">
-        <span class="inline-flex items-center gap-2 ed-ink font-medium">
-          <span class="h-2 w-2 rounded-full" style="background-color: var(--ed-yellow);"></span>
-          <span id="folio-issue">NO. ---</span>
-        </span>
-        <span class="ed-ink-4">/</span>
-        <span id="folio-date-iso">----.--.--</span>
-        <span class="hidden sm:inline ed-ink-4">/</span>
-        <span class="hidden sm:inline">每日北京时间 09:00 自动更新</span>
+      <div class="flex items-center gap-2 font-mono-meta tracking-wider ed-ink-3">
+        <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color: var(--ed-yellow);"></span>
+        <span>每日北京时间 09:00 自动更新</span>
       </div>
 
       <nav class="flex items-center gap-6 sm:gap-8" role="tablist" aria-label="主导航">
@@ -174,19 +147,17 @@
     <!-- Dramatic Print Masthead (Brief View Only) -->
     <div id="masthead-hero" class="py-8 sm:py-14 xl:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
       <div class="lg:col-span-8">
-        <div class="inline-flex flex-wrap items-center gap-2.5 mb-3.5">
-          <span class="yellow-stamp px-2 py-0.5 font-mono-meta text-xs font-semibold tracking-[0.18em] uppercase">FIRST-PARTY AI</span>
-          <span class="font-mono-meta text-xs tracking-[0.22em] ed-ink-3 uppercase">MORNING DISPATCH</span>
-        </div>
+        <div class="font-mono-meta text-xs tracking-[0.22em] ed-ink-3 uppercase mb-3">AI MORNING DISPATCH</div>
         <h1 class="font-masthead ed-masthead-title ed-ink">
           THE AI DAILY
         </h1>
       </div>
-      <div class="lg:col-span-4 lg:text-right space-y-2.5">
-        <div class="font-serif-cn ed-masthead-date tracking-wider ed-ink">
+      <div class="lg:col-span-4 lg:text-right space-y-2">
+        <div id="edition-year" class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3">2026</div>
+        <div class="font-serif-cn ed-masthead-date tracking-wide ed-ink">
           <span id="edition-date-cn" class="yellow-marker px-1">AI 资讯早报</span>
         </div>
-        <p id="masthead-subtitle" class="text-xs leading-[1.85] ed-ink-3">
+        <p id="masthead-subtitle" class="text-xs leading-[1.85] ed-ink-3 pt-0.5">
           仅收录官方实验室、工程团队与 arXiv 一手原文<br class="hidden sm:inline" />
           <span class="sm:hidden"> · </span>中文精编并附 Takeaway · 零聚合站转载
         </p>
@@ -444,23 +415,79 @@
         return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function formatChineseEditorialDate(month, day) {
-        const cnMonths = ['', '一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
-        const cnDigits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-        let cnDay = '';
-        if (day <= 10) cnDay = day === 10 ? '十日' : '初' + cnDigits[day];
-        else if (day < 20) cnDay = '十' + cnDigits[day - 10] + '日';
-        else if (day === 20) cnDay = '二十日';
-        else if (day < 30) cnDay = '廿' + cnDigits[day - 20];
-        else if (day === 30) cnDay = '三十日';
-        else cnDay = '三十一日';
-        return (cnMonths[month] || (month + '月')) + ' · ' + cnDay;
+      function formatSolarDateWithWeekday(y, m, d) {
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        return m + '月' + d + '日 · ' + (weekdays[dow] || '');
       }
 
-      function computeDayOfYear(y, m, d) {
-        const start = Date.UTC(y, 0, 0);
-        const cur = Date.UTC(y, m - 1, d);
-        return Math.max(1, Math.floor((cur - start) / 86400000));
+      const KW_TYPE_RANK = { company: 0, model: 1, product: 2 };
+      const KW_TYPE_LABEL = { company: '公司', model: '模型', product: '产品' };
+
+      function classifyKeywordType(label) {
+        const s = String(label || '').trim();
+        if (/^(OpenAI|AWS|Amazon|Google(?:\s+DeepMind)?|Anthropic|Meta|Microsoft|xAI|DeepSeek|Alibaba|Qwen|ByteDance|Andrej Karpathy)$/i.test(s)) return 'company';
+        if (/\b(GPT-[\w.\-]+|Gemini\s*\d[\w.\s-]*|Claude(?:\s+(?:Opus|Sonnet|Haiku)[\w.\s-]*)?|CellGemma|Gemma\s*\d[\w.\s-]*|DeepSeek-[\w.\-]+|Qwen[\d.][\w.\-]*|GLM-[\d.]+|Llama[\s-]*\d[\w.\-]*|o[134](?:-mini|-pro)?)\b/i.test(s) && !/projects|code/i.test(s)) return 'model';
+        return 'product';
+      }
+
+      function getItemKeywordTags(item) {
+        const out = [];
+        const seen = new Set();
+        function pushTag(label, type) {
+          const lbl = String(label || '').trim();
+          if (!lbl) return;
+          const key = lbl.toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          const t = (type && KW_TYPE_RANK[type] !== undefined) ? type : classifyKeywordType(lbl);
+          out.push({ label: lbl, type: t });
+        }
+
+        if (Array.isArray(item.keywords) && item.keywords.length) {
+          item.keywords.forEach(function (entry) {
+            if (entry && typeof entry === 'object') {
+              pushTag(entry.label, entry.type);
+            } else {
+              pushTag(entry, '');
+            }
+          });
+        } else {
+          const text = (item.title || '') + ' ' + (item.summary || '');
+          if (item.category === 'companies' || item.category === 'blogs') {
+            const cleanSrc = String(item.source || '').replace(/\s+(Engineering|Developers|Research)$/i, '').trim();
+            if (cleanSrc) pushTag(cleanSrc, 'company');
+          }
+          const compPatterns = [/\bOpenAI\b/g, /\bAWS\b/g, /\bGoogle\s+DeepMind\b/g, /\bAnthropic\b/g, /\bMeta\b/g];
+          const modelPatterns = [/\bGPT-[\w.\-]+/gi, /\bGemini\s*\d+(?:\.\d+)?(?:\s*(?:Carbon|Neon|Hydrogen|Pro|Flash))?/gi, /\bCellGemma\b/gi, /\bGemma\s*\d+(?:\s*E\d+B)?/gi, /\bClaude\s+(?:Opus|Sonnet|Haiku)\s*\d+(?:\.\d+)?/gi, /\bDeepSeek-[\w.\-]+/gi, /\bQwen[\d.]+(?:-[\w]+)?/gi, /\bGLM-[\d.]+/gi];
+          const prodPatterns = [/\bCodex\b/gi, /\bAntigravity\b/gi, /\bClaude\s+(?:Projects|Code)\b/gi, /\bGoogle\s+AI\s+Studio\b/gi, /\bIronwood\s+TPU\b/gi];
+          compPatterns.forEach(re => (text.match(re) || []).forEach(m => pushTag(m, 'company')));
+          modelPatterns.forEach(re => (text.match(re) || []).forEach(m => pushTag(m, 'model')));
+          prodPatterns.forEach(re => (text.match(re) || []).forEach(m => pushTag(m, 'product')));
+        }
+
+        out.sort(function (a, b) {
+          return (KW_TYPE_RANK[a.type] ?? 2) - (KW_TYPE_RANK[b.type] ?? 2);
+        });
+        return out.slice(0, 4);
+      }
+
+      function getItemKeywords(item) {
+        return getItemKeywordTags(item).map(t => t.label);
+      }
+
+      function renderKeywordsRow(item, extraCls) {
+        const tags = getItemKeywordTags(item);
+        if (!tags.length) return '';
+        const activeQ = state.searchQuery.trim().toLowerCase();
+        return '<div class="flex flex-wrap items-center gap-2 ' + (extraCls || 'mt-4') + '">' + tags.map(function (tag) {
+          const active = activeQ && activeQ === tag.label.toLowerCase();
+          const toneCls = active
+            ? 'bg-[#F4CE2A] text-[#111111] border-[#111111]/30 font-semibold'
+            : 'bg-[#262624] text-[#F4F4F2] border-[#262624] font-medium hover:bg-[#F4CE2A] hover:text-[#111111] hover:border-[#111111]/25';
+          const typeName = KW_TYPE_LABEL[tag.type] || '关键词';
+          return '<button type="button" data-action="filter-keyword" data-keyword="' + escapeHtml(tag.label) + '" title="' + typeName + ' · 点击按「' + escapeHtml(tag.label) + '」筛选" class="cursor-pointer font-mono-meta text-xs tracking-[0.02em] px-2.5 py-1.5 leading-none border inline-flex items-center gap-1.5 transition-colors duration-150 focus:outline-none ' + toneCls + '"><span>' + escapeHtml(tag.label) + '</span>' + (active ? '<span class="opacity-70 text-[10px]">×</span>' : '') + '</button>';
+        }).join('') + '</div>';
       }
 
       function hashStr(s) {
@@ -469,117 +496,235 @@
         return Math.abs(h);
       }
 
-      /* Deterministic Swiss Cold-Grey × Lemon Yellow Scientific Etching SVGs */
-      function svgLeadEtching(item) {
-        const seed = hashStr((item.source || '') + '|' + (item.id || '')) % 3;
-        const figLabel = 'FIG.01 / ' + escapeHtml((item.source || 'AI').toUpperCase().slice(0, 20)) + ' DISPATCH';
+      /* Tier B: Semantic Conceptual SVG Diagrams (9 content-matched Swiss editorial plates) */
+      const MOTIF_LABELS = {
+        cloud_agent: 'CLOUD AGENT',
+        bio_science: 'BIO SCIENCE',
+        workspace: 'WORKSPACE',
+        benchmark: 'BENCHMARK',
+        memory_graph: 'MEMORY GRAPH',
+        search_corpus: 'CORPUS SEARCH',
+        security_audit: 'SECURITY',
+        chip_compute: 'COMPUTE',
+        model_release: 'MODEL'
+      };
+
+      function inferVisualMotif(item) {
+        if (item.visual_motif && MOTIF_LABELS[item.visual_motif]) return item.visual_motif;
+        const primary = ((item.title || '') + ' ' + getItemKeywords(item).join(' ')).toLowerCase();
+        const full = (primary + ' ' + (item.summary || '')).toLowerCase();
+        if (/tpu|gpu|ironwood|芯片|算力集群|moe/.test(primary)) return 'chip_compute';
+        if (/bedrock|aws|托管\s*agent|managed agent|swarm|orchestrator|antigravity/.test(primary)) return 'cloud_agent';
+        if (/cellgemma|细胞|基因|癌|科研文献|protein|生物/.test(primary)) return 'bio_science';
+        if (/project|workspace|usaciv|知识库|协作空间/.test(primary)) return 'workspace';
+        if (/穷举|语料库|mexas|retrieval|rag/.test(primary)) return 'search_corpus';
+        if (/jarvis|memory|记忆|evolink|轨迹|偏好/.test(primary)) return 'memory_graph';
+        if (/bench|评测|skillace|skills under/.test(primary)) return 'benchmark';
+        if (/漏洞|cve-|firmware|固件|安全|verifier|核验|security|safety|control/.test(primary)) return 'security_audit';
+        if (/tpu|gpu|ironwood|芯片/.test(full)) return 'chip_compute';
+        if (/bedrock|aws|托管/.test(full)) return 'cloud_agent';
+        if (/cellgemma|细胞|基因/.test(full)) return 'bio_science';
+        if (/穷举|语料库|mexas|retrieval/.test(full)) return 'search_corpus';
+        if (/memory|记忆|evolink/.test(full)) return 'memory_graph';
+        if (/project|workspace|知识库/.test(full)) return 'workspace';
+        if (/漏洞|cve-|firmware|固件|verifier|安全/.test(full)) return 'security_audit';
+        if (item.category === 'papers' || /bench|评测|skill/.test(full)) return 'benchmark';
+        return 'model_release';
+      }
+
+      function svgConceptDiagram(item, mode) {
+        const motif = inferVisualMotif(item);
+        const kws = getItemKeywords(item);
+        const k0 = escapeHtml((kws[0] || item.source || 'AI').slice(0, 16));
+        const k1 = escapeHtml((kws[1] || 'CORE').slice(0, 16));
         const ink = '#111111';
         const yellow = '#F4CE2A';
-        const yFill = 'rgba(244,206,42,0.30)';
+        const yFill = 'rgba(244,206,42,0.32)';
         const bg = '#F4F4F2';
         const muted = '#757570';
 
-        if (seed === 1) {
-          // Isometric cellular / prism architecture
-          return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
-            <line x1="190" y1="18" x2="190" y2="234" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
-            <line x1="22" y1="128" x2="358" y2="128" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
-            <polygon points="190,46 272,92 272,164 190,210 108,164 108,92" stroke="${ink}" stroke-width="0.9" stroke-opacity="0.72"/>
-            <polygon points="190,74 246,105 246,151 190,182 134,151 134,105" fill="${yFill}" stroke="${ink}" stroke-width="0.85"/>
-            <line x1="190" y1="46" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
-            <line x1="272" y1="92" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
-            <line x1="108" y1="92" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
-            <line x1="190" y1="210" x2="190" y2="128" stroke="${ink}" stroke-width="0.7" stroke-dasharray="3 3" stroke-opacity="0.5"/>
-            <circle cx="190" cy="128" r="8" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
-            <circle cx="272" cy="92" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.1"/>
-            <circle cx="108" cy="164" r="3.5" fill="${ink}"/>
-            <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
-            <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
-          </svg>`;
+        if (mode === 'mini') {
+          let inner = '';
+          if (motif === 'memory_graph') {
+            inner = `<path d="M22 68 Q 76 14, 130 44 T 238 22" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.78"/>
+              <path d="M22 68 Q 92 44, 148 56 T 238 42" stroke="${ink}" stroke-width="0.65" stroke-dasharray="3 3" stroke-opacity="0.42"/>
+              <line x1="22" y1="68" x2="238" y2="68" stroke="${ink}" stroke-opacity="0.16"/>
+              <circle cx="22" cy="68" r="2.5" fill="${ink}"/><circle cx="130" cy="44" r="3" fill="${bg}" stroke="${ink}" stroke-width="1"/>
+              <circle cx="186" cy="46" r="2.5" fill="${ink}"/><circle cx="238" cy="22" r="10" fill="${yFill}"/>
+              <circle cx="238" cy="22" r="4.5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
+          } else if (motif === 'search_corpus') {
+            inner = `<circle cx="130" cy="44" r="34" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.32"/>
+              <circle cx="130" cy="44" r="22" stroke="${ink}" stroke-width="0.7" stroke-dasharray="2 3" stroke-opacity="0.48"/>
+              <circle cx="130" cy="44" r="11" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
+              <line x1="34" y1="44" x2="226" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
+              <line x1="130" y1="6" x2="130" y2="82" stroke="${ink}" stroke-opacity="0.14"/>
+              <circle cx="164" cy="44" r="2.5" fill="${ink}"/><circle cx="108" cy="26" r="2.5" fill="${ink}"/>
+              <circle cx="152" cy="62" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/>`;
+          } else if (motif === 'security_audit') {
+            inner = `<polygon points="130,12 162,24 162,48 130,74 98,48 98,24" stroke="${ink}" stroke-width="0.9" stroke-opacity="0.72"/>
+              <polygon points="130,22 150,30 150,46 130,62 110,46 110,30" fill="${yFill}" stroke="${ink}" stroke-width="0.75"/>
+              <path d="M122 43 l6 6 l12 -13" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="28" y1="44" x2="90" y2="44" stroke="${ink}" stroke-opacity="0.2" stroke-dasharray="2 3"/>
+              <line x1="170" y1="44" x2="232" y2="44" stroke="${ink}" stroke-opacity="0.2" stroke-dasharray="2 3"/>`;
+          } else if (motif === 'bio_science') {
+            inner = `<polygon points="94,24 114,35 114,57 94,68 74,57 74,35" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.5"/>
+              <polygon points="134,24 154,35 154,57 134,68 114,57 114,35" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
+              <polygon points="174,24 194,35 194,57 174,68 154,57 154,35" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.5"/>
+              <circle cx="134" cy="46" r="5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
+          } else {
+            inner = `<line x1="10" y1="44" x2="250" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
+              <rect x="28" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
+              <rect x="104" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
+              <rect x="180" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.9" stroke-dasharray="3 2"/>
+              <rect x="192" y="30" width="28" height="28" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
+              <path d="M80 44h24M156 44h24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.7"/>
+              <circle cx="54" cy="44" r="2.5" fill="${ink}"/><circle cx="130" cy="44" r="2.5" fill="${ink}"/><circle cx="206" cy="44" r="2.5" fill="${ink}"/>`;
+          }
+          return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
         }
-        if (seed === 2) {
-          // Harmonic wave interference grid
-          return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
-            <path d="M24 128 Q 107 42, 190 128 T 356 128" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.75"/>
-            <path d="M24 128 Q 107 72, 190 128 T 356 128" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.45"/>
-            <path d="M24 128 Q 107 188, 190 128 T 356 128" stroke="${ink}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.5"/>
-            <circle cx="190" cy="128" r="56" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.4"/>
-            <circle cx="190" cy="128" r="28" fill="${yFill}"/>
-            <circle cx="190" cy="128" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
-            <circle cx="107" cy="85" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
-            <circle cx="273" cy="171" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
-            <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
-            <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
-            <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
-          </svg>`;
+
+        let art = '';
+        if (motif === 'workspace') {
+          art = `<rect x="48" y="38" width="120" height="86" fill="${bg}" stroke="${ink}" stroke-opacity="0.32" stroke-width="0.85"/>
+            <rect x="130" y="64" width="120" height="86" fill="${bg}" stroke="${ink}" stroke-opacity="0.55" stroke-width="0.95"/>
+            <rect x="212" y="90" width="120" height="86" fill="${yFill}" stroke="${ink}" stroke-width="1.05"/>
+            <path d="M72 82 H308" stroke="${ink}" stroke-width="0.85" stroke-dasharray="3 3" stroke-opacity="0.65"/>
+            <circle cx="108" cy="82" r="4" fill="${ink}"/>
+            <circle cx="190" cy="82" r="4.5" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="272" cy="133" r="8" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <text x="60" y="58" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9.5">${k0}</text>
+            <text x="224" y="110" fill="${ink}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9.5" font-weight="600">${k1}</text>`;
+        } else if (motif === 'cloud_agent') {
+          art = `<ellipse cx="190" cy="107" rx="134" ry="60" stroke="${ink}" stroke-opacity="0.24" stroke-dasharray="3 3"/>
+            <line x1="190" y1="107" x2="96" y2="72" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.65"/>
+            <line x1="190" y1="107" x2="288" y2="76" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.65"/>
+            <line x1="190" y1="107" x2="262" y2="152" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.65"/>
+            <line x1="190" y1="107" x2="112" y2="148" stroke="${ink}" stroke-width="0.7" stroke-dasharray="3 2" stroke-opacity="0.5"/>
+            <circle cx="190" cy="107" r="28" fill="${yFill}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="190" cy="107" r="7.5" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <rect x="52" y="58" width="82" height="24" fill="${bg}" stroke="${ink}" stroke-width="0.8"/>
+            <text x="93" y="73" text-anchor="middle" fill="${ink}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9">${k0}</text>
+            <rect x="248" y="62" width="82" height="24" fill="${bg}" stroke="${ink}" stroke-width="0.8"/>
+            <text x="289" y="77" text-anchor="middle" fill="${ink}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9">${k1}</text>
+            <circle cx="262" cy="152" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+            <circle cx="112" cy="148" r="3.5" fill="${ink}"/>`;
+        } else if (motif === 'bio_science') {
+          art = `<polygon points="190,34 252,70 252,142 190,178 128,142 128,70" stroke="${ink}" stroke-width="0.9" stroke-opacity="0.72"/>
+            <polygon points="190,62 228,84 228,128 190,150 152,128 152,84" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
+            <polygon points="128,70 92,90 92,130 128,142" stroke="${ink}" stroke-opacity="0.3" stroke-width="0.75"/>
+            <polygon points="252,70 288,90 288,130 252,142" stroke="${ink}" stroke-opacity="0.3" stroke-width="0.75"/>
+            <circle cx="190" cy="106" r="8" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="252" cy="70" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.1"/>
+            <circle cx="128" cy="142" r="3.5" fill="${ink}"/>
+            <text x="266" y="109" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9.5">${k0}</text>`;
+        } else if (motif === 'chip_compute') {
+          let grid = '';
+          for (let r = 0; r < 2; r++) {
+            for (let c = 0; c < 4; c++) {
+              const x = 66 + c * 64, y = 52 + r * 62;
+              const hi = (r === 0 && c === 2) || (r === 1 && c === 1);
+              grid += `<rect x="${x}" y="${y}" width="48" height="44" fill="${hi ? yFill : bg}" stroke="${ink}" stroke-width="${hi ? '1' : '0.75'}" stroke-opacity="${hi ? '1' : '0.45'}"/>`;
+              grid += `<circle cx="${x + 24}" cy="${y + 22}" r="${hi ? '5' : '2.2'}" fill="${hi ? yellow : ink}" stroke="${ink}" stroke-width="${hi ? '0.9' : '0'}"/>`;
+            }
+          }
+          art = `<line x1="90" y1="74" x2="282" y2="136" stroke="${ink}" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+            <line x1="90" y1="136" x2="282" y2="74" stroke="${ink}" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+            ${grid}`;
+        } else if (motif === 'security_audit') {
+          art = `<circle cx="190" cy="107" r="76" stroke="${ink}" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+            <polygon points="190,40 248,66 248,120 190,172 132,120 132,66" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.78"/>
+            <polygon points="190,62 228,80 228,116 190,150 152,116 152,80" fill="${yFill}" stroke="${ink}" stroke-width="0.85"/>
+            <path d="M174 107 l11 11 l22 -24" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="248" cy="66" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+            <text x="190" y="192" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9">${k0}</text>`;
+        } else if (motif === 'memory_graph') {
+          art = `<path d="M52 154 Q 124 44, 196 106 T 326 60" stroke="${ink}" stroke-width="1.1" stroke-opacity="0.8"/>
+            <path d="M52 154 Q 140 108, 218 130 T 326 96" stroke="${ink}" stroke-width="0.75" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+            <line x1="52" y1="154" x2="328" y2="154" stroke="${ink}" stroke-opacity="0.18"/>
+            <circle cx="52" cy="154" r="3.5" fill="${ink}"/>
+            <circle cx="196" cy="106" r="4.5" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="326" cy="60" r="18" fill="${yFill}"/>
+            <circle cx="326" cy="60" r="6.5" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <text x="196" y="88" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="9.5">${k0}</text>`;
+        } else if (motif === 'search_corpus') {
+          art = `<circle cx="190" cy="107" r="72" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.28"/>
+            <circle cx="190" cy="107" r="48" stroke="${ink}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+            <circle cx="190" cy="107" r="22" fill="${yFill}" stroke="${ink}" stroke-width="0.95"/>
+            <circle cx="190" cy="107" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="240" cy="76" r="3.5" fill="${ink}"/>
+            <circle cx="144" cy="134" r="3.5" fill="${ink}"/>
+            <circle cx="230" cy="144" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
+        } else if (motif === 'benchmark') {
+          art = `<line x1="62" y1="164" x2="318" y2="164" stroke="${ink}" stroke-width="0.9"/>
+            <line x1="62" y1="44" x2="62" y2="164" stroke="${ink}" stroke-opacity="0.3"/>
+            <rect x="92" y="110" width="38" height="54" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.8"/>
+            <rect x="152" y="90" width="38" height="74" stroke="${ink}" stroke-opacity="0.65" stroke-width="0.85"/>
+            <rect x="212" y="54" width="44" height="110" fill="${yellow}" fill-opacity="0.85" stroke="${ink}" stroke-width="1"/>
+            <text x="234" y="45" text-anchor="middle" fill="${ink}" font-family="JetBrains Mono, SF Mono, monospace" font-size="10" font-weight="600">${k0}</text>
+            <circle cx="288" cy="54" r="3.5" fill="${ink}"/>`;
+        } else {
+          // Default orbital meridian sphere
+          art = `<circle cx="190" cy="107" r="28" fill="${yFill}"/>
+            <ellipse cx="190" cy="107" rx="134" ry="46" transform="rotate(-16 190 107)" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.68"/>
+            <ellipse cx="190" cy="107" rx="134" ry="46" transform="rotate(22 190 107)" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
+            <circle cx="190" cy="107" r="42" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.85"/>
+            <ellipse cx="190" cy="107" rx="20" ry="42" stroke="${ink}" stroke-width="0.65" stroke-opacity="0.45"/>
+            <circle cx="190" cy="107" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
+            <circle cx="304" cy="73" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="246" cy="157" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
         }
-        // Orbital meridian sphere (classic edition)
-        return `<svg viewBox="0 0 380 270" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0.5" y="0.5" width="379" height="269" stroke="${ink}" stroke-opacity="0.14"/>
-          <line x1="190" y1="18" x2="190" y2="236" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
-          <line x1="22" y1="128" x2="358" y2="128" stroke="${ink}" stroke-opacity="0.1" stroke-dasharray="2 4"/>
-          <circle cx="190" cy="128" r="32" fill="${yFill}"/>
-          <ellipse cx="190" cy="128" rx="142" ry="52" transform="rotate(-17 190 128)" stroke="${ink}" stroke-width="0.85" stroke-opacity="0.68"/>
-          <ellipse cx="190" cy="128" rx="122" ry="44" transform="rotate(-17 190 128)" stroke="${ink}" stroke-width="0.55" stroke-opacity="0.28"/>
-          <ellipse cx="190" cy="128" rx="142" ry="52" transform="rotate(23 190 128)" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.45"/>
-          <circle cx="190" cy="128" r="88" stroke="${ink}" stroke-width="0.65" stroke-dasharray="3 3" stroke-opacity="0.30"/>
-          <circle cx="190" cy="128" r="46" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.85"/>
-          <ellipse cx="190" cy="128" rx="22" ry="46" stroke="${ink}" stroke-width="0.65" stroke-opacity="0.48"/>
-          <ellipse cx="190" cy="128" rx="46" ry="18" stroke="${ink}" stroke-width="0.65" stroke-opacity="0.48"/>
-          <circle cx="190" cy="128" r="7" fill="${yellow}" stroke="${ink}" stroke-width="1"/>
-          <circle cx="312" cy="90" r="4" fill="${bg}" stroke="${ink}" stroke-width="1.2"/>
-          <circle cx="76" cy="172" r="3.5" fill="${ink}"/>
-          <circle cx="250" cy="184" r="4" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
-          <rect x="20" y="18" width="12" height="12" fill="${yellow}"/>
-          <path d="M348 248h10M353 243v10" stroke="${ink}" stroke-opacity="0.4" stroke-width="1"/>
-          <text x="22" y="252" fill="${muted}" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" letter-spacing="1.1">${figLabel}</text>
+
+        return `<svg viewBox="0 0 380 214" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="379" height="213" fill="${bg}" stroke="${ink}" stroke-opacity="0.12"/>
+          <line x1="190" y1="14" x2="190" y2="200" stroke="${ink}" stroke-opacity="0.07" stroke-dasharray="2 4"/>
+          <line x1="18" y1="107" x2="362" y2="107" stroke="${ink}" stroke-opacity="0.07" stroke-dasharray="2 4"/>
+          ${art}
+          <rect x="14" y="14" width="8" height="8" fill="${yellow}"/>
         </svg>`;
       }
 
-      function svgPaperMiniEtching(variant) {
-        const ink = '#111111';
-        const yellow = '#F4CE2A';
-        const yFill = 'rgba(244,206,42,0.34)';
-        const bg = '#F4F4F2';
-        if (variant % 3 === 0) {
-          return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="10" y1="44" x2="250" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
-            <rect x="28" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
-            <rect x="104" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
-            <rect x="180" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.9" stroke-dasharray="3 2"/>
-            <rect x="192" y="30" width="28" height="28" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
-            <path d="M80 44h24M156 44h24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.7"/>
-            <circle cx="54" cy="44" r="2.5" fill="${ink}"/>
-            <circle cx="130" cy="44" r="2.5" fill="${ink}"/>
-            <circle cx="206" cy="44" r="2.5" fill="${ink}"/>
-          </svg>`;
+      /* Tier A (Official Cover Image) -> Graceful Runtime Fallback to Tier B (Semantic SVG) */
+      const VISUAL_ITEM_CACHE = {};
+      window.__edImgFallback = function (imgEl) {
+        if (!imgEl || imgEl.dataset.fallenBack) return;
+        imgEl.dataset.fallenBack = '1';
+        const frame = imgEl.closest('[data-visual-frame]');
+        if (!frame) return;
+        const item = VISUAL_ITEM_CACHE[frame.getAttribute('data-item-id')];
+        if (!item) return;
+        const mode = frame.getAttribute('data-visual-mode') || 'lead';
+        const figCode = frame.getAttribute('data-fig-code') || 'FIG.01';
+        const mediaBox = frame.querySelector('[data-visual-media]');
+        if (mediaBox) {
+          mediaBox.innerHTML = svgConceptDiagram(item, mode);
         }
-        if (variant % 3 === 1) {
-          return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 68 Q 76 12, 130 44 T 238 22" stroke="${ink}" stroke-width="0.95" stroke-opacity="0.78"/>
-            <path d="M22 68 Q 92 42, 148 56 T 238 42" stroke="${ink}" stroke-width="0.65" stroke-dasharray="3 3" stroke-opacity="0.40"/>
-            <line x1="22" y1="68" x2="238" y2="68" stroke="${ink}" stroke-opacity="0.18"/>
-            <circle cx="22" cy="68" r="2.5" fill="${ink}"/>
-            <circle cx="130" cy="44" r="3" fill="${bg}" stroke="${ink}" stroke-width="1"/>
-            <circle cx="186" cy="46" r="2.5" fill="${ink}"/>
-            <circle cx="238" cy="22" r="10" fill="${yFill}"/>
-            <circle cx="238" cy="22" r="4.5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
-          </svg>`;
+        const capEl = frame.querySelector('[data-visual-caption]');
+        if (capEl) {
+          const motifLabel = MOTIF_LABELS[inferVisualMotif(item)] || 'DIAGRAM';
+          capEl.textContent = figCode + ' / ' + (item.source || 'AI').toUpperCase().slice(0, 18) + ' · ' + motifLabel;
         }
-        return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="130" cy="44" r="34" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.32"/>
-          <circle cx="130" cy="44" r="22" stroke="${ink}" stroke-width="0.7" stroke-dasharray="2 3" stroke-opacity="0.48"/>
-          <circle cx="130" cy="44" r="11" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
-          <line x1="34" y1="44" x2="226" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
-          <line x1="130" y1="6" x2="130" y2="82" stroke="${ink}" stroke-opacity="0.14"/>
-          <circle cx="130" cy="44" r="2.2" fill="${ink}"/>
-          <circle cx="164" cy="44" r="2.5" fill="${ink}"/>
-          <circle cx="108" cy="26" r="2.5" fill="${ink}"/>
-          <circle cx="152" cy="62" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/>
-        </svg>`;
+      };
+
+      function renderVisualPlate(item, mode, figCode, usedImages) {
+        VISUAL_ITEM_CACHE[item.id] = item;
+        const imgUrl = (item.image && String(item.image).startsWith('https://')) ? String(item.image) : '';
+        const useTierA = Boolean(imgUrl && (!usedImages || !usedImages.has(imgUrl)));
+        if (useTierA && usedImages) usedImages.add(imgUrl);
+
+        const motifLabel = MOTIF_LABELS[inferVisualMotif(item)] || 'DIAGRAM';
+        const capText = escapeHtml(figCode + ' / ' + (item.source || 'AI').toUpperCase().slice(0, 18) + ' · ' + (useTierA ? 'OFFICIAL' : motifLabel));
+        const mediaHtml = useTierA
+          ? '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.title) + '" loading="' + (mode === 'lead' ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer" class="ed-cover-img h-full w-full object-cover" onerror="window.__edImgFallback(this)" onload="if(this.naturalWidth<120)window.__edImgFallback(this)" />'
+          : svgConceptDiagram(item, mode);
+
+        return '<div class="ed-fig-frame ed-bg-soft border ed-border p-2.5 xl:p-3" data-visual-frame="1" data-item-id="' + escapeHtml(item.id) + '" data-visual-mode="' + mode + '" data-fig-code="' + escapeHtml(figCode) + '">'
+          + '<div class="aspect-[16/9] w-full overflow-hidden bg-[#EAEAE6]" data-visual-media="1">'
+          + mediaHtml
+          + '</div>'
+          + '<div class="mt-2.5 flex items-center justify-between font-mono-meta text-[11px] tracking-wider ed-ink-3">'
+          + '<span class="inline-flex items-center gap-2 truncate"><span class="h-2 w-2 shrink-0" style="background-color: var(--ed-yellow);"></span><span class="truncate" data-visual-caption="1">' + capText + '</span></span>'
+          + '<span class="ed-ink-4 shrink-0">+</span>'
+          + '</div></div>';
       }
 
       function iconArrow(cls) {
@@ -601,7 +746,6 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         brief = await response.json();
       } catch (error) {
-        document.getElementById('ticker-inner').innerHTML = '<span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">NOTICE</span>本期数据暂时无法加载，请稍后刷新。</span>';
         document.getElementById('news-feed').innerHTML = '<div class="py-24 text-center space-y-2"><div class="font-serif-cn text-xl ed-ink">本期早报数据暂时无法加载</div><p class="text-xs ed-ink-3">请检查网络连接或稍后刷新页面重试。</p></div>';
         return;
       }
@@ -609,13 +753,24 @@
       const NEWS_ITEMS = Array.isArray(brief.items) ? brief.items : [];
       const [year, month, day] = String(brief.date || '2026-12-01').split('-').map(Number);
       const editionDate = year + '年' + month + '月' + day + '日';
-      const issueNum = String(computeDayOfYear(year, month, day)).padStart(3, '0');
-      const isoDate = year + '.' + String(month).padStart(2, '0') + '.' + String(day).padStart(2, '0');
 
       document.title = 'THE AI DAILY · ' + editionDate;
-      document.getElementById('folio-issue').textContent = 'NO. ' + issueNum;
-      document.getElementById('folio-date-iso').textContent = isoDate;
-      document.getElementById('edition-date-cn').textContent = formatChineseEditorialDate(month, day);
+      document.getElementById('edition-year').textContent = String(year);
+      document.getElementById('edition-date-cn').textContent = formatSolarDateWithWeekday(year, month, day);
+
+      // Set helpful dynamic keyword hints in the search input placeholder (company / model / product)
+      (function () {
+        const byType = { company: '', model: '', product: '' };
+        NEWS_ITEMS.filter(i => i.bucket === 'latest').forEach(it => {
+          getItemKeywordTags(it).forEach(t => {
+            if (byType[t.type] === '') byType[t.type] = t.label;
+          });
+        });
+        const sample = [byType.company, byType.model, byType.product].filter(Boolean);
+        if (sample.length) {
+          document.getElementById('search-input').placeholder = '检索，如 ' + sample.join(' / ') + '...';
+        }
+      })();
 
       if (Array.isArray(brief.failed) && brief.failed.length) {
         const noteEl = document.getElementById('failed-sources-note');
@@ -744,7 +899,8 @@
           if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
           if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(String(item.source || '').toLowerCase())) return false;
           if (q) {
-            const hay = (item.title + ' ' + item.summary + ' ' + item.takeaway + ' ' + item.source + ' ' + (item.tag || '')).toLowerCase();
+            const kwText = getItemKeywords(item).join(' ');
+            const hay = (item.title + ' ' + item.summary + ' ' + item.takeaway + ' ' + item.source + ' ' + (item.tag || '') + ' ' + kwText).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -766,15 +922,6 @@
           '4. 论文精选（热门前三方向）：' + (pNames.length ? pNames.join('、') : '（暂未监控）')
         ];
         return lines.join('\n');
-      }
-
-      function renderTicker() {
-        const tickerSource = NEWS_ITEMS.filter(i => i.bucket === 'latest');
-        const list = tickerSource.length ? tickerSource : NEWS_ITEMS.slice(0, 6);
-        if (!list.length) return;
-        const text = list.map(i => '<span class="ed-ink font-medium">' + escapeHtml(i.source) + '</span> — ' + escapeHtml(i.title)).join(' <span class="mx-4 ed-ytext">✦</span> ');
-        const chunk = '<span class="pr-12"><span class="yellow-stamp px-1.5 py-0.5 font-semibold mr-2.5">BRIEF 09:00</span>' + text + '</span>';
-        document.getElementById('ticker-inner').innerHTML = chunk + chunk;
       }
 
       function renderHeaderBadges() {
@@ -830,6 +977,26 @@
         }).join('');
       }
 
+      /* Scheme A: Swiss Editorial Double-Rule Marginalia Takeaway */
+      function renderTakeaway(text, variant) {
+        if (!text) return '';
+        const isLead = variant === 'lead';
+        const isPaper = variant === 'paper';
+        const wrapCls = isLead
+          ? 'mt-8 py-4 border-y border-[#111111]/18'
+          : (isPaper ? 'mt-5 py-3.5 border-y border-[#111111]/15' : 'mt-6 py-3.5 border-y border-[#111111]/15');
+        const gridCls = isPaper
+          ? 'grid grid-cols-1 xl:grid-cols-[88px_1fr] gap-1.5 xl:gap-4 items-baseline'
+          : 'grid grid-cols-1 sm:grid-cols-[94px_1fr] gap-1.5 sm:gap-5 items-baseline';
+        const bodyCls = isLead
+          ? 'font-serif-cn text-[15px] xl:text-[16px] leading-[1.82] font-medium ed-ink'
+          : (isPaper ? 'font-serif-cn text-[13.5px] xl:text-[14px] leading-[1.78] font-medium ed-ink' : 'font-serif-cn text-[14px] xl:text-[15px] leading-[1.8] font-medium ed-ink');
+        return '<div class="' + wrapCls + '"><div class="' + gridCls + '">'
+          + '<div class="font-mono-meta text-xs font-semibold tracking-[0.12em] ed-ytext uppercase inline-flex items-center gap-2 shrink-0"><span class="inline-block w-2 h-2 shrink-0" style="background-color: var(--ed-yellow);"></span><span>TAKEAWAY</span></div>'
+          + '<p class="' + bodyCls + '">' + escapeHtml(text) + '</p>'
+          + '</div></div>';
+      }
+
       function renderNewsFeed() {
         const items = getFilteredNews();
         const container = document.getElementById('news-feed');
@@ -868,6 +1035,7 @@
         const lead = showPapersOnly ? null : pickLeadItem(nonPapers);
         const restNonPapers = lead ? nonPapers.filter(i => i.id !== lead.id) : [];
         const orderedIndex = (lead ? [lead] : []).concat(restNonPapers).concat(papers);
+        const usedImages = new Set();
 
         let html = '';
 
@@ -881,16 +1049,17 @@
           html += '<div class="flex flex-wrap items-center gap-2.5 font-mono-meta text-xs mb-5"><span class="yellow-stamp px-2 py-0.5 font-semibold tracking-wider">LEAD · 头版</span><span class="ed-ink font-semibold">' + escapeHtml(lead.source) + '</span>' + (lead.tag ? '<span class="ed-ink-4">/</span><span class="ed-ytext font-medium">' + escapeHtml(lead.tag) + '</span>' : '') + '<span class="ed-ink-4">/</span><span class="ed-ink-3">' + escapeHtml(lead.date) + '</span></div>';
 
           html += '<h2 class="font-serif-cn ed-lead-title font-semibold ed-ink">' + escapeHtml(lead.title) + '</h2>';
-          html += '<p class="drop-cap mt-6 ed-lead-body ed-ink-2">' + escapeHtml(lead.summary) + '</p>';
+          html += renderKeywordsRow(lead, 'mt-5');
+          html += '<p class="mt-6 ed-lead-body ed-ink-2">' + escapeHtml(lead.summary) + '</p>';
           if (lead.takeaway) {
-            html += '<div class="mt-8 px-5 sm:px-6 py-5" style="background-color: var(--ed-bg-note); border-left: 3.5px solid var(--ed-yellow);"><div class="font-mono-meta text-xs tracking-[0.18em] ed-ytext uppercase font-semibold mb-1.5">TAKEAWAY</div><p class="text-[14px] xl:text-[15px] leading-[1.86] ed-ink">' + escapeHtml(lead.takeaway) + '</p></div>';
+            html += renderTakeaway(lead.takeaway, 'lead');
           }
           html += '<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(lead.links, true) + '</div>';
           html += '</div>';
 
-          // Right 5 cols: Scientific Etching Plate + Clickable Index
+          // Right 5 cols: Tier A Official Visual Plate (or Tier B Concept SVG) + Clickable Index
           html += '<div class="lg:col-span-5 space-y-8">';
-          html += '<div class="aspect-[380/270] w-full ed-bg-soft p-3 xl:p-4">' + svgLeadEtching(lead) + '</div>';
+          html += renderVisualPlate(lead, 'lead', 'FIG.01', usedImages);
           html += '<div class="border-t ed-border-mid pt-5 space-y-3">';
           html += '<div class="flex items-center justify-between font-mono-meta text-xs tracking-widest ed-ink-3 uppercase"><span>本期导览 · INDEX</span><span>' + String(orderedIndex.length).padStart(2, '0') + ' ITEMS</span></div>';
           orderedIndex.forEach(function (it, idx) {
@@ -911,22 +1080,23 @@
             // Balanced full-width asymmetric row so a single story never leaves a blank right half
             const item = restNonPapers[0];
             html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
-            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4></div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + (item.takeaway ? '<div class="mt-6 pl-4 py-1 text-[13.5px] xl:text-[14.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>' : '') + '</div>';
+            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '</div>';
             html += '</article>';
           } else {
             html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
             restNonPapers.forEach(function (item, idx) {
               const isRight = idx % 2 === 1;
               const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : (idx === 1 ? ' pt-12 border-t ed-border md:pt-0 md:border-t-0' : '');
+              const figCode = 'FIG.' + String(idx + 2).padStart(2, '0');
               html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 flex flex-col justify-between ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
               html += '<div>';
               html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
+              html += '<div class="mb-5">' + renderVisualPlate(item, 'card', figCode, usedImages) + '</div>';
               html += '<h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>';
+              html += renderKeywordsRow(item, 'mt-3.5');
               html += '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>';
-              if (item.takeaway) {
-                html += '<div class="mt-6 pl-4 py-1 text-[13.5px] xl:text-[14.5px] leading-[1.82] ed-ink-2" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(item.takeaway) + '</div>';
-              }
+              html += renderTakeaway(item.takeaway, 'sec');
               html += '</div>';
               html += '<div class="mt-7 pt-4 border-t ed-border flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div>';
               html += '</article>';
@@ -947,12 +1117,11 @@
             html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
             html += '<div>';
             html += '<div class="flex items-baseline gap-2.5 mb-5"><span class="font-masthead text-4xl xl:text-[42px] leading-none ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-0.5">' + escapeHtml(citation) + '</div></div></div>';
-            html += '<div class="h-20 xl:h-24 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgPaperMiniEtching(idx) + '</div>';
+            html += '<div class="h-20 xl:h-24 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgConceptDiagram(p, 'mini') + '</div>';
             html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
+            html += renderKeywordsRow(p, 'mt-3');
             html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
-            if (p.takeaway) {
-              html += '<div class="mt-5 pl-4 py-1 text-[13px] xl:text-[14px] leading-[1.82] ed-ink" style="border-left: 3px solid var(--ed-yellow);"><span class="font-mono-meta text-xs tracking-[0.14em] ed-ytext uppercase font-semibold mr-2">TAKEAWAY</span>' + escapeHtml(p.takeaway) + '</div>';
-            }
+            html += renderTakeaway(p.takeaway, 'paper');
             html += '</div>';
             html += '<div class="mt-7 pt-4 border-t ed-border flex items-center justify-between gap-3 text-xs"><div class="flex flex-wrap gap-3">' + renderLinksInline(p.links, false) + '</div><span class="font-mono-meta ed-ink-4 shrink-0">' + escapeHtml(p.date) + '</span></div>';
             html += '</article>';
@@ -999,7 +1168,6 @@
       }
 
       function renderAll() {
-        renderTicker();
         renderHeaderBadges();
         renderTabs();
         renderBriefControls();
@@ -1124,6 +1292,13 @@
         const btn = e.target.closest('button[data-action]'); if (!btn) return;
         const action = btn.getAttribute('data-action');
         if (action === 'switch-recent') { state.editionFilter = 'recent'; renderBriefControls(); renderNewsFeed(); }
+        else if (action === 'filter-keyword') {
+          const kw = btn.getAttribute('data-keyword') || '';
+          const next = state.searchQuery.trim().toLowerCase() === kw.toLowerCase() ? '' : kw;
+          state.searchQuery = next;
+          document.getElementById('search-input').value = next;
+          renderNewsFeed();
+        }
       });
 
       document.getElementById('form-add-companies').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-companies'); if (addSource('companies', inp.value)) inp.value = ''; });

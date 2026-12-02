@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,9 +87,143 @@ def fetch_bytes(url: str, timeout: int = 25) -> bytes:
             str(timeout),
             "--retry",
             "1",
+            "-A",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
             url,
         ]
     )
+
+
+VALID_VISUAL_MOTIFS = (
+    "cloud_agent",
+    "bio_science",
+    "workspace",
+    "benchmark",
+    "memory_graph",
+    "search_corpus",
+    "security_audit",
+    "chip_compute",
+    "model_release",
+)
+
+
+def is_valid_cover_image(url: str) -> bool:
+    u = (url or "").strip()
+    if not u.startswith("https://"):
+        return False
+    low = u.lower()
+    skip_tokens = (
+        "favicon",
+        "apple-touch-icon",
+        "site-icon",
+        "gravatar",
+        ".ico",
+        "arxiv-logo",
+        "twitter_logo",
+        "default-avatar",
+        "intercomcdn.com",
+        "1x1",
+        "pixel.",
+    )
+    if any(tok in low for tok in skip_tokens):
+        return False
+    return True
+
+
+def extract_og_image_from_html(page_html: str, page_url: str) -> str:
+    head = (page_html or "")[:200000]
+    for meta_m in re.finditer(r"<meta\b[^>]*>", head, re.I):
+        tag = meta_m.group(0)
+        prop_m = re.search(
+            r'\b(?:property|name)\s*=\s*["\'](og:image:secure_url|og:image|twitter:image:src|twitter:image)["\']',
+            tag,
+            re.I,
+        )
+        if not prop_m:
+            continue
+        content_m = re.search(r'\bcontent\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+        if not content_m:
+            continue
+        raw_img = html.unescape(content_m.group(1)).strip()
+        if not raw_img:
+            continue
+        resolved = urljoin(page_url, raw_img)
+        if is_valid_cover_image(resolved):
+            return resolved
+    return ""
+
+
+def fetch_og_image(url: str) -> str:
+    u = (url or "").strip()
+    if not u.startswith("https://"):
+        return ""
+    low = u.lower()
+    host = urlsplit(u).netloc.lower()
+    if low.endswith(".pdf") or any(h in host for h in ("arxiv.org", "x.com", "twitter.com")):
+        return ""
+    try:
+        raw = fetch_bytes(u, timeout=12)
+        return extract_og_image_from_html(raw.decode("utf-8", errors="ignore"), u)
+    except Exception:
+        return ""
+
+
+def keyword_labels(raw_kws) -> list:
+    out = []
+    for kw in raw_kws or []:
+        if isinstance(kw, dict):
+            lbl = str(kw.get("label") or "").strip()
+        else:
+            lbl = str(kw or "").strip()
+        if lbl:
+            out.append(lbl)
+    return out
+
+
+def normalize_keywords(raw_kws, category: str = "", source: str = "") -> list:
+    order_rank = {"company": 0, "model": 1, "product": 2}
+    items = []
+    seen = set()
+    for kw in raw_kws or []:
+        if isinstance(kw, dict):
+            lbl = str(kw.get("label") or "").strip()[:22]
+            ktype = str(kw.get("type") or "").strip().lower()
+        else:
+            lbl = str(kw or "").strip()[:22]
+            ktype = ""
+        if not lbl:
+            continue
+        if ktype not in order_rank:
+            ktype = "product"
+        key = lbl.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        items.append({"label": lbl, "type": ktype})
+    items.sort(key=lambda x: order_rank.get(x["type"], 2))
+    return items[:4]
+
+
+def infer_visual_motif(item: dict) -> str:
+    title_kw = " ".join([item.get("title") or "", " ".join(keyword_labels(item.get("keywords")))]).lower()
+    text = (title_kw + " " + (item.get("summary") or "")).lower()
+    if any(k in title_kw for k in ("tpu", "gpu", "ironwood", "芯片", "moe", "算力集群")):
+        return "chip_compute"
+    if any(k in title_kw for k in ("bedrock", "aws", "托管 agent", "swarm", "orchestrator", "mcp")):
+        return "cloud_agent"
+    if any(k in title_kw for k in ("cellgemma", "细胞", "基因", "癌", "科研文献", "bio", "protein")):
+        return "bio_science"
+    if any(k in title_kw for k in ("漏洞", "cve-", "firmware", "固件", "安全", "控制原则", "verifier", "核验", "security", "safety")):
+        return "security_audit"
+    if any(k in text for k in ("穷举", "语料库", "mexas", "retrieval", "rag")):
+        return "search_corpus"
+    if any(k in title_kw for k in ("jarvis", "memory", "记忆", "evolink", "轨迹", "偏好")):
+        return "memory_graph"
+    if any(k in title_kw for k in ("project", "workspace", "usaciv", "知识库")):
+        return "workspace"
+    if item.get("category") == "papers" or any(k in text for k in ("bench", "评测", "skill")):
+        return "benchmark"
+    return "model_release"
 
 
 def parse_dt(stamp: str):
@@ -155,17 +289,30 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
         age = (today - date).days
         if not -1 <= age <= 7:
             continue
-        items.append(
-            dict(
-                category=category,
-                source=source,
-                date=(today if age < 0 else date).isoformat(),
-                age=max(0, age),
-                title=title,
-                summary=summary[:900],
-                url=link,
-            )
+        img_url = ""
+        for media_tag in ("content", "thumbnail", "enclosure"):
+            for m_node in entry.findall(f".//{media_tag}"):
+                cand_img = (m_node.get("url") or "").strip()
+                m_type = (m_node.get("type") or "").lower()
+                if media_tag == "enclosure" and m_type and not m_type.startswith("image/"):
+                    continue
+                if is_valid_cover_image(cand_img):
+                    img_url = cand_img
+                    break
+            if img_url:
+                break
+        row = dict(
+            category=category,
+            source=source,
+            date=(today if age < 0 else date).isoformat(),
+            age=max(0, age),
+            title=title,
+            summary=summary[:900],
+            url=link,
         )
+        if img_url:
+            row["image"] = img_url
+        items.append(row)
     return items
 
 
@@ -227,32 +374,35 @@ def read_anthropic_sitemap(today, want_company: bool, want_blog: bool):
         )
         title = plain(title_m.group(1) if title_m else "").replace("| Anthropic", "").strip()
         summary = plain(desc_m.group(1) if desc_m else "")
+        og_img = extract_og_image_from_html(page_html, loc)
         if not title:
             continue
         if want_company:
-            results.append(
-                dict(
-                    category="companies",
-                    source="Anthropic",
-                    date=date_str,
-                    age=age,
-                    title=title,
-                    summary=summary[:800],
-                    url=loc,
-                )
+            rec = dict(
+                category="companies",
+                source="Anthropic",
+                date=date_str,
+                age=age,
+                title=title,
+                summary=summary[:800],
+                url=loc,
             )
+            if og_img:
+                rec["image"] = og_img
+            results.append(rec)
         if want_blog and ("/engineering/" in loc or "/research/" in loc):
-            results.append(
-                dict(
-                    category="blogs",
-                    source="Anthropic Engineering",
-                    date=date_str,
-                    age=age,
-                    title=title,
-                    summary=summary[:800],
-                    url=loc,
-                )
+            rec_b = dict(
+                category="blogs",
+                source="Anthropic Engineering",
+                date=date_str,
+                age=age,
+                title=title,
+                summary=summary[:800],
+                url=loc,
             )
+            if og_img:
+                rec_b["image"] = og_img
+            results.append(rec_b)
     return results
 
 
@@ -361,6 +511,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     from google.genai import types
 
     allowed_url_map = {norm_url(c["url"]): c["url"] for c in candidates if c.get("url")}
+    candidate_images = {norm_url(c["url"]): c["image"] for c in candidates if c.get("url") and c.get("image")}
     unmatched_companies = enabled_summary.get("search_companies", [])
     unmatched_x = enabled_summary.get("enabled_x", [])
 
@@ -391,8 +542,13 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
    - 同板块内也请按重要程度从高到低排序输出。
 6. 语言与字段规范：
    - title、summary、takeaway 全部使用自然、清晰的简体中文（保留模型名、基准名、CVE 编号等英文专有名词）。
+   - keywords（1~4 个实体标签，严格按「公司 > 模型 > 公司产品」顺序排列，对象数组 `[{{"label": "...", "type": "company | model | product"}}]`）：
+     * `company`：涉及的公司/机构主体（如 OpenAI、AWS、Google DeepMind、Anthropic；公司新闻与工程博客必须把主公司排在第一位）；
+     * `model`：涉及的具体模型名（如 GPT-6 Cyber、Gemini 4、CellGemma、Claude Opus 5.5）；若该条目不涉及具体模型，则直接省略，绝不强行占位；
+     * `product`：涉及的具体公司产品、开发工具、芯片或论文评测基准（如 Codex、Antigravity、Claude Projects、Ironwood TPU、JARVIS-Bench）；不要填“托管 Agent”“安全阈值”“科研文献”等泛概念词。
+   - visual_motif（必选，从以下 9 个主题选 1 个最贴合内容的图式，用于无官图时自动降级展示概念图）：cloud_agent | bio_science | workspace | benchmark | memory_graph | search_corpus | security_audit | chip_compute | model_release。
    - summary（80~180 字）：讲清核心发布内容、关键数据指标与机制。
-   - takeaway（40~90 字）：给出面向个人学习、日常 AI 工作流或个人产品搭建的具体实用启发。
+   - takeaway（1 句话，35~58 字，严格采用「AI 产品经理视角」）：直指这条动态背后的产品形态变化、用户痛点/交互解法、模型能力边界与成本取舍，或生态壁垒与商业化影响。严禁使用 AI 套话（禁用“正从…转向…的深度融合”“非常值得借鉴”“自己做个人产品时也可以…”“能大幅降低/提升…”等说教式模板），像资深 AI 产品负责人在周会上一针见血的 1 句判断。
    - 若未启用搜索工具，links 中的 url 必须逐字复制自下方候选池，绝不允许虚构任何 URL；严禁使用任何聚合转载站。
 
 只输出合法的 JSON 对象（不要 Markdown 代码块，不要任何额外解释），格式如下：
@@ -404,9 +560,15 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
       "tag": "仅论文填写如 arXiv:2611.37670 · Top 1，其他留空字符串",
       "date": "YYYY-MM-DD",
       "is_lead": true,
+      "visual_motif": "cloud_agent",
+      "keywords": [
+        {{"label": "OpenAI", "type": "company"}},
+        {{"label": "GPT-6 Cyber", "type": "model"}},
+        {{"label": "Codex", "type": "product"}}
+      ],
       "title": "中文标题",
       "summary": "精炼中文摘要（含核心指标）",
-      "takeaway": "实用启发",
+      "takeaway": "AI 产品经理视角的一句话锐评（35~58 字，无 AI 套话）",
       "links": [
         {{"label": "中文短标题", "url": "https://..."}}
       ]
@@ -486,11 +648,34 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                     }
                     if raw_item.get("tag"):
                         entry["tag"] = raw_item["tag"].strip()
+                    raw_kws = raw_item.get("keywords")
+                    if isinstance(raw_kws, list):
+                        cleaned_kws = normalize_keywords(raw_kws, cat, entry["source"])
+                        if cleaned_kws:
+                            entry["keywords"] = cleaned_kws
+                    raw_motif = str(raw_item.get("visual_motif") or "").strip().lower()
+                    entry["visual_motif"] = raw_motif if raw_motif in VALID_VISUAL_MOTIFS else infer_visual_motif(entry)
                     if cat != "papers" and raw_item.get("is_lead") is True:
                         entry["is_lead"] = True
                     curated.append(entry)
                 if curated:
                     curated = ensure_single_lead(curated)
+                    for item in curated:
+                        if item.get("category") == "papers":
+                            continue
+                        img_found = ""
+                        for lk in item.get("links") or []:
+                            nu = norm_url(lk.get("url", ""))
+                            if nu in candidate_images and is_valid_cover_image(candidate_images[nu]):
+                                img_found = candidate_images[nu]
+                                break
+                        if not img_found:
+                            for lk in item.get("links") or []:
+                                img_found = fetch_og_image(lk.get("url", ""))
+                                if img_found:
+                                    break
+                        if img_found:
+                            item["image"] = img_found
                     print(f"Curated {len(curated)} Chinese items via {model} (search={use_search})", flush=True)
                     return curated
                 last_err = f"{model}(search={use_search}): 0 valid items out of {len(raw_items)} raw items"
