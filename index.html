@@ -158,8 +158,7 @@
           <span id="edition-date-cn" class="yellow-marker px-1">AI 资讯早报</span>
         </div>
         <p id="masthead-subtitle" class="text-xs leading-[1.85] ed-ink-3 pt-0.5">
-          仅收录官方实验室、工程团队与 arXiv 一手原文<br class="hidden sm:inline" />
-          <span class="sm:hidden"> · </span>中文精编并附 Takeaway · 零聚合站转载
+          仅收录官方实验室、工程团队与 arXiv 一手原文
         </p>
         <p id="failed-sources-note" class="hidden text-xs ed-ytext font-medium"></p>
       </div>
@@ -356,18 +355,6 @@
         <pre id="sync-command-preview" class="overflow-x-auto whitespace-pre-wrap border ed-border ed-bg-soft p-5 font-mono-meta text-xs leading-[1.85] ed-ink-2"></pre>
       </div>
     </section>
-
-    <!-- Editorial Print Colophon Footer -->
-    <footer class="mt-24 border-t-[1.5px] ed-border-strong pt-6 flex flex-wrap items-center justify-between gap-4 text-xs ed-ink-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="font-masthead text-lg ed-ink tracking-wide">THE AI DAILY</span>
-        <span class="ed-ink-4">·</span>
-        <span>每日北京时间 09:00 自动精编</span>
-        <span class="ed-ink-4">·</span>
-        <button id="btn-footer-sources" type="button" class="cursor-pointer underline underline-offset-4 hover:text-[#111111] transition">调整订阅源</button>
-      </div>
-      <div class="font-mono-meta tracking-wider ed-ink-4">FIRST-PARTY SOURCES ONLY · ZERO AGGREGATORS</div>
-    </footer>
   </main>
 
   <div id="toast-container" class="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
@@ -1080,8 +1067,8 @@
             // Balanced full-width asymmetric row so a single story never leaves a blank right half
             const item = restNonPapers[0];
             html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
-            html += '<div class="lg:col-span-5 flex flex-col justify-between"><div><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div></div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '</div>';
+            html += '<div class="lg:col-span-5"><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
             html += '</article>';
           } else {
             html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
@@ -1089,16 +1076,14 @@
               const isRight = idx % 2 === 1;
               const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : (idx === 1 ? ' pt-12 border-t ed-border md:pt-0 md:border-t-0' : '');
               const figCode = 'FIG.' + String(idx + 2).padStart(2, '0');
-              html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 flex flex-col justify-between ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
-              html += '<div>';
+              html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
               html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
               html += '<div class="mb-5">' + renderVisualPlate(item, 'card', figCode, usedImages) + '</div>';
               html += '<h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>';
               html += renderKeywordsRow(item, 'mt-3.5');
               html += '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>';
               html += renderTakeaway(item.takeaway, 'sec');
-              html += '</div>';
-              html += '<div class="mt-7 pt-4 border-t ed-border flex flex-wrap gap-x-5 gap-y-2">' + renderLinksInline(item.links, false) + '</div>';
+              html += '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div>';
               html += '</article>';
             });
             html += '</div>';
@@ -1121,9 +1106,11 @@
             html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
             html += renderKeywordsRow(p, 'mt-3');
             html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
-            html += renderTakeaway(p.takeaway, 'paper');
             html += '</div>';
-            html += '<div class="mt-7 pt-4 border-t ed-border flex items-center justify-between gap-3 text-xs"><div class="flex flex-wrap gap-3">' + renderLinksInline(p.links, false) + '</div><span class="font-mono-meta ed-ink-4 shrink-0">' + escapeHtml(p.date) + '</span></div>';
+            html += '<div>';
+            html += renderTakeaway(p.takeaway, 'paper');
+            html += '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div>';
+            html += '</div>';
             html += '</article>';
           });
           html += '</div></div></section>';
@@ -1285,7 +1272,6 @@
       document.getElementById('category-filter-group').addEventListener('click', e => { const btn = e.target.closest('.cat-btn'); if (!btn) return; state.categoryFilter = btn.getAttribute('data-cat'); renderBriefControls(); renderNewsFeed(); });
       document.getElementById('search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderNewsFeed(); });
       document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      document.getElementById('btn-footer-sources').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
 
       document.getElementById('news-feed').addEventListener('click', e => {
