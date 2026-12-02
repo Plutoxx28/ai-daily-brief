@@ -2,11 +2,11 @@ name: Daily AI brief
 on:
   workflow_dispatch:
   schedule:
-    # 01:00 UTC = 每天北京时间 09:00
-    - cron: '0 1 * * *'
+    # 00:45 UTC = 每天北京时间 08:45（避开整点 Actions 排队高峰）
+    - cron: '45 0 * * *'
   push:
     branches: [main]
-    paths: [index.html, latest.json, scripts/generate.py, .github/workflows/daily.yml]
+    paths: [index.html, latest.json, sources.json, scripts/generate.py, .github/workflows/daily.yml]
 concurrency:
   group: daily-pages
   cancel-in-progress: false
@@ -18,15 +18,21 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - name: Install official Gemini SDK
         run: pip install --quiet google-genai
-      - name: Curate and build daily brief
+      - name: Detect sources.json change and build daily brief
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python3 scripts/generate.py
-      - name: Commit updated latest.json on scheduled or manual runs
-        if: github.event_name != 'push'
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qx 'sources.json'; then
+            export SOURCES_CHANGED=1
+          fi
+          python3 scripts/generate.py
+      - name: Commit updated latest.json when regenerated
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, 'sources.json')
         run: |
           if ! git diff --quiet latest.json; then
             git config user.name "github-actions[bot]"
