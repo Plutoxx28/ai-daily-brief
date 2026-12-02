@@ -1,13 +1,116 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "failed": [],
   "items": [
+    {
+      "id": "openai-2026-12-01-aws-reinvent",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "OpenAI 与 AWS 在 re:Invent 2026 扩大合作，上线 Bedrock 托管 Agent 并提供 2,500 万美元算力额度",
+      "summary": "OpenAI 与 AWS 宣布扩大战略合作：Amazon Bedrock Managed Agents for OpenAI 开启公测，符合条件的 AWS 客户可通过 Daybreak Red 访问 GPT-6 Cyber、通过 Daybreak Blue 访问 GPT-6 Sol 与 GPT-6 Luna，GPT-6.2 Cyber 也将陆续登陆 Bedrock。OpenAI 同步出资最高 2,500 万美元 AWS 额度，为符合条件的关键基础设施与公共服务机构各提供 5 万美元（有效期至 2027 年 3 月 31 日）；双方还打通 AWS Continuum、Daybreak 与 Codex，在打补丁前先结合网络路径与权限验证漏洞可利用性，并启动联合前线部署工程（FDE）项目。",
+      "takeaway": "大模型与云平台正从单纯调用 API 转向“托管 Agent + 真实权限验证”的深度融合；自己搭自动化工作流时，也可以优先选支持托管运行与权限边界校验的云端 Agent 方案，减少运维负担。",
+      "links": [
+        {
+          "label": "OpenAI 与 AWS 合作公告",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/"
+        }
+      ]
+    },
+    {
+      "id": "google-2026-12-01-antigravity-cellgemma",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "Google Antigravity 推出科研文献插件，同步开源单卡可跑的细胞预测模型 CellGemma",
+      "summary": "Google DeepMind 同日发布两项科研 AI 进展：① 在 Google Antigravity 上线 Scientific Literature 插件，内置 Dataset Curator（多子 Agent 并行从 PDF、图表与多标签 Excel 附件提取结构化数据，并附可点击溯源框；在 12 项基准、1,036 篇论文上 Gemini 4 Carbon 达 0.65 F1、单篇约 1.05 美元，Neon 达 0.63 F1、单篇约 0.38 美元）、Citation Checker（先查 CrossRef/OpenAlex 核验文献存在性，再做论断蕴含校验，969 条引用核验中 Gemini 4 Carbon 达 95.1% 精确率与 86.0% 准确率）和 Paper Finder；② 开源基于 Gemma 4 E4B（Apache 2.0）的细胞状态基础模型 CellGemma，经超 5.64 亿条细胞状态与约 2 万个基因 token 训练，单张工作站 GPU 即可本地运行，在全部 32 项基因活性基准上超越群体均值，并在湿实验中筛选出可增强耐药甲状腺癌细胞 GPNMB 表达的药物以配合 CAR T 清除肿瘤。",
+      "takeaway": "Antigravity 科研插件的“数据提取 + 溯源定位框 + 引用核查”组合非常值得借鉴：日常用 AI 读长报告或做资料整理时，可以要求先核对来源是否存在、再逐条校验结论与原文是否一致，能大幅降低幻觉风险。",
+      "links": [
+        {
+          "label": "Antigravity 科研插件详解",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+        },
+        {
+          "label": "CellGemma 开源模型发布",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-2026-12-01-projects-beta",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "Claude Team 与 Enterprise 上线新版 Projects 测试，12 月 9 日起默认开启",
+      "summary": "Anthropic 更新 Claude 官方发布日志，宣布面向 Team 与 Enterprise 订阅用户推出新版 Projects 测试功能：用户可以在同一条连续对话中持续交付一系列相关任务，让 Claude 在统一上下文里连贯推进多步骤项目工作。符合条件的 Team 组织将自 2026 年 12 月 9 日起默认开启该体验（管理员也可保持关闭状态）。",
+      "takeaway": "把同一主题的长期资料与连续任务收口到一个固定 Project 中持续推进，比每次新开空白对话反复贴背景省心得多，尤其适合做个人知识库维护或周期性产品迭代。",
+      "links": [
+        {
+          "label": "Claude 官方更新日志",
+          "url": "https://support.claude.com/en/articles/12138966-release-notes"
+        }
+      ]
+    },
+    {
+      "id": "paper-skills-under-change-2611-39662",
+      "category": "papers",
+      "source": "Skill 评测",
+      "tag": "arXiv:2611.39662 · Top 1",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "Agent Skills Under Change：动态变化场景下的 Skill 生命周期基准与坐标式增量更新",
+      "summary": "针对 Agent 技能在工具接口、规则或事实变化后“整篇重写容易改坏旧逻辑、且耗费大量 Token”的痛点，论文构建了包含 385 条变更事件规范的 LifecycleSkillBench（覆盖 ToolSandbox、TimeWarp、AgentDojo、SkillsBench），并提出 CoordinateClosure 方法，按事实、接口、执行边界与策略 4 个维度做定位式增量更新。实验显示，首次通过率在 Qwen3.7-Plus 上从 68.8% 跃升至 98.4%、在 GLM-5.2 上从 76.6% 升至 85.9%；在 4 组 16 步连续维护流中实现 64/64 完全安全状态（整篇重写为 56/64），Token 消耗从 958,833 降至 42,225（减少 95.6%）。",
+      "takeaway": "维护自己的常用提示词或 Skill 文件时，尽量按“背景事实 / 工具接口 / 边界限制 / 执行策略”分块编写；以后规则有变动只改对应小节，比让 AI 整篇重写更稳、更省额度。",
+      "links": [
+        {
+          "label": "arXiv 全文",
+          "url": "https://arxiv.org/html/2611.39662"
+        }
+      ]
+    },
+    {
+      "id": "paper-jarvis-bench-2611-40844",
+      "category": "papers",
+      "source": "Agent 评测",
+      "tag": "arXiv:2611.40844 · Top 2",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "JARVIS-Bench：基于真实用户长周期日常轨迹的个人智能 Agent 评测基准",
+      "summary": "针对现有 Agent 评测偏重短对话或合成数据、难以衡量“长期个人助理是否真懂用户”的痛点，论文收集了 42 位真实参与者 28–44 天的多模态日常记录及跨 8 个领域的 100 题隐性偏好问卷，设计了隐性偏好推理、主动协助预测、情绪感知建模与跨领域迁移 4 类任务及 5 级记忆阶梯，系统评测了 11 个家族共 54 款大模型。结果显示，即便提供理想终身记忆，最强模型准确率也仅达 73.2%，若只靠长轨迹上下文则跌至 55.0%。",
+      "takeaway": "当前大模型靠“自动猜你的隐性习惯”仍有明显上限；想让 AI 助理真正顺手，把自己的核心偏好、常用模板和禁忌明确写进个人说明或记忆里，效果远胜指望它自己领悟。",
+      "links": [
+        {
+          "label": "arXiv 全文",
+          "url": "https://arxiv.org/html/2611.40844"
+        }
+      ]
+    },
+    {
+      "id": "paper-mexas-2611-41869",
+      "category": "papers",
+      "source": "Agent 评测",
+      "tag": "arXiv:2611.41869 · Top 3",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "MExAS：大规模语料库下的穷举式 Agentic 搜索评测基准",
+      "summary": "针对信息核查、法律、医疗与代码审计中需要“找全所有匹配文档”而非只找一两条答案的场景，论文构建了覆盖 10 个大型语料库（4,676 至 290,956 篇文档）的 MExAS 基准，评测 GPT-6.1-Sol / GPT-6-Astra（Codex）与 Claude Opus 5.5（Claude Code）。虽然模型单篇判断 F1 高达 92.9%–94.0%，但做全库穷举检索时表现骤降：最强 Opus 5.5 搭配 Haiku 5.5 子 Agent 仅获 64.4% F1（召回率 81.9%，花费 317.17 美元）；Codex 召回率为 62.8%–69.6%（花费 35.58–172.90 美元），且在检查不足半数语料时也极少主动提醒结果不完整；反而是轻量模型 GPT-6-Luna 全量暴力扫描以 29.07 美元拿到 80.8% 召回率。",
+      "takeaway": "遇到“一个都不能漏”的合同排查、文献清点或全量资料筛选任务时，不要只靠高端 Agent 自己翻找；用便宜快速的轻量模型分批全量扫一遍、再交给强模型复核，既更全又省钱得多。",
+      "links": [
+        {
+          "label": "arXiv 全文",
+          "url": "https://arxiv.org/html/2611.41869"
+        }
+      ]
+    },
     {
       "id": "openai-2026-11-30-control",
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 提出超级智能控制原则，倡议以困惑度与可监控性建立行业安全阈值",
       "summary": "Sam Altman、Greg Brockman 与 OpenAI 联合发文，提出面向超级智能标准的两项核心原则：一是对超级智能相对人类的智能水平设立动态演进的上限；二是每跨越一道新能力阈值前必须先证明具备足够的安全防护。文章建议将困惑度（perplexity）配合其他评测作为衡量模型进展的共同指标，把可监控性（monitorability）作为第一道阈值的核心标准，并首次披露 OpenAI 曾在 2026 年 9 月暂停最强模型的训练与评估以推进安全工作。",
       "takeaway": "头部厂商正把“可监控性”放到核心位置；日常用 AI 处理重要工作流或做个人产品时，优先选择能看清执行轨迹、支持关键节点人工确认的方案会更稳妥。",
@@ -23,7 +126,7 @@
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google Antigravity 推出 Orchestrator 与 /swarm 多 Agent 协作，搜索历史训练退出开关上线",
       "summary": "Google Antigravity 负责人 Varun Mohan 详解 Gemini 4（Neon / Hydrogen / Carbon）驱动的软件工程新能力：Orchestrator 可在同一任务中自动切换 Carbon（架构规划）与 Hydrogen（具体执行），在 Terminal-Bench 4.0 上保持接近 Carbon 成功率的同时提速 19%、节省 24% 配额；新增 /swarm 多 Agent 隔离并行协作与验证机制、Remote Agents 跨端云虚拟机，以及接入超 50 个工具与 MCP 服务的插件市场，目前已有超 10 万名 Google 员工日常使用。同日，Google 上线搜索历史 AI 训练细粒度退出开关，且 Gemini 4 Carbon 尝鲜价到期恢复为每百万输入 4 美元、输出 20 美元。",
       "takeaway": "做个人产品时非常值得借鉴 Antigravity 的“强模型做规划 + 轻量模型跑执行”组合策略，既能保住复杂任务成功率，又能明显压低 API 成本与等待时间。",
@@ -47,7 +150,7 @@
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 内部 Claude 模型挖掘并修复潜伏 18 年高危服务器固件漏洞（CVE-2026-97631）",
       "summary": "Anthropic Frontier Red Team 披露，其未公开的内部 Claude 模型在 9 月初分析开源 TianoCore EDK II 网络启动代码时，自主发现了自 2008 年 4 月潜伏至今的远程代码执行漏洞 CVE-2026-97631（CVSS 4.0 高达 9.5/10），并完成了补丁编写、单元测试与检测规则生成（已于 10 月 15 日合入 EDK II 参考代码）。Google 同期也独立发现了该漏洞，双方通过今年联合 Linux Foundation、OpenSSF 成立的 Akrites 机制协同硬件与固件厂商完成披露。此外，Anthropic 同日开启 AWS re:Invent 2026 系列技术活动。",
       "takeaway": "AI 已经能把底层漏洞的发现与补丁生成压缩到小时级，但现实系统分发更新依然很慢；自己维护工具或产品时要及时更新依赖，上线前也要留足真实环境验证环节。",
@@ -67,7 +170,7 @@
       "category": "blogs",
       "source": "Anthropic Engineering",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "用 Claude 定位并修复 EDK II 潜伏 18 年的 UEFI 预启动高危缓冲区溢出漏洞",
       "summary": "技术复盘内部 Claude 模型如何审计 TianoCore EDK II 的 PXE 网络启动驱动代码，精准定位 504 字节 Mode.IcmpError 拷贝循环中的缓冲区溢出缺陷，并自动构造可复现验证、修复补丁、向后移植方案与检测规则。",
       "takeaway": "让 AI 做代码审查或排错时，要求它同时产出“复现用例 + 修复代码 + 验证测试”三件套，可靠性远高于只让它改代码。",
@@ -83,9 +186,9 @@
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Ironwood 第七代 TPU 扩展至 8,192 颗芯片训 MoE，并上线 Agent 语义安全策略与 AI Studio 安卓全栈构建",
-      "summary": "Google Developers 今日发布多项重磅工程进展：① 在第七代 TPU（Ironwood / TPU7x）上用 MaxText/JAX 基准测试 DeepSeek-V3 671B MoE，8,192 颗芯片 1.70 分钟完成训练，FSDP+EP 优化将单芯片吞吐提升 1.56–1.82 倍，FP8 量化缩短 31% 单步耗时（68% 收益来自跨芯片通信减半）；② 推出语义安全治理策略（Semantic governance policies），在工具执行前核验用户真实意图，在 AgentDojo 基准上将间接提示注入攻击成功率从 48.7% 压降至 0.9%；③ Google AI Studio 新增单句提示词构建、模拟器视觉调试并直发全栈 Android 应用的能力。",
+      "summary": "Google Developers 发布多项重磅工程进展：① 在第七代 TPU（Ironwood / TPU7x）上用 MaxText/JAX 基准测试 DeepSeek-V3 671B MoE，8,192 颗芯片 1.70 分钟完成训练，FSDP+EP 优化将单芯片吞吐提升 1.56–1.82 倍，FP8 量化缩短 31% 单步耗时（68% 收益来自跨芯片通信减半）；② 推出语义安全治理策略（Semantic governance policies），在工具执行前核验用户真实意图，在 AgentDojo 基准上将间接提示注入攻击成功率从 48.7% 压降至 0.9%；③ Google AI Studio 新增单句提示词构建、模拟器视觉调试并直发全栈 Android 应用的能力。",
       "takeaway": "Google AI Studio 新增的全栈 Android 应用生成与视觉截图调试能力非常适合无代码/轻量开发背景快速把个人创意做成手机端原型；而做带工具调用的 Agent 时，加一层“执行前意图校验”能大幅降低误操作风险。",
       "links": [
         {
@@ -108,7 +211,7 @@
       "source": "Skill 评测",
       "tag": "arXiv:2611.37670 · Top 1",
       "date": "2026-11-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "SkillACE：基于自适应错误分类体系的细粒度 Agent Skill 自动演进框架",
       "summary": "针对 Agent 在复杂环境中难以从失败记录里精准提炼可复用技能的问题，提出通过自适应错误分类体系驱动细粒度 Skill 迭代演进。在 ScienceWorld、ALFWorld、WebShop、SpreadsheetBench-Verified 四大基准测试中全面超越对比基线，相比不使用 Skill 平均提升 11.5 分，且演进出的 Skill 能直接迁移到其他大模型生效。",
       "takeaway": "自己打磨常用 Skill 或工作流提示词时，最有效的方法不是笼统重写，而是把历史出错案例按错误类型归类，针对每类踩坑点补充具体规则。",
@@ -125,7 +228,7 @@
       "source": "Agent 评测",
       "tag": "arXiv:2611.34400 · Top 2",
       "date": "2026-11-25",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "EvoLink-Bench：长周期相互依赖任务流中的自演进 Agent 双层评测基准",
       "summary": "整合 SkillsBench、SkillLearnBench、τ²-Bench、SRA-Bench、AIRS-Bench 与 MLGym 任务，构建了覆盖 L1 知识演进与 L2 能力演进的长周期评测基准。实验揭示：持续往记忆或持久状态里塞新内容并不等于下游任务真能用好，且知识层面的积累也未必自动转化为端到端执行能力的提升。",
       "takeaway": "给个人 AI 助手建知识库或记忆文件时，切忌“只存不理”——定期合并精简高价值规则，比堆砌大量流水账记录更能提升后续表现。",
@@ -142,7 +245,7 @@
       "source": "Agent 评测",
       "tag": "arXiv:2611.34132 · Top 3",
       "date": "2026-11-25",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Agent-as-a-Verifier：从单纯看记录打分转向主动取证的通用任务核验（NeurIPS 2026 Workshop）",
       "summary": "在 Terminal-Bench 2.1（89 个真实终端任务、445 条执行轨迹）上进行系统评测，指出传统只读对话记录的 LLM-as-a-Verifier 容易被表面看似合理的输出骗过；改用能主动在环境里检查文件、运行命令取证的 Agent-as-a-Verifier 后，任务成败判定的准确度显著提高。",
       "takeaway": "用 AI 写代码、生成网页或处理数据时，不要只看它嘴上说“已完成”，加上一步实际打开页面或运行检查的闭环验证最为关键。",
@@ -160,7 +263,7 @@
       "date": "2026-11-25",
       "bucket": "recent",
       "title": "Andrej Karpathy 分享个人独立实验项目 usaciv",
-      "summary": "Andrej Karpathy 在 X 发布最新独立项目 usaciv（11 月 25 日），展示用简洁直接的交互界面组织公共知识与信息；截至 11 月 30 日暂未发布更新的独立长帖。",
+      "summary": "Andrej Karpathy 在 X 发布最新独立项目 usaciv（11 月 25 日），展示用简洁直接的交互界面组织公共知识与信息；截至 12 月 1 日暂未发布更新的独立长帖。",
       "takeaway": "观察一线研究者做的轻量级个人项目，能直观学到如何用最少的功能把一个具体信息需求做成清爽好用的小产品。",
       "links": [
         {
@@ -170,66 +273,6 @@
         {
           "label": "usaciv 项目页",
           "url": "https://karpathy.ai/usaciv"
-        }
-      ]
-    },
-    {
-      "id": "openai-2026-11-24-gpt6-protein",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-11-24",
-      "bucket": "recent",
-      "title": "GPT-6 展现原生蛋白质设计能力，Codex 与 Astra 助力从公开天文数据搜寻系外行星",
-      "summary": "OpenAI 公布 GPT-6 模型利用推理与代码直接设计蛋白质结构与序列，实验室湿实验在 5 个靶点上均测出结合活性证据；同日分享两位业余天文学家如何用 Codex 与 Astra 分析 NASA 开普勒与 TESS 空间望远镜公开数据来发现潜在系外行星。",
-      "takeaway": "“强推理模型 + 自动写代码跑公开数据”已经成为跨界探索通用范式，不懂底层算法也能靠清晰问题定义驱动 AI 完成专业级分析。",
-      "links": [
-        {
-          "label": "GPT-6 蛋白质设计",
-          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
-        },
-        {
-          "label": "Astra 搜寻系外行星",
-          "url": "https://openai.com/index/searching-for-distant-planets-with-astra"
-        }
-      ]
-    },
-    {
-      "id": "google-2026-11-24-mass-spec",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-11-24",
-      "bucket": "recent",
-      "title": "Google DeepMind 为 Antigravity 推出质谱分子解析专属 Mass Spec Skills",
-      "summary": "DeepMind 发布面向 Google Antigravity 的 Mass Spec Skills，将串联质谱解析流程封装为可复用的专业技能模块，帮助科研人员从原始图谱高效推导分子结构。",
-      "takeaway": "把高频重复的专业分析步骤封装成独立 Skill，比每次在长对话里临时交代背景要稳定得多。",
-      "links": [
-        {
-          "label": "DeepMind 官方博客",
-          "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
-        }
-      ]
-    },
-    {
-      "id": "blog-vercel-2026-11-24-workflow",
-      "category": "blogs",
-      "source": "Vercel Blog",
-      "date": "2026-11-24",
-      "bucket": "recent",
-      "title": "Vercel Workflow 借助投机执行再提速 10 倍，并分享业务运营团队直接构建内部软件的实践",
-      "summary": "Vercel 分享家居品牌 Cozey 如何让非工程背景的运营人员直接在平台上用 AI 构建内部工具，同时推出 Workflow 投机执行（提速 10 倍）、托管沙盒镜像与浏览器端实时桌面预览等基础设施更新。",
-      "takeaway": "非技术背景做个人或内部产品时，选对带预览沙盒与一键部署的托管平台，可以把精力集中在产品逻辑而不是环境配置上。",
-      "links": [
-        {
-          "label": "业务团队构建软件实践",
-          "url": "https://vercel.com/blog/how-cozey-turns-its-operators-into-software-builders-on-vercel"
-        },
-        {
-          "label": "Workflow 投机执行提速",
-          "url": "https://vercel.com/changelog/workflows-speculative-execution"
-        },
-        {
-          "label": "Sandbox 浏览器桌面流",
-          "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser"
         }
       ]
     }

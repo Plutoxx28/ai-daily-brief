@@ -71,6 +71,10 @@ def has_chinese(text: str) -> bool:
     return bool(re.search(r"[\u4e00-\u9fff]", text or ""))
 
 
+def norm_url(url: str) -> str:
+    return (url or "").strip().rstrip("/")
+
+
 def fetch_bytes(url: str, timeout: int = 25) -> bytes:
     return subprocess.check_output(
         [
@@ -196,6 +200,9 @@ def read_anthropic_sitemap(today, want_company: bool, want_blog: bool):
         if not loc or not lastmod:
             continue
         if not any(seg in loc for seg in ("/news/", "/research/", "/engineering/")):
+            continue
+        path_parts = [p for p in urlsplit(loc).path.split("/") if p]
+        if len(path_parts) < 2 or "/research/team/" in loc:
             continue
         dt = parse_dt(lastmod)
         if not dt:
@@ -323,7 +330,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     from google import genai
     from google.genai import types
 
-    allowed_urls = {c["url"] for c in candidates}
+    allowed_url_map = {norm_url(c["url"]): c["url"] for c in candidates if c.get("url")}
     unmatched_companies = enabled_summary.get("search_companies", [])
     unmatched_x = enabled_summary.get("enabled_x", [])
 
@@ -388,32 +395,41 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
 
     client = genai.Client()
     last_err = None
+    search_modes = (True, False) if (unmatched_companies or unmatched_x) else (False,)
     for model in GEMINI_MODELS:
-        for use_search in (True, False):
+        for use_search in search_modes:
             try:
                 cfg = (
-                    types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())])
-                    if use_search and (unmatched_companies or unmatched_x)
-                    else None
+                    types.GenerateContentConfig(
+                        tools=[types.Tool(google_search=types.GoogleSearch())],
+                        temperature=0.2,
+                    )
+                    if use_search
+                    else types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.2,
+                    )
                 )
-                response = (
-                    client.models.generate_content(model=model, contents=prompt, config=cfg)
-                    if cfg
-                    else client.models.generate_content(model=model, contents=prompt)
-                )
+                response = client.models.generate_content(model=model, contents=prompt, config=cfg)
                 parsed = extract_json_object(response.text or "")
+                raw_items = parsed.get("items", [])
                 curated = []
-                for raw_item in parsed.get("items", []):
+                for raw_item in raw_items:
                     valid_links = []
                     for lk in raw_item.get("links", []):
                         if not isinstance(lk, dict):
                             continue
                         u = (lk.get("url") or "").strip()
+                        nu = norm_url(u)
                         host = urlsplit(u).netloc.lower()
                         if not u.startswith("https://") or any(b in host for b in BLOCKED_DOMAINS):
                             continue
-                        if not use_search and u not in allowed_urls:
-                            continue
+                        if not use_search:
+                            if nu not in allowed_url_map:
+                                continue
+                            u = allowed_url_map[nu]
+                        elif nu in allowed_url_map:
+                            u = allowed_url_map[nu]
                         valid_links.append({"label": str(lk.get("label") or "阅读原文")[:24], "url": u})
                     if not valid_links or not raw_item.get("title") or not raw_item.get("summary"):
                         continue
@@ -421,7 +437,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                     if cat not in ("companies", "blogs", "x", "papers"):
                         continue
                     item_id = hashlib.sha256(
-                        (cat + "|" + raw_item.get("source", "") + "|" + valid_links[0]["url"]).encode()
+                        (cat + "|" + raw_item.get("source", "") + "|" + norm_url(valid_links[0]["url"])).encode()
                     ).hexdigest()[:20]
                     entry = {
                         "id": item_id,
@@ -440,6 +456,8 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                 if curated:
                     print(f"Curated {len(curated)} Chinese items via {model} (search={use_search})", flush=True)
                     return curated
+                last_err = f"{model}(search={use_search}): 0 valid items out of {len(raw_items)} raw items"
+                print(f"Attempt {last_err}", flush=True)
             except Exception as exc:
                 last_err = f"{model}(search={use_search}): {exc}"
                 print(f"Attempt {last_err}", flush=True)
@@ -467,7 +485,7 @@ def load_existing_curated(today):
         if age > 7:
             continue
         item = dict(item)
-        if item.get("category") == "papers" and item.get("bucket") == "latest" and data.get("date") == today.isoformat():
+        if data.get("date") == today.isoformat() and item.get("bucket") == "latest":
             item["bucket"] = "latest"
         else:
             item["bucket"] = "latest" if age <= 0 else "recent"
@@ -620,13 +638,13 @@ def main():
             return
         raise
 
-    new_urls = {lk["url"] for item in today_curated for lk in item.get("links", [])}
+    new_urls = {norm_url(lk["url"]) for item in today_curated for lk in item.get("links", [])}
     merged = list(today_curated)
     for old_item in existing_items:
-        old_urls = {lk["url"] for lk in old_item.get("links", [])}
+        old_urls = {norm_url(lk["url"]) for lk in old_item.get("links", [])}
         if old_urls & new_urls:
             continue
-        if old_item.get("bucket") == "latest" and old_item.get("date") != today_str and old_item.get("category") != "x":
+        if old_item.get("bucket") == "latest" and old_item.get("date") != today_str:
             old_item = dict(old_item, bucket="recent")
         merged.append(old_item)
 
