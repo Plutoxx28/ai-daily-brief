@@ -8,25 +8,29 @@
       "source": "OpenAI",
       "date": "2026-12-03",
       "bucket": "latest",
-      "title": "OpenAI 将主动式智能体 Dots 推向全球 Plus 用户，并联合 AWS 与 Salesforce 加码企业安全与工作流",
-      "summary": "OpenAI 面向全球 ChatGPT Plus 用户开放主动式智能体 Dots 并上线美国区 Wallet 支付；同时联合 Salesforce 在 ChatGPT 与 Dots 中嵌入 CRM 工作流，并在 AWS re:Invent 上线 GPT-6 Cyber、Bedrock 托管智能体及 2500 万美元安全额度。经济研究报告显示，4 至 11 月企业用户对前沿推理模型的周调用量增长 3.5 倍，远超整体 1.4 倍增速。",
-      "takeaway": "Dots 下放 Plus 并引入 Wallet 支付，OpenAI 正抢先把聊天框改造成带交易权限的跨应用代理入口。",
+      "title": "OpenAI 向 Plus 全球开放主动助手 dots，并携手 AWS 推 GPT-6 Cyber 进驻 Bedrock",
+      "summary": "OpenAI 宣布主动式后台助手 dots 面向全球 ChatGPT Plus 及欧洲用户开放，新增活动视图、Wallet 支付与超万个插件，并深化 Salesforce 工作流集成。企业侧携手 AWS 将 GPT-6 Cyber、Sol/Luna 上线 Bedrock，推出托管 Agent 预览并资助 2500 万美元额度；经济研究另显示企业前沿推理周均调用 7 个月暴涨 3.5 倍。",
+      "takeaway": "把异步 Agent 与钱包塞进 20 美元 Plus 套餐，OpenAI 正用高频日常代办抢占终端事务默认入口。",
       "links": [
         {
-          "label": "Dots 全球 Plus 开放",
+          "label": "Plus 全球上线 dots 助手",
           "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
         },
         {
-          "label": "携手 AWS 加码企业安全",
+          "label": "OpenAI 与 AWS 深化合作",
           "url": "https://openai.com/index/openai-aws-reinvent-2026"
         },
         {
-          "label": "Salesforce 集成合作",
+          "label": "前沿智能企业需求研究报告",
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+        },
+        {
+          "label": "Salesforce 工作流合作升级",
           "url": "https://openai.com/index/expanding-our-salesforce-partnership"
         },
         {
-          "label": "前沿推理需求经济报告",
-          "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+          "label": "联合声明加速后量子密码迁移",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography"
         }
       ],
       "keywords": [
@@ -35,15 +39,15 @@
           "type": "company"
         },
         {
-          "label": "AWS",
-          "type": "company"
-        },
-        {
           "label": "GPT-6 Cyber",
           "type": "model"
         },
         {
-          "label": "Dots",
+          "label": "dots",
+          "type": "product"
+        },
+        {
+          "label": "Amazon Bedrock",
           "type": "product"
         }
       ],
@@ -57,20 +61,24 @@
       "source": "Google DeepMind",
       "date": "2026-12-03",
       "bucket": "latest",
-      "title": "Google DeepMind 发布 Gemini 4 Live 实时语音及翻译模型，并开源单卡可运行的细胞模型 CellGemma",
-      "summary": "Google DeepMind 发布 Gemini 4 Live 与 Live Translate：前者首音延迟缩减超 3 倍至 0.39 秒，单接口支持可调思考深度（客服评测由 65.1% 升至 79.6%）及主动视频提醒；后者支持 70 余种语言、2 秒内启译。此外，开源生物模型 CellGemma 基于 5.64 亿细胞状态训练，单卡即可筛选肿瘤免疫药物；Antigravity 同步上线文献抽取与引用核验套件。",
-      "takeaway": "Gemini 4 Live 将快慢思考合入同一接口并支持主动视频插话，语音产品不再被迫在低延迟和复杂推理间二选一。",
+      "title": "Google DeepMind 发布 Gemini 4 Live 实时音视频模型与开源生物模型 CellGemma",
+      "summary": "Google DeepMind 发布 Gemini 4 Live 与 Live Translate，首字延迟降至 0.39 秒（提速超 3 倍），支持 70 余语种同传、2000+ 音色及画面主动开口，将搭载于 12 月 10 日智能眼镜。科研侧开源细胞预测模型 CellGemma（32 项基准全胜并获 CAR-T 湿实验验证），并在 Antigravity 上线文献数据集提取与引文核查插件。",
+      "takeaway": "0.39 秒响应加画面主动开口是智能眼镜的门槛指标，跨过它多模态才真正变成随身感官外设。",
       "links": [
         {
-          "label": "Gemini 4 实时语音模型",
+          "label": "Gemini 4 Live 与同传发布",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
         },
         {
-          "label": "CellGemma 开源生物模型",
+          "label": "14 个 Gemini 4 开发者项目",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/"
+        },
+        {
+          "label": "开源细胞反应模型 CellGemma",
           "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
         },
         {
-          "label": "科研文献抽取与引用核验",
+          "label": "Antigravity 文献核查插件",
           "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
         }
       ],
@@ -96,34 +104,78 @@
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__.max-600x600.format-webp.webp"
     },
     {
-      "id": "8700475023855119c794",
+      "id": "fbfe7127e67a7bb4d03e",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-02",
+      "bucket": "latest",
+      "title": "Anthropic 首次通过 AWS AI Factories 实现本地化部署，红队盲测挖出 macOS 与 Rust 零日漏洞",
+      "summary": "Anthropic 联手 AWS 通过 AI Factories 首次将 Claude 全系部署至企业本地机房，依托 Nitro v7 实现数据零留存并公测 Bedrock 托管 Agent。Frontier Red Team 同日证实，Claude 仅靠自主代码审查便在 21 个历史逻辑漏洞盲测中找回 11 个（Fuzzing 均为 0），更在 macOS 与 Rust 固件中挖出 CVE-2026-43783 等真实零日漏洞。",
+      "takeaway": "Nitro v7 本地闭环撬动合规大单，而盲测完胜 Fuzzing 让逻辑审计成高溢价刚需。",
+      "links": [
+        {
+          "label": "Claude 进驻 AWS 本地工厂",
+          "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+        },
+        {
+          "label": "无预言机逻辑漏洞挖掘研究",
+          "url": "https://www.anthropic.com/research/finding-logic-bugs"
+        },
+        {
+          "label": "联合声明加速后量子密码迁移",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Mythos",
+          "type": "model"
+        },
+        {
+          "label": "AWS AI Factories",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories/opengraph-image/og"
+    },
+    {
+      "id": "90c4891c85fe7f408c8e",
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-12-03",
       "bucket": "latest",
-      "title": "Google 披露 Ironwood 8K 芯片集群 MoE 训练基准，并推出智能体语义治理与单次 API 多模态检索",
-      "summary": "Google 公布在 8,192 颗 Ironwood TPU 上训练 DeepSeek-V3 671B 的通信隐藏与 FP8 优化，并推出跨机房通信量降超 60 倍的 Streaming DiLoCo 及 Gemma 4 多轮智能体 RL 方案。应用层方面，Vertex AI 上线单 API 多模态带引文检索，Agent Gateway 语义治理策略则将 AgentDojo 攻击成功率从 48.7% 压至 0.9%。",
-      "takeaway": "云厂商正把多模态切片检索与意图级安全拦截做进默认网关，RAG 和安全护栏类独立中间件的生存空间会被迅速压缩。",
+      "title": "Google 工程博客揭秘 8192 颗 Ironwood 训 DeepSeek-V3，并推 Agent 语义治理与跨云监控",
+      "summary": "Google 工程博客集中披露底层算力与 Agent 架构更新：在 8,192 颗 Ironwood (TPU7x) 上完成 DeepSeek-V3 671B 预训练基准；Vertex AI 上线一键带溯源引用的 Agent Retrieval 及 Tunix+Gemma 4 多轮强化学习方案；安全侧推出内联语义治理策略，将 AgentDojo 攻击率从 48.7% 压至 0.9%，并支持跨云异常遥测与私有 MCP 鉴权。",
+      "takeaway": "把防注入做成网关层自然语言策略，等于把 Agent 安全从微调解耦成可热更新的运维规则。",
       "links": [
         {
-          "label": "语义治理防意图劫持",
-          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+          "label": "8K Ironwood 训 MoE 基准一",
+          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/"
         },
         {
-          "label": "多模态单次 API 检索",
-          "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
-        },
-        {
-          "label": "Ironwood 8K 芯片基准",
+          "label": "Ironwood 峰值性能优化 Part 2",
           "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
         },
         {
-          "label": "跨城域分布式训练优化",
-          "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
+          "label": "语义治理将攻击率压至 0.9%",
+          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
         },
         {
-          "label": "Gemma 4 智能体强化学习",
+          "label": "一键式多模态 Agent 检索 API",
+          "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+        },
+        {
+          "label": "Gemma 4 多轮 Agentic RL",
           "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
+        },
+        {
+          "label": "跨云 Agent 异常行为遥测监控",
+          "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
         }
       ],
       "keywords": [
@@ -132,11 +184,11 @@
           "type": "company"
         },
         {
-          "label": "DeepSeek-V3",
+          "label": "Gemma 4",
           "type": "model"
         },
         {
-          "label": "Gemma 4",
+          "label": "DeepSeek-V3",
           "type": "model"
         },
         {
@@ -144,15 +196,110 @@
           "type": "product"
         }
       ],
-      "visual_motif": "chip_compute",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
+      "visual_motif": "cloud_agent",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Ironwood_header_banner.2e16d0ba.fill-1200x600.jpg"
+    },
+    {
+      "id": "29d6aa94ccb4ed04d290",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "3AGameFactory-GameBench：全流程分阶段评测大模型真实游戏开发能力",
+      "summary": "针对现有游戏生成基准仅覆盖短片段、缺乏长链路诊断的缺陷，北京大学提出全周期游戏开发基准 3AGameFactory-GameBench（开源仓库已获 1557 Stars）。该基准将复杂游戏研发拆解为白盒框架搭建、独立资产生成与试玩测试调优三大阶段，既支持对单环节失败进行精细归因，又以最终可玩成品作为端到端验收标准。",
+      "takeaway": "长链路创作型 Agent 不能只按成品打分，拆解阶段门控与试玩闭环才是可落地的验收粒度。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.01413"
+        },
+        {
+          "label": "GitHub 开源基准仓库",
+          "url": "https://github.com/OpenDCAI/GameFactory-3A"
+        }
+      ],
+      "tag": "arXiv:2612.01413 · Top 1",
+      "keywords": [
+        {
+          "label": "Peking University",
+          "type": "company"
+        },
+        {
+          "label": "3AGameFactory-GameBenc",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.01413v2/figure1_teaser.png"
+    },
+    {
+      "id": "a7d644ec82e08b8b65be",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "EnterpriseSim：用 PostgreSQL 事务状态硬核验证企业级 Agent 并发可靠性",
+      "summary": "传统单线程评测忽视了 Agent 表面结单却写坏数据库的致命隐患。佐治亚理工开源基于 PostgreSQL 的事务沙盒 EnterpriseSim，涵盖 6 个跨部门场景共 83 项任务（53 项多并发故障），引入网络超时与 4 个后台并发 Worker，弃用 LLM 裁判而直接断言 SQL 状态并支持确定性回放。在 3619 次测试中，即便有提示词引导，模型多故障通过率仍从 98.1% 骤降至 47.2%。",
+      "takeaway": "拿真实数据库并发回放和 SQL 终态做硬断言，直接撕掉单次成功率的虚假安全感。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.01881"
+        }
+      ],
+      "tag": "arXiv:2612.01881 · Top 2",
+      "keywords": [
+        {
+          "label": "Georgia Institute of T",
+          "type": "company"
+        },
+        {
+          "label": "EnterpriseSim",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.01881v1/fig0_a2_architecture_stack.png"
+    },
+    {
+      "id": "aae2b511c02e1a05a6c0",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-03",
+      "bucket": "latest",
+      "title": "72 万条轨迹因子审计：Agent 技能何时奏效、自进化 Skill 为何停滞",
+      "summary": "针对业界常将 Skill、Harness 与推理预算的增益笼统平均化的误区，本研究在 9 个基准、4 类模型、4 级 Harness 与 4 种 Skill 条件下开展超 72 万条轨迹的控制变量因子实验。结果显示干预措施彼此交互而非线性叠加，某设置下提分 66 点的 Skill 换用框架后仅剩 2 点；且 Agent 自进化 Skill 极少超越几行人工规则，易过拟合快捷键并在跨模型迁移时失效。",
+      "takeaway": "在旧底座有效的 Skill 换模型或框架后可能归零，提示工程必须绑定底座做回归评测。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2611.29290"
+        },
+        {
+          "label": "GitHub 开源实验代码",
+          "url": "https://github.com/Zihan-Zoe/same-skill-different-harness"
+        }
+      ],
+      "tag": "arXiv:2611.29290 · Top 3",
+      "keywords": [
+        {
+          "label": "SkillOpt",
+          "type": "product"
+        },
+        {
+          "label": "BigCodeBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2611.29290v2/overview_three_findings.svg"
     },
     {
       "id": "11b9e8f891321864e73b",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "代码智能体榜单失真审计：Terminal-Bench 与 SWE-bench 无法证明脚手架的跨模型收益",
       "summary": "研究者审计 Terminal-Bench 2.0 与 SWE-bench Verified 榜单，检验脚手架优势是否具有模型特异性。严格验证需在同协议下完成“双模型×双脚手架”四格对照，但两大榜单 Top 20 中无一具备 30 天内同版本脚手架的完整对照记录（Terminal-Bench 最新 6 项单模型结果零达标），公开榜单实则混杂了协议差异，无法支撑归因对比。",
       "takeaway": "别再拿公开榜单前十名直接决定换模型还是改脚手架，选型前必须自建固定脚手架版本的受控 A/B 对照测试。",
@@ -181,7 +328,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "前瞻计算缩放定律：让智能体在任务到来前“预习”环境，测试时推理预算直降 15 倍",
       "summary": "针对智能体通常能提前访问代码库或文件系统、却只在收到指令后才开始思考的低效现状，论文提出“前瞻计算（Proactive Compute）”范式并在 4 个模型家族、9 个基准上做 Token 级预算缩放评测。结果显示，任务到来前先消耗 128k Token 进行离线预学习，可让 T=64 预算的求解器在 SWE-QA-Pro 和 StudyBench 上达到原本需要 15 倍与 7 倍测试时算力才能实现的准确率。",
       "takeaway": "长任务 Agent 不必全靠用户提问后再堆推理时长，把环境索引和仓库预习前置到空闲期是更划算的算力换体验策略。",
@@ -210,7 +357,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "长程智能体崩溃恢复实测：缺失完整会话快照导致 TauBench 通过率跌至 78% 且算力多耗 25%",
       "summary": "长程工具调用智能体一旦在执行中途崩溃，恢复时究竟该持久化哪些状态？论文在确定性推理环境下，对 TauBench 与 AppWorld 注入不同深度的 LLM 调用边界崩溃故障。实验表明，仅当恢复包含工具返回结果的完整对话快照时，才能在任意深度实现无损复现；若缺失该快照，TauBench 通过率跌至 78%（AppWorld 为 95%），且即便恢复成功也会额外消耗 22% 至 25% 的 Token。",
       "takeaway": "小时级托管 Agent 的真正门槛不是模型智商，而是工具执行边界的状态快照持久化，否则重试成本和失败率会直接失控。",
