@@ -46,7 +46,7 @@
       font-family: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "Georgia", serif;
     }
     .font-mono-meta {
-      font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
     }
 
     /* True fluid editorial container: full-bleed on mobile, graceful expansion up to 1640px on ultrawide monitors */
@@ -1098,10 +1098,11 @@
 
           html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
           papers.forEach(function (p, idx) {
-            const citation = p.tag ? p.tag.split(' · ')[0] : p.date;
+            const citation = p.tag ? p.tag.split(' · ')[0] : '';
+            const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
             html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
             html += '<div>';
-            html += '<div class="flex items-baseline gap-2.5 mb-5"><span class="font-masthead text-4xl xl:text-[42px] leading-none ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-0.5">' + escapeHtml(citation) + '</div></div></div>';
+            html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
             html += '<div class="h-20 xl:h-24 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgConceptDiagram(p, 'mini') + '</div>';
             html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
             html += renderKeywordsRow(p, 'mt-3');
