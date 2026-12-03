@@ -14,7 +14,7 @@ from urllib.parse import quote, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-ZONE = ZoneInfo("America/Denver")
+ZONE = ZoneInfo("Asia/Shanghai")
 
 COMPANY_FEED_CATALOG = {
     "openai": ["https://openai.com/news/rss.xml"],
@@ -49,7 +49,8 @@ BLOG_FEED_CATALOG = {
 GEMINI_MODELS = [
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
-    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
 ]
 
 
@@ -515,7 +516,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     unmatched_companies = enabled_summary.get("search_companies", [])
     unmatched_x = enabled_summary.get("enabled_x", [])
 
-    prompt = f"""你是「AI 资讯早报」资深主编，读者是一位非写代码出身、但重度使用 AI 工具提升个人学习、日常工作效率并搭建个人产品的产品构建者。
+    prompt = f"""你是「AI 资讯早报」资深主编，读者是一位深度关注前沿模型、产品形态与落地实践的 AI 产品经理。
 今天日期是 {today_str}。请根据下方用户启用的订阅源清单与官方一手候选池整理今日中文早报 JSON。
 
 当前用户启用的订阅源（仅允许输出这些已启用来源的内容）：
@@ -728,34 +729,61 @@ def write_outputs(data: dict):
         shutil.copy(ROOT / "logo.png", output / "logo.png")
 
 
+def sync_site_only():
+    output = ROOT / "_site"
+    output.mkdir(exist_ok=True)
+    for fname in ("latest.json", "index.html", "sources.json", "logo.png"):
+        src = ROOT / fname
+        if src.is_file():
+            shutil.copy(src, output / fname)
+
+
 def main():
     today = datetime.now(ZONE).date()
     today_str = today.isoformat()
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    changed_sources = os.environ.get("SOURCES_CHANGED", "").strip() == "1"
     sources_cfg = load_sources_config()
     existing_date, existing_items = load_existing_curated(today)
     has_key = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+    print(
+        f"Run context: event={event_name or 'local'}, today={today_str} (Asia/Shanghai), "
+        f"existing_date={existing_date}, has_gemini_key={has_key}, sources_changed={changed_sources}",
+        flush=True,
+    )
 
     enabled_companies = [s["name"] for s in sources_cfg.get("companies", []) if s.get("enabled")]
     enabled_blogs = [s for s in sources_cfg.get("blogs", []) if s.get("enabled")]
     enabled_x = [s["name"] for s in sources_cfg.get("x", []) if s.get("enabled")]
     enabled_papers = [s["name"] for s in sources_cfg.get("papers", []) if s.get("enabled")]
 
-    if not has_key and existing_items:
-        print("GEMINI_API_KEY not set; preserving curated latest.json.", flush=True)
-        write_outputs({"date": existing_date or today_str, "failed": [], "items": existing_items})
+    # Routine code/UI push (not sources.json): only sync static site without rewriting latest.json or spending Gemini quota.
+    if event_name == "push" and not changed_sources and (ROOT / "latest.json").is_file():
+        print("Routine push event; preserving existing latest.json and syncing _site.", flush=True)
+        sync_site_only()
         return
 
-    # Only skip rebuild on push if sources.json was NOT changed and today's brief is already curated.
-    changed_sources = os.environ.get("SOURCES_CHANGED", "").strip() == "1"
+    # Idempotent skip for backup cron slot if today's edition is already curated.
     if (
-        existing_date == today_str
+        event_name == "schedule"
+        and existing_date == today_str
         and any(i.get("bucket") == "latest" for i in existing_items)
-        and os.environ.get("GITHUB_EVENT_NAME") == "push"
-        and not changed_sources
     ):
-        print(f"Curated brief for {today_str} is already up to date; syncing _site.", flush=True)
-        write_outputs({"date": today_str, "failed": [], "items": existing_items})
+        print(f"Scheduled brief for {today_str} is already up to date; syncing _site.", flush=True)
+        sync_site_only()
         return
+
+    if not has_key:
+        if event_name in ("schedule", "workflow_dispatch") or changed_sources:
+            raise RuntimeError(
+                "GEMINI_API_KEY is empty! Check Repository secrets (GEMINI_API_KEY or GEMINI) in GitHub Actions settings."
+            )
+        if (ROOT / "latest.json").is_file():
+            print("GEMINI_API_KEY not set in local run; syncing existing _site.", flush=True)
+            sync_site_only()
+            return
+        raise RuntimeError("GEMINI_API_KEY is not set and no existing latest.json found.")
 
     raw_candidates, failed, search_companies = [], [], []
     seen_urls = set()
@@ -838,9 +866,15 @@ def main():
     fresh_pool = [
         c for c in raw_candidates if (c["category"] in ("companies", "blogs") and c["age"] <= 1)
     ][:28] + [c for c in raw_candidates if c["category"] == "papers"][:15]
+    print(
+        f"Collected {len(raw_candidates)} raw candidates, {len(fresh_pool)} in fresh_pool "
+        f"(search_companies={search_companies}, enabled_x={enabled_x})",
+        flush=True,
+    )
 
-    if not fresh_pool and not search_companies and existing_items:
-        write_outputs({"date": today_str, "failed": failed, "items": existing_items})
+    if not fresh_pool and not search_companies and (ROOT / "latest.json").is_file():
+        print("No fresh candidates found; preserving existing latest.json and syncing _site.", flush=True)
+        sync_site_only()
         return
 
     enabled_summary = {
@@ -855,8 +889,10 @@ def main():
         today_curated = curate_with_gemini(today_str, fresh_pool, enabled_summary)
     except Exception as exc:
         print(f"Gemini curation error: {exc}", flush=True)
-        if existing_items:
-            write_outputs({"date": existing_date or today_str, "failed": failed, "items": existing_items})
+        if event_name in ("schedule", "workflow_dispatch") or changed_sources:
+            raise
+        if (ROOT / "latest.json").is_file():
+            sync_site_only()
             return
         raise
 
@@ -866,7 +902,7 @@ def main():
         old_urls = {norm_url(lk["url"]) for lk in old_item.get("links", [])}
         if old_urls & new_urls:
             continue
-        if old_item.get("bucket") == "latest" and old_item.get("date") != today_str:
+        if old_item.get("bucket") == "latest":
             old_item = dict(old_item, bucket="recent")
             old_item.pop("is_lead", None)
         merged.append(old_item)
