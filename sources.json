@@ -1,15 +1,9 @@
 {
-  "updatedAt": "2026-12-01T04:11:03.681Z",
+  "updatedAt": "2026-12-03T03:00:21.782Z",
   "companies": [
     {
       "id": "c-deepseek",
       "name": "DeepSeek",
-      "enabled": true,
-      "builtIn": true
-    },
-    {
-      "id": "c-perplexity",
-      "name": "Perplexity",
       "enabled": true,
       "builtIn": true
     },
