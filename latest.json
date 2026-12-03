@@ -173,7 +173,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "benchmark"
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.00693v1/fig_top20.svg"
     },
     {
       "id": "8e047757446b1de80784",
@@ -201,7 +202,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "workspace"
+      "visual_motif": "workspace",
+      "image": "https://arxiv.org/html/2612.00191v1/figures/out/fig1_teaser.png"
     },
     {
       "id": "20398f09d355a312891d",
@@ -284,7 +286,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "search_corpus"
+      "visual_motif": "search_corpus",
+      "image": "https://arxiv.org/html/2612.00339v1/overview_v2.png"
     },
     {
       "id": "anthropic-2026-12-01-projects-beta",
@@ -343,7 +346,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "benchmark"
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2611.39662v1/figures/approved_v10/method_spacious_v16.png"
     },
     {
       "id": "paper-jarvis-bench-2611-40844",
@@ -367,7 +371,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "memory_graph"
+      "visual_motif": "memory_graph",
+      "image": "https://arxiv.org/html/2611.40844v1/persona_fig1.png"
     },
     {
       "id": "paper-mexas-2611-41869",
@@ -403,7 +408,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "search_corpus"
+      "visual_motif": "search_corpus",
+      "image": "https://arxiv.org/html/2611.41869v1/fig_mexas_intro_examples.png"
     },
     {
       "id": "openai-2026-11-30-control",
@@ -551,7 +557,8 @@
           "type": "product"
         }
       ],
-      "visual_motif": "benchmark"
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2611.37670v1/overview.png"
     }
   ]
 }

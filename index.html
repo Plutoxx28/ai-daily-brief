@@ -81,7 +81,12 @@
       filter: grayscale(62%) contrast(1.06);
       transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .ed-fig-frame:hover .ed-cover-img {
+    .ed-cover-img-paper {
+      filter: grayscale(35%) contrast(1.04);
+      transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ed-fig-frame:hover .ed-cover-img,
+    .ed-fig-frame:hover .ed-cover-img-paper {
       filter: grayscale(0%) contrast(1.02);
       transform: scale(1.018);
     }
@@ -519,8 +524,27 @@
         return 'model_release';
       }
 
-      function svgConceptDiagram(item, mode) {
-        const motif = inferVisualMotif(item);
+      const ALL_MOTIFS = Object.keys(MOTIF_LABELS);
+
+      function pickDistinctMotif(item, usedMotifs) {
+        const base = inferVisualMotif(item);
+        if (!usedMotifs || !usedMotifs.has(base)) {
+          if (usedMotifs) usedMotifs.add(base);
+          return base;
+        }
+        const start = hashStr(String(item.id || item.title || '')) % ALL_MOTIFS.length;
+        for (let offset = 0; offset < ALL_MOTIFS.length; offset++) {
+          const cand = ALL_MOTIFS[(start + offset) % ALL_MOTIFS.length];
+          if (!usedMotifs.has(cand)) {
+            usedMotifs.add(cand);
+            return cand;
+          }
+        }
+        return base;
+      }
+
+      function svgConceptDiagram(item, mode, motifOverride) {
+        const motif = motifOverride || inferVisualMotif(item);
         const kws = getItemKeywords(item);
         const k0 = escapeHtml((kws[0] || item.source || 'AI').slice(0, 16));
         const k1 = escapeHtml((kws[1] || 'CORE').slice(0, 16));
@@ -558,14 +582,48 @@
               <polygon points="134,24 154,35 154,57 134,68 114,57 114,35" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
               <polygon points="174,24 194,35 194,57 174,68 154,57 154,35" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.5"/>
               <circle cx="134" cy="46" r="5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
+          } else if (motif === 'cloud_agent') {
+            inner = `<ellipse cx="130" cy="44" rx="92" ry="26" stroke="${ink}" stroke-opacity="0.24" stroke-dasharray="3 3"/>
+              <line x1="130" y1="44" x2="56" y2="24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.65"/>
+              <line x1="130" y1="44" x2="204" y2="24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.65"/>
+              <line x1="130" y1="44" x2="196" y2="66" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.65"/>
+              <line x1="130" y1="44" x2="66" y2="66" stroke="${ink}" stroke-width="0.7" stroke-dasharray="2 2" stroke-opacity="0.5"/>
+              <circle cx="130" cy="44" r="14" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
+              <circle cx="130" cy="44" r="4.5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+              <circle cx="56" cy="24" r="3" fill="${ink}"/><circle cx="204" cy="24" r="3" fill="${bg}" stroke="${ink}" stroke-width="1"/>
+              <circle cx="196" cy="66" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/><circle cx="66" cy="66" r="2.5" fill="${ink}"/>`;
+          } else if (motif === 'workspace') {
+            inner = `<rect x="44" y="14" width="76" height="44" fill="${bg}" stroke="${ink}" stroke-opacity="0.35" stroke-width="0.8"/>
+              <rect x="92" y="22" width="76" height="44" fill="${bg}" stroke="${ink}" stroke-opacity="0.58" stroke-width="0.85"/>
+              <rect x="140" y="30" width="76" height="44" fill="${yFill}" stroke="${ink}" stroke-width="0.95"/>
+              <line x1="56" y1="36" x2="204" y2="36" stroke="${ink}" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+              <circle cx="178" cy="52" r="5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>`;
+          } else if (motif === 'chip_compute') {
+            inner = `<rect x="44" y="16" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="88" y="16" width="32" height="22" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
+              <rect x="132" y="16" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="176" y="16" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="44" y="50" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="88" y="50" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="132" y="50" width="32" height="22" fill="${yFill}" stroke="${ink}" stroke-width="0.9"/>
+              <rect x="176" y="50" width="32" height="22" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <circle cx="104" cy="27" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/>
+              <circle cx="148" cy="61" r="3" fill="${yellow}" stroke="${ink}" stroke-width="0.8"/>`;
+          } else if (motif === 'model_release') {
+            inner = `<circle cx="130" cy="44" r="16" fill="${yFill}"/>
+              <ellipse cx="130" cy="44" rx="88" ry="22" transform="rotate(-12 130 44)" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.65"/>
+              <ellipse cx="130" cy="44" rx="88" ry="22" transform="rotate(14 130 44)" stroke="${ink}" stroke-width="0.7" stroke-opacity="0.42"/>
+              <circle cx="130" cy="44" r="22" stroke="${ink}" stroke-width="0.9" stroke-opacity="0.8"/>
+              <circle cx="130" cy="44" r="4.5" fill="${yellow}" stroke="${ink}" stroke-width="0.9"/>
+              <circle cx="204" cy="30" r="3" fill="${bg}" stroke="${ink}" stroke-width="1"/>`;
           } else {
-            inner = `<line x1="10" y1="44" x2="250" y2="44" stroke="${ink}" stroke-opacity="0.14"/>
-              <rect x="28" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
-              <rect x="104" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.75" stroke-opacity="0.45"/>
-              <rect x="180" y="18" width="52" height="52" stroke="${ink}" stroke-width="0.9" stroke-dasharray="3 2"/>
-              <rect x="192" y="30" width="28" height="28" fill="${yellow}" fill-opacity="0.9" stroke="${ink}" stroke-width="0.9"/>
-              <path d="M80 44h24M156 44h24" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.7"/>
-              <circle cx="54" cy="44" r="2.5" fill="${ink}"/><circle cx="130" cy="44" r="2.5" fill="${ink}"/><circle cx="206" cy="44" r="2.5" fill="${ink}"/>`;
+            // benchmark
+            inner = `<line x1="28" y1="68" x2="232" y2="68" stroke="${ink}" stroke-width="0.85"/>
+              <line x1="28" y1="16" x2="28" y2="68" stroke="${ink}" stroke-opacity="0.28"/>
+              <rect x="52" y="42" width="28" height="26" stroke="${ink}" stroke-opacity="0.45" stroke-width="0.75"/>
+              <rect x="98" y="32" width="28" height="36" stroke="${ink}" stroke-opacity="0.65" stroke-width="0.8"/>
+              <rect x="144" y="18" width="34" height="50" fill="${yellow}" fill-opacity="0.88" stroke="${ink}" stroke-width="0.95"/>
+              <circle cx="204" cy="22" r="3.5" fill="${ink}"/>`;
           }
           return `<svg viewBox="0 0 260 88" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
         }
@@ -681,34 +739,52 @@
         if (!item) return;
         const mode = frame.getAttribute('data-visual-mode') || 'lead';
         const figCode = frame.getAttribute('data-fig-code') || 'FIG.01';
+        const resolvedMotif = frame.getAttribute('data-resolved-motif') || inferVisualMotif(item);
         const mediaBox = frame.querySelector('[data-visual-media]');
         if (mediaBox) {
-          mediaBox.innerHTML = svgConceptDiagram(item, mode);
+          mediaBox.style.backgroundColor = '';
+          mediaBox.innerHTML = svgConceptDiagram(item, mode, resolvedMotif);
         }
         const capEl = frame.querySelector('[data-visual-caption]');
         if (capEl) {
-          const motifLabel = MOTIF_LABELS[inferVisualMotif(item)] || 'DIAGRAM';
-          capEl.textContent = figCode + ' / ' + (item.source || 'AI').toUpperCase().slice(0, 18) + ' · ' + motifLabel;
+          const motifLabel = MOTIF_LABELS[resolvedMotif] || 'DIAGRAM';
+          const srcPrefix = mode === 'paper' ? 'ARXIV' : (item.source || 'AI').toUpperCase().slice(0, 18);
+          capEl.textContent = figCode + ' / ' + srcPrefix + ' · ' + motifLabel;
         }
       };
 
-      function renderVisualPlate(item, mode, figCode, usedImages) {
+      function renderVisualPlate(item, mode, figCode, usedImages, usedMotifs) {
         VISUAL_ITEM_CACHE[item.id] = item;
+        const isPaper = mode === 'paper';
         const imgUrl = (item.image && String(item.image).startsWith('https://')) ? String(item.image) : '';
         const useTierA = Boolean(imgUrl && (!usedImages || !usedImages.has(imgUrl)));
         if (useTierA && usedImages) usedImages.add(imgUrl);
 
-        const motifLabel = MOTIF_LABELS[inferVisualMotif(item)] || 'DIAGRAM';
-        const capText = escapeHtml(figCode + ' / ' + (item.source || 'AI').toUpperCase().slice(0, 18) + ' · ' + (useTierA ? 'OFFICIAL' : motifLabel));
-        const mediaHtml = useTierA
-          ? '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.title) + '" loading="' + (mode === 'lead' ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer" class="ed-cover-img h-full w-full object-cover" onerror="window.__edImgFallback(this)" onload="if(this.naturalWidth<120)window.__edImgFallback(this)" />'
-          : svgConceptDiagram(item, mode);
+        // Always assign a distinct non-colliding fallback motif in case Tier B renders now or after onerror
+        const resolvedMotif = useTierA
+          ? inferVisualMotif(item)
+          : pickDistinctMotif(item, usedMotifs);
+        const motifLabel = MOTIF_LABELS[resolvedMotif] || 'DIAGRAM';
+        const srcPrefix = isPaper ? 'ARXIV' : (item.source || 'AI').toUpperCase().slice(0, 18);
+        const tierALabel = isPaper ? 'FIGURE' : 'OFFICIAL';
+        const capText = escapeHtml(figCode + ' / ' + srcPrefix + ' · ' + (useTierA ? tierALabel : motifLabel));
 
-        return '<div class="ed-fig-frame ed-bg-soft border ed-border p-2.5 xl:p-3" data-visual-frame="1" data-item-id="' + escapeHtml(item.id) + '" data-visual-mode="' + mode + '" data-fig-code="' + escapeHtml(figCode) + '">'
-          + '<div class="aspect-[16/9] w-full overflow-hidden bg-[#EAEAE6]" data-visual-media="1">'
+        const imgCls = isPaper
+          ? 'ed-cover-img-paper h-full w-full object-contain p-1.5'
+          : 'ed-cover-img h-full w-full object-cover';
+        const mediaBg = isPaper && useTierA ? 'bg-[#FAF9F5]' : 'bg-[#EAEAE6]';
+        const frameBg = isPaper ? 'p-2' : 'ed-bg-soft p-2.5 xl:p-3';
+        const frameStyle = isPaper ? ' style="background-color: var(--ed-bg);"' : '';
+
+        const mediaHtml = useTierA
+          ? '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.title) + '" loading="' + (mode === 'lead' ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer" class="' + imgCls + '" onerror="window.__edImgFallback(this)" onload="if(this.naturalWidth<120)window.__edImgFallback(this)" />'
+          : svgConceptDiagram(item, mode, resolvedMotif);
+
+        return '<div class="ed-fig-frame border ed-border ' + frameBg + '"' + frameStyle + ' data-visual-frame="1" data-item-id="' + escapeHtml(item.id) + '" data-visual-mode="' + mode + '" data-fig-code="' + escapeHtml(figCode) + '" data-resolved-motif="' + escapeHtml(resolvedMotif) + '">'
+          + '<div class="aspect-[16/9] w-full overflow-hidden ' + mediaBg + '" data-visual-media="1">'
           + mediaHtml
           + '</div>'
-          + '<div class="mt-2.5 flex items-center justify-between font-mono-meta text-[11px] tracking-wider ed-ink-3">'
+          + '<div class="mt-2 flex items-center justify-between font-mono-meta text-[11px] tracking-wider ed-ink-3">'
           + '<span class="inline-flex items-center gap-2 truncate"><span class="h-2 w-2 shrink-0" style="background-color: var(--ed-yellow);"></span><span class="truncate" data-visual-caption="1">' + capText + '</span></span>'
           + '<span class="ed-ink-4 shrink-0">+</span>'
           + '</div></div>';
@@ -1023,6 +1099,8 @@
         const restNonPapers = lead ? nonPapers.filter(i => i.id !== lead.id) : [];
         const orderedIndex = (lead ? [lead] : []).concat(restNonPapers).concat(papers);
         const usedImages = new Set();
+        const usedNewsMotifs = new Set();
+        const usedPaperMotifs = new Set();
 
         let html = '';
 
@@ -1046,7 +1124,7 @@
 
           // Right 5 cols: Tier A Official Visual Plate (or Tier B Concept SVG) + Clickable Index
           html += '<div class="lg:col-span-5 space-y-8">';
-          html += renderVisualPlate(lead, 'lead', 'FIG.01', usedImages);
+          html += renderVisualPlate(lead, 'lead', 'FIG.01', usedImages, usedNewsMotifs);
           html += '<div class="border-t ed-border-mid pt-5 space-y-3">';
           html += '<div class="flex items-center justify-between font-mono-meta text-xs tracking-widest ed-ink-3 uppercase"><span>本期导览 · INDEX</span><span>' + String(orderedIndex.length).padStart(2, '0') + ' ITEMS</span></div>';
           orderedIndex.forEach(function (it, idx) {
@@ -1068,7 +1146,7 @@
             const item = restNonPapers[0];
             html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
             html += '<div class="lg:col-span-5"><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages, usedNewsMotifs) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
             html += '</article>';
           } else {
             html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
@@ -1078,7 +1156,7 @@
               const figCode = 'FIG.' + String(idx + 2).padStart(2, '0');
               html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
               html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
-              html += '<div class="mb-5">' + renderVisualPlate(item, 'card', figCode, usedImages) + '</div>';
+              html += '<div class="mb-5">' + renderVisualPlate(item, 'card', figCode, usedImages, usedNewsMotifs) + '</div>';
               html += '<h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>';
               html += renderKeywordsRow(item, 'mt-3.5');
               html += '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>';
@@ -1094,16 +1172,17 @@
         // 3. UNIFIED LIGHT-PAPER ARXIV RESEARCH FOLIO (No Dark Band!)
         if (papers.length) {
           html += '<section class="' + (lead ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10') + '">';
-          html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + (lead ? 'SEC 02' : 'ARXIV') + '</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">追踪 arXiv 前沿论文，提炼可落地的工程方法与启发。</p></div>';
+          html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + (lead ? 'SEC 02' : 'ARXIV') + '</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hugging Face Daily Papers、AlphaXiv 讨论热度与 arXiv 多学科检索，精选可复现的评测基准与方法审计。</p></div>';
 
           html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
           papers.forEach(function (p, idx) {
             const citation = p.tag ? p.tag.split(' · ')[0] : '';
             const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
+            const pFigCode = 'FIG.P' + String(idx + 1);
             html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
             html += '<div>';
             html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
-            html += '<div class="h-20 xl:h-24 w-full mb-6 border-y ed-border px-2" style="background-color: var(--ed-bg);">' + svgConceptDiagram(p, 'mini') + '</div>';
+            html += '<div class="mb-6">' + renderVisualPlate(p, 'paper', pFigCode, usedImages, usedPaperMotifs) + '</div>';
             html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
             html += renderKeywordsRow(p, 'mt-3');
             html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
