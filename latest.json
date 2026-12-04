@@ -1,85 +1,28 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "failed": [],
   "items": [
-    {
-      "id": "3ae9182da1e5989e590b",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-03",
-      "bucket": "latest",
-      "title": "OpenAI 向 Plus 全球开放主动助手 dots，并携手 AWS 推 GPT-6 Cyber 进驻 Bedrock",
-      "summary": "OpenAI 宣布主动式后台助手 dots 面向全球 ChatGPT Plus 及欧洲用户开放，新增活动视图、Wallet 支付与超万个插件，并深化 Salesforce 工作流集成。企业侧携手 AWS 将 GPT-6 Cyber、Sol/Luna 上线 Bedrock，推出托管 Agent 预览并资助 2500 万美元额度；经济研究另显示企业前沿推理周均调用 7 个月暴涨 3.5 倍。",
-      "takeaway": "把异步 Agent 与钱包塞进 20 美元 Plus 套餐，OpenAI 正用高频日常代办抢占终端事务默认入口。",
-      "links": [
-        {
-          "label": "Plus 全球上线 dots 助手",
-          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-        },
-        {
-          "label": "OpenAI 与 AWS 深化合作",
-          "url": "https://openai.com/index/openai-aws-reinvent-2026"
-        },
-        {
-          "label": "前沿智能企业需求研究报告",
-          "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
-        },
-        {
-          "label": "Salesforce 工作流合作升级",
-          "url": "https://openai.com/index/expanding-our-salesforce-partnership"
-        },
-        {
-          "label": "联合声明加速后量子密码迁移",
-          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "GPT-6 Cyber",
-          "type": "model"
-        },
-        {
-          "label": "dots",
-          "type": "product"
-        },
-        {
-          "label": "Amazon Bedrock",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "is_lead": true,
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/5Nf5FAzYqmj5rzIShrUEd0/2f12133e0414e412e9894da98bc095bb/SEO_card.png?w=1600&h=900&fit=fill"
-    },
     {
       "id": "0451e9f5a2d3e5f60af0",
       "category": "companies",
       "source": "Google DeepMind",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "bucket": "latest",
-      "title": "Google DeepMind 发布 Gemini 4 Live 实时音视频模型与开源生物模型 CellGemma",
-      "summary": "Google DeepMind 发布 Gemini 4 Live 与 Live Translate，首字延迟降至 0.39 秒（提速超 3 倍），支持 70 余语种同传、2000+ 音色及画面主动开口，将搭载于 12 月 10 日智能眼镜。科研侧开源细胞预测模型 CellGemma（32 项基准全胜并获 CAR-T 湿实验验证），并在 Antigravity 上线文献数据集提取与引文核查插件。",
-      "takeaway": "0.39 秒响应加画面主动开口是智能眼镜的门槛指标，跨过它多模态才真正变成随身感官外设。",
+      "title": "Google DeepMind 发布 Gemini 4 Live 系列并支持对话中热更新指令与工具",
+      "summary": "Google DeepMind 发布 Gemini 4 Live 与 Live Translate，首音延迟较上代缩短超 3 倍，支持 2,000+ 语音与 70 余种语言实时互译，并将登陆 12 月 10 日发售的智能眼镜。同期 Gemini API 在 Interactions API 预览对话中动态更新指令与工具，不破坏 Prompt 缓存即可生效。",
+      "takeaway": "对话中热更新指令与工具且不破缓存，直接打通多轮 Agent 动态权限成本死结，低延迟语音则让智能眼镜跨过可用门槛。",
       "links": [
         {
-          "label": "Gemini 4 Live 与同传发布",
+          "label": "Gemini 4 Live 发布",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
         },
         {
-          "label": "14 个 Gemini 4 开发者项目",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/"
+          "label": "API 对话中指令更新",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
         },
         {
-          "label": "开源细胞反应模型 CellGemma",
-          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
-        },
-        {
-          "label": "Antigravity 文献核查插件",
-          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+          "label": "11 月 AI 更新汇总",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
         }
       ],
       "keywords": [
@@ -92,23 +35,203 @@
           "type": "model"
         },
         {
-          "label": "CellGemma",
+          "label": "Gemini 4 Live Translat",
+          "type": "model"
+        },
+        {
+          "label": "Gemini API",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "is_lead": true,
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "55eb35cd484091ddc046",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-03",
+      "bucket": "latest",
+      "title": "OpenAI 公开对齐度量三层框架并发布前沿推理模型企业需求研究",
+      "summary": "OpenAI 详解对齐度量三层机制：通过静态评测已知风险、结合训练与部署期轨迹监控及仿真评估捕捉真实偏移，并借助 AI Agent 开展对抗审计以主动诱发潜在失准。同期经济研究团队发布前沿推理模型在企业不同岗位与能力维度的需求与采纳分析报告。",
+      "takeaway": "单靠静态跑分已无法兜底高权限 Agent 风险，产品上线门禁必须补齐线上轨迹审计与自动化红队压测。",
+      "links": [
+        {
+          "label": "对齐度量的三层框架",
+          "url": "https://openai.com/index/how-we-measure-alignment"
+        },
+        {
+          "label": "前沿智能企业需求研究",
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "8700475023855119c794",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-04",
+      "bucket": "latest",
+      "title": "Google Developers 密集更新 Agent 语义治理、Token 异常检测与 Ironwood 训推基准",
+      "summary": "Google Developers 集中更新 Agent 治理与算力工程：语义治理策略将 AgentDojo 攻击率从 48.7% 降至 0.9%；异常检测把 Token 滥用召回率提至 76%（精确率 98%）。此外，发布具身模型 Gemini 4 Hydrogen 与 Antigravity 插件，并披露 8192 颗 Ironwood 芯片跑 DeepSeek-V3 基准及跨城通信降 60 倍的 Streaming DiLoCo 方案。",
+      "takeaway": "企业落地 Agent 卡在安全越权与失控烧钱两道关，Google 用网关层语义拦截与异常熔断把风控直接做进基础设施。",
+      "links": [
+        {
+          "label": "语义治理防意图劫持",
+          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+        },
+        {
+          "label": "Token 异常滥用检测",
+          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+        },
+        {
+          "label": "Hydrogen 机器人模型",
+          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
+        },
+        {
+          "label": "Ironwood 千卡训 MoE",
+          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
+        },
+        {
+          "label": "DiLoCo 跨城分布式训练",
+          "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
           "type": "model"
         },
         {
           "label": "Google Antigravity",
           "type": "product"
+        },
+        {
+          "label": "Ironwood TPU",
+          "type": "product"
         }
       ],
-      "visual_motif": "model_release",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__.max-600x600.format-webp.webp"
+      "visual_motif": "cloud_agent",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "9df353895c9447a5a489",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-02",
+      "bucket": "latest",
+      "title": "FantasticML：面向前沿机器学习科研的专家级可验证 Agent 评测基准",
+      "summary": "针对现有 AI 科研基准缺乏专家校验的痛点，UC Berkeley 推出经领域专家人工验证的基准 FantasticML，涵盖 2026 年机器学习各子领域最前沿的 48 个核心研究任务。每个任务均需在可控环境中复现当前 SOTA 竞品方法并完成泛化与迁移测试，旨在解决实证 ML 科研中 Agent 进展难以可信验证的瓶颈，配套评测代码已开源。",
+      "takeaway": "AI 科研产品最怕刷榜自嗨，专家校准的可复现基准才决定科研 Agent 能否真正跨过真实研发交付门槛。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.03329"
+        },
+        {
+          "label": "GitHub 开源基准",
+          "url": "https://github.com/imbernoulli/fantastic-ml"
+        }
+      ],
+      "tag": "arXiv:2612.03329 · Top 1",
+      "keywords": [
+        {
+          "label": "UC Berkeley",
+          "type": "company"
+        },
+        {
+          "label": "FantasticML",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.03329v1/overview.png"
+    },
+    {
+      "id": "4ffa8958fb2ccdf7f1b4",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "PrevisWorld：基于多层级 3D 预演的智能体视频创作解耦评测基准",
+      "summary": "针对多智能体视频生成链路耦合过紧、难以定位瓶颈的问题，TongyiLab 推出分层 3D 预演评测基准 PrevisWorld。基准按空间白模（L1）、关节动作（L2）和精细部件几何（L3）三个代理粒度解耦评测代码 Agent、执行框架、提示工程与生成后端各自的贡献度，避免仅凭成片质量评估的盲区，代码与基准均已开源。",
+      "takeaway": "拆解 Agent 生成链路各层级误差比端到端看成片更有商业价值，这直接决定了视频工作流该在哪个环节加钱换精度。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.02018"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/PrevisWorld/PrevisWorld"
+        }
+      ],
+      "tag": "arXiv:2612.02018 · Top 2",
+      "keywords": [
+        {
+          "label": "TongyiLab",
+          "type": "company"
+        },
+        {
+          "label": "PrevisWorld",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.02018v1/PrevisWorld-overview.png"
+    },
+    {
+      "id": "1aada25a4be02f8563e6",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-02",
+      "bucket": "latest",
+      "title": "EmbodiVerse：面向开放世界与故障扰动的通用具身智能大规模基准",
+      "summary": "针对具身智能评测局限于单一平台与理想环境的问题，MirroS 开源大规模开放世界具身基准 EmbodiVerse。基于 real-to-sim 管线构建跨 143 种具身形态的 1000 个真实任务，并引入配置缺失、传感器故障与执行器异常等现实干扰，实测显示前沿大模型虽初具形态感知能力，但在故障下的安全动作转化仍面临严峻挑战。",
+      "takeaway": "真机交付难点从不是理想环境跑通，而是传感器断联或异构本体切换时，具身模型还能否守住安全动作底线。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.04362"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/MirroS-Lab/EmbodiVerse"
+        }
+      ],
+      "tag": "arXiv:2612.04362 · Top 3",
+      "keywords": [
+        {
+          "label": "MirroS",
+          "type": "company"
+        },
+        {
+          "label": "EmbodiVerse",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.04362v1/evaluation-pipeline.png"
     },
     {
       "id": "fbfe7127e67a7bb4d03e",
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 首次通过 AWS AI Factories 实现本地化部署，红队盲测挖出 macOS 与 Rust 零日漏洞",
       "summary": "Anthropic 联手 AWS 通过 AI Factories 首次将 Claude 全系部署至企业本地机房，依托 Nitro v7 实现数据零留存并公测 Bedrock 托管 Agent。Frontier Red Team 同日证实，Claude 仅靠自主代码审查便在 21 个历史逻辑漏洞盲测中找回 11 个（Fuzzing 均为 0），更在 macOS 与 Rust 固件中挖出 CVE-2026-43783 等真实零日漏洞。",
       "takeaway": "Nitro v7 本地闭环撬动合规大单，而盲测完胜 Fuzzing 让逻辑审计成高溢价刚需。",
@@ -144,67 +267,11 @@
       "image": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories/opengraph-image/og"
     },
     {
-      "id": "90c4891c85fe7f408c8e",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-03",
-      "bucket": "latest",
-      "title": "Google 工程博客揭秘 8192 颗 Ironwood 训 DeepSeek-V3，并推 Agent 语义治理与跨云监控",
-      "summary": "Google 工程博客集中披露底层算力与 Agent 架构更新：在 8,192 颗 Ironwood (TPU7x) 上完成 DeepSeek-V3 671B 预训练基准；Vertex AI 上线一键带溯源引用的 Agent Retrieval 及 Tunix+Gemma 4 多轮强化学习方案；安全侧推出内联语义治理策略，将 AgentDojo 攻击率从 48.7% 压至 0.9%，并支持跨云异常遥测与私有 MCP 鉴权。",
-      "takeaway": "把防注入做成网关层自然语言策略，等于把 Agent 安全从微调解耦成可热更新的运维规则。",
-      "links": [
-        {
-          "label": "8K Ironwood 训 MoE 基准一",
-          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/"
-        },
-        {
-          "label": "Ironwood 峰值性能优化 Part 2",
-          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
-        },
-        {
-          "label": "语义治理将攻击率压至 0.9%",
-          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-        },
-        {
-          "label": "一键式多模态 Agent 检索 API",
-          "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
-        },
-        {
-          "label": "Gemma 4 多轮 Agentic RL",
-          "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
-        },
-        {
-          "label": "跨云 Agent 异常行为遥测监控",
-          "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Gemma 4",
-          "type": "model"
-        },
-        {
-          "label": "DeepSeek-V3",
-          "type": "model"
-        },
-        {
-          "label": "Ironwood TPU",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Ironwood_header_banner.2e16d0ba.fill-1200x600.jpg"
-    },
-    {
       "id": "29d6aa94ccb4ed04d290",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-01",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "3AGameFactory-GameBench：全流程分阶段评测大模型真实游戏开发能力",
       "summary": "针对现有游戏生成基准仅覆盖短片段、缺乏长链路诊断的缺陷，北京大学提出全周期游戏开发基准 3AGameFactory-GameBench（开源仓库已获 1557 Stars）。该基准将复杂游戏研发拆解为白盒框架搭建、独立资产生成与试玩测试调优三大阶段，既支持对单环节失败进行精细归因，又以最终可玩成品作为端到端验收标准。",
       "takeaway": "长链路创作型 Agent 不能只按成品打分，拆解阶段门控与试玩闭环才是可落地的验收粒度。",
@@ -237,7 +304,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-01",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "EnterpriseSim：用 PostgreSQL 事务状态硬核验证企业级 Agent 并发可靠性",
       "summary": "传统单线程评测忽视了 Agent 表面结单却写坏数据库的致命隐患。佐治亚理工开源基于 PostgreSQL 的事务沙盒 EnterpriseSim，涵盖 6 个跨部门场景共 83 项任务（53 项多并发故障），引入网络超时与 4 个后台并发 Worker，弃用 LLM 裁判而直接断言 SQL 状态并支持确定性回放。在 3619 次测试中，即便有提示词引导，模型多故障通过率仍从 98.1% 骤降至 47.2%。",
       "takeaway": "拿真实数据库并发回放和 SQL 终态做硬断言，直接撕掉单次成功率的虚假安全感。",
@@ -266,7 +333,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-03",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "72 万条轨迹因子审计：Agent 技能何时奏效、自进化 Skill 为何停滞",
       "summary": "针对业界常将 Skill、Harness 与推理预算的增益笼统平均化的误区，本研究在 9 个基准、4 类模型、4 级 Harness 与 4 种 Skill 条件下开展超 72 万条轨迹的控制变量因子实验。结果显示干预措施彼此交互而非线性叠加，某设置下提分 66 点的 Skill 换用框架后仅剩 2 点；且 Agent 自进化 Skill 极少超越几行人工规则，易过拟合快捷键并在跨模型迁移时失效。",
       "takeaway": "在旧底座有效的 Skill 换模型或框架后可能归零，提示工程必须绑定底座做回归评测。",
