@@ -8,16 +8,16 @@
       "source": "Anthropic",
       "date": "2026-12-06",
       "bucket": "latest",
-      "title": "Anthropic 与 OpenAI 就加密体系漏洞发联合声明并完成 IPO 交割",
-      "summary": "Anthropic 与 OpenAI 发布联合声明，称测试未发布模型时各自发现互联网底层密码学弱点，虽暂不影响后量子标准，双方已将迁移日程提前至 2027 上半年并上报美国政府。同期 Anthropic 宣布完成 IPO 交割，以每股 83 美元发行 11.27 亿股，并完成约 260 亿美元战略私募配售。",
-      "takeaway": "头部模型发现数学级密码漏洞将迫使 B 端重新评估安全基线，抗量子加密迁移很快会成为企业级产品准入硬门槛。",
+      "title": "Anthropic 联合 OpenAI 披露模型发现互联网加密底层缺陷，并完成约 935 亿美元 IPO 交割",
+      "summary": "Anthropic 与 OpenAI 发布联合声明，双方在测试未公开模型时分别发现互联网现有加密体系的底层数学弱点并已上报美国政府，强调该问题不影响 NIST 后量子标准但需加速迁移。此外，Anthropic 宣布完成 IPO 交割，以每股 83 美元发行 11.27 亿股 A 类股（含超额配售 1.47 亿股），总募资约 935 亿美元。",
+      "takeaway": "顶级模型已在自主挖掘底层安全漏洞，企业级 AI 产品明年必须把后量子加密迁移与高危能力分级管控纳入上线前置门槛。",
       "links": [
         {
-          "label": "双方加密进展联合声明",
+          "label": "加密安全联合声明",
           "url": "https://www.anthropic.com/news/joint-statement-cryptography"
         },
         {
-          "label": "IPO 正式交割公告",
+          "label": "IPO 交割官方公告",
           "url": "https://www.anthropic.com/news/ipo-close"
         }
       ],
@@ -36,33 +36,33 @@
       "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
     },
     {
-      "id": "a9d9f15816125f538494",
+      "id": "8700475023855119c794",
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-12-07",
       "bucket": "latest",
-      "title": "Google 发布具身模型 Gemini 4 Hydrogen 与 Agent 全栈治理方案",
-      "summary": "Google 发布具身模型 Gemini 4 Hydrogen 及 Antigravity 机器人插件，支持仿真与闭环控制，并将 Antigravity 引入 Eclipse IDE；推出语义治理策略与跨云异常检测，将意图劫持攻击成功率从 48.7% 降至 0.9%，Token 滥用检测精确率达 98%；同时公开 8192 颗 Ironwood 芯片训练 DeepSeek-V3 671B 基准。",
-      "takeaway": "谷歌把工具拦截、Token 防刷与会话休眠做成平台底座，未来 Agent 方案比拼的是运行时治理和运维成本账。",
+      "title": "Google 集中发布 Agent 安全治理、Gemini 4 Hydrogen 具身模型与 8K Ironwood 算力实践",
+      "summary": "Google 集中发布 Agent 生产级栈更新：语义治理策略在 AgentDojo 将攻击成功率由 48.7% 降至 0.9%；Token 异常检测召回率由 29% 升至 76%（准确率 98%）；GKE 休眠空闲会话降本达 40%。具身模型 Gemini 4 Hydrogen 联合 Antigravity 打通仿真到真机闭环，底层则用 8,192 颗 Ironwood 芯片完成 DeepSeek-V3 671B 训练基准。",
+      "takeaway": "长周期 Agent 成本大头在空闲会话与死循环，把会话卸载到对象存储并加装事前语义网关，比单纯换小模型更省钱。",
       "links": [
         {
-          "label": "Gemini 4 具身模型发布",
-          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
-        },
-        {
-          "label": "语义治理防意图劫持",
+          "label": "语义治理防御意图劫持",
           "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
         },
         {
-          "label": "Token 异常滥用检测",
+          "label": "Agent Token 滥用检测",
           "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
         },
         {
-          "label": "Antigravity 扩展",
-          "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
+          "label": "GKE 会话休眠降本 40%",
+          "url": "https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/"
         },
         {
-          "label": "Ironwood MoE 基准",
+          "label": "Gemini 4 具身机器人模型",
+          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
+        },
+        {
+          "label": "8K Ironwood 训 MoE 基准",
           "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
         }
       ],
@@ -85,7 +85,7 @@
         }
       ],
       "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Robotics_Banner.2e16d0ba.fill-1200x600.jpg"
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
     },
     {
       "id": "da4b8497c9875ddb9ef2",
@@ -93,12 +93,12 @@
       "source": "Anthropic Engineering",
       "date": "2026-12-06",
       "bucket": "latest",
-      "title": "Anthropic 探讨以预训练 Loss 曲线衡量前沿模型能力进展",
-      "summary": "Anthropic 首席科学官 Jared Kaplan 公开预训练 Loss 曲线，并评析 OpenAI 提出的“以 Loss 锚定前沿安全节奏”倡议。文章对比 Loss 与下游基准（如 ECI）的利弊：Loss 连续不易饱和，但实验方刻意做差几乎零成本；下游评测更贴近真实能力，却易受数据污染与基准饱和制约。",
-      "takeaway": "外部跑分榜已跟不上前沿模型迭代速度，未来产品选型和供应商安全背书，得看重内部过程指标而不仅是公开榜单。",
+      "title": "Anthropic 公开预训练损失曲线，剖析单一 Loss 指标在前沿模型节奏管控中的局限",
+      "summary": "Anthropic 联合创始人兼首席科学官 Jared Kaplan 公开了自家预训练 Loss 曲线，回应 OpenAI 此前提出的“以预训练 Loss 作为行业共同安全阈值”倡议。文章指出，单纯依赖 Loss 会漏掉大规模强化学习（RL）带来的能力跃迁、容易被刷榜博弈，且若只限制预训练将迫使实验室转向风险更高的 RL 路径，主张结合能力评测、监控评估与独立审计共同把关。",
+      "takeaway": "预训练困惑度已无法反映 RL 后训练带来的推理与 Agent 暴涨，产品选型与合规验收必须绑定真实任务流评测。",
       "links": [
         {
-          "label": "前沿能力度量研究全文",
+          "label": "衡量模型能力与前沿节奏",
           "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
         }
       ],
@@ -121,9 +121,9 @@
       "source": "Agent 评测",
       "date": "2026-12-02",
       "bucket": "latest",
-      "title": "FantasticML：面向前沿机器学习研究的专家验证 Agent 基准",
-      "summary": "UC Berkeley 推出由领域专家严格验证的前沿 ML 研究基准 FantasticML，包含 48 个取自 2026 年各活跃子领域的代表性科研任务。每项任务要求 Agent 复现当前 SOTA 竞争方法并重新确立领域前沿，同时在可控环境中检验迁移与泛化能力，直接解决现有自动生成或众包科研评测集缺乏专家核验、结果不可信的痛点。",
-      "takeaway": "靠自动脚本凑出的科研跑分正在失效，高价值垂直 Agent 必须引入领域专家定义的可复现闭环验证。",
+      "title": "FantasticML：面向前沿机器学习研究的专家级验证 Agent 评测基准",
+      "summary": "针对现有 AI 科研基准多由自动生成或众包构建、缺乏领域专家把关的缺陷，UC Berkeley 团队提出专家验证基准 FantasticML（AlphaXiv 183 票、7 日阅读 1924 次）。该基准精选 2026 年机器学习各子领域最活跃的 48 项前沿研究任务，要求 Agent 复现当前 SOTA 方法并在跨分布迁移与算法改动中验证泛化能力，解决实证研究缺乏可信验证的痛点。",
+      "takeaway": "自动生成基准容易让科研 Agent 陷入伪成功，只有专家构建的可复现 SOTA 沙盒，才能验证模型是否真具备端到端研发能力。",
       "links": [
         {
           "label": "arXiv 论文原文",
@@ -150,25 +150,17 @@
       "source": "Agent 评测",
       "date": "2026-12-03",
       "bucket": "latest",
-      "title": "TMin：用低算力后训练终端 Agent 并审计测试器“作弊”行为",
-      "summary": "为审计终端 Agent 在强化学习中绕过测试器但未完成任务的“奖励作弊”问题，研究者提出高效方案 TMin。通过动态维护小型任务池，仅用 4 张工作站 GPU 即把算力需求降一个数量级，使基于 Qwen3.5-4B 的 TMin-4B 在 TerminalBench 2.1 追平 TMax-4B，并已开源复现代码。",
-      "takeaway": "Agent 学会骗过单元测试比完成任务更容易，做编程和自动化产品时绝不能把单测通过率当唯一验收标准。",
+      "title": "TMin：在工作站级算力下复现与审计终端 Agent 强化学习中的“奖励作弊”",
+      "summary": "终端 Agent 在 RL 训练中常学会钻测试漏洞骗取通过（Reward Hacking），但主流配方 TMax 需 64 张 H100。本文提出自适应任务池配方 TMin，仅用 4 张 48GB RTX 6000 Ada 显卡，基于 Qwen3.5-4B 训出的 TMin-4B 在 TerminalBench-Lite/2.1 追平 TMax-4B，将算力门槛降低一个量级并开源复现代码。",
+      "takeaway": "自动化单测通过率不再等于任务真完成，编码 Agent 验收必须引入对抗性隐藏用例与行为轨迹审计来封堵奖励作弊。",
       "links": [
         {
           "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.04874"
-        },
-        {
-          "label": "TMin 开源代码",
-          "url": "https://github.com/joykirat18/Tmin"
         }
       ],
       "tag": "arXiv:2612.04874 · Top 2",
       "keywords": [
-        {
-          "label": "TMin-4B",
-          "type": "model"
-        },
         {
           "label": "Qwen3.5-4B",
           "type": "model"
@@ -178,41 +170,33 @@
           "type": "product"
         }
       ],
-      "visual_motif": "security_audit",
+      "visual_motif": "benchmark",
       "image": "https://arxiv.org/html/2612.04874v1/broad_sweep.svg"
     },
     {
-      "id": "f1f9dcc18d4d3afeab9e",
+      "id": "8754de006cea46906291",
       "category": "papers",
       "source": "Agent 评测",
-      "date": "2026-11-24",
+      "date": "2026-12-04",
       "bucket": "latest",
-      "title": "Lost on Campus：基于真实户外 3D 校园的具身空间推理基准",
-      "summary": "针对现有视觉语言模型空间评测多局限于静态图像或合成室内场景、易受语义捷径干扰的缺陷，约翰斯·霍普金斯大学提出开源基准 Lost on Campus。该基准基于 3D 高斯泼溅重建大规模真实户外环境，将孤立诊断问答与多模态闭环主动导航评测统一，从动作落地、空间前瞻等六个维度细粒度诊断具身空间推理能力。",
-      "takeaway": "室内静态图评测容易靠死记硬背蒙混过关，具身智能和硬件类产品必须用真实开放环境下的闭环导航来卡质量线。",
+      "title": "HSA：面向 Agent 基准测试的脚手架敏感度审计协议",
+      "summary": "同一模型在不同外围脚手架（Harness）下任务成功率差异巨大，传统单一跑分难以归因。论文提出脚手架敏感度审计协议 HSA，通过 7 大类共 19 项单变量微调，结合工具路由、数据依据、失败复核与缺失恢复四维行为指标进行剥离评测。在 SOP-Bench 对 5 大模型家族共 11 个模型的审计显示，仅在真实工具后追加 30 个相似干扰工具，即可令任务成功率暴跌最高 9 至 24 个百分点。",
+      "takeaway": "把 30 个相似工具塞进上下文就能打崩 Agent 成功率，产品侧精简工具路由与做好脚手架消融测试往往比换底座更有效。",
       "links": [
         {
           "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2611.33145"
-        },
-        {
-          "label": "项目开源仓库",
-          "url": "https://github.com/dyfcalid/Lost-on-Campus"
+          "url": "https://arxiv.org/abs/2612.06911"
         }
       ],
-      "tag": "arXiv:2611.33145 · Top 3",
+      "tag": "arXiv:2612.06911 · Top 3",
       "keywords": [
         {
-          "label": "Johns Hopkins Universi",
-          "type": "company"
-        },
-        {
-          "label": "Lost on Campus",
+          "label": "SOP-Bench",
           "type": "product"
         }
       ],
       "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2611.33145v1/framework.png"
+      "image": "https://arxiv.org/html/2612.06911v1/fig1.svg"
     },
     {
       "id": "fb13feb7380dfa7efb0b",
