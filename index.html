@@ -1174,26 +1174,37 @@
           html += '<section class="' + (lead ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10') + '">';
           html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + (lead ? 'SEC 02' : 'ARXIV') + '</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hugging Face Daily Papers、AlphaXiv 讨论热度与 arXiv 多学科检索，精选可复现的评测基准与方法审计。</p></div>';
 
-          html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
-          papers.forEach(function (p, idx) {
+          if (papers.length === 1) {
+            const p = papers[0];
             const citation = p.tag ? p.tag.split(' · ')[0] : '';
             const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
-            const pFigCode = 'FIG.P' + String(idx + 1);
-            html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
-            html += '<div>';
-            html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
-            html += '<div class="mb-6">' + renderVisualPlate(p, 'paper', pFigCode, usedImages, usedPaperMotifs) + '</div>';
-            html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
-            html += renderKeywordsRow(p, 'mt-3');
-            html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
-            html += '</div>';
-            html += '<div>';
-            html += renderTakeaway(p.takeaway, 'paper');
-            html += '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div>';
-            html += '</div>';
-            html += '</article>';
-          });
-          html += '</div></div></section>';
+            html += '<div class="border-y ed-border-mid ed-bg-soft"><article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">';
+            html += '<div class="lg:col-span-5"><div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">01</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>' + renderVisualPlate(p, 'paper', 'FIG.P1', usedImages, usedPaperMotifs) + '</div>';
+            html += '<div class="lg:col-span-7 flex flex-col justify-between h-full"><div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>' + renderKeywordsRow(p, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(p.summary) + '</p></div><div>' + renderTakeaway(p.takeaway, 'paper') + '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div></div></div>';
+            html += '</article></div></section>';
+          } else {
+            const paperGridCols = papers.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
+            html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 ' + paperGridCols + ' divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
+            papers.forEach(function (p, idx) {
+              const citation = p.tag ? p.tag.split(' · ')[0] : '';
+              const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
+              const pFigCode = 'FIG.P' + String(idx + 1);
+              html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
+              html += '<div>';
+              html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
+              html += '<div class="mb-6">' + renderVisualPlate(p, 'paper', pFigCode, usedImages, usedPaperMotifs) + '</div>';
+              html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
+              html += renderKeywordsRow(p, 'mt-3');
+              html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
+              html += '</div>';
+              html += '<div>';
+              html += renderTakeaway(p.takeaway, 'paper');
+              html += '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div>';
+              html += '</div>';
+              html += '</article>';
+            });
+            html += '</div></div></section>';
+          }
         }
 
         container.innerHTML = html;

@@ -546,7 +546,7 @@ def parse_alphaxiv_explore_html(page_html: str, today, enabled_paper_topics: lis
         dt = parse_dt(stamp)
         date = dt.astimezone(ZONE).date() if dt else today
         age = max(0, (today - date).days)
-        if age > 14:
+        if age > 7:
             continue
         cc, pv, v7, org_name = mets.get(aid, (0, 0, 0, ""))
         is_skill = bool(re.search(r"\bskill\w*\b", hay, re.I))
@@ -625,7 +625,7 @@ def read_hf_daily_papers(today, enabled_paper_topics: list):
         dt = parse_dt(stamp)
         date = dt.astimezone(ZONE).date() if dt else today
         age = max(0, (today - date).days)
-        if age > 14:
+        if age > 7:
             continue
         org_obj = row.get("organization") or p.get("organization") or {}
         org_name = (org_obj.get("fullname") or org_obj.get("name") or "") if isinstance(org_obj, dict) else ""
@@ -698,7 +698,7 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
         aid = extract_arxiv_id(arxiv_url)
         date = dt.astimezone(ZONE).date()
         age = (today - date).days
-        if not -1 <= age <= 10:
+        if not -1 <= age <= 7:
             continue
         is_skill = bool(re.search(r"\bskill\w*\b", f"{title} {summary}", re.I))
         items.append(
@@ -934,7 +934,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
 3. X 最新动态（category="x"）：
    - 仅当上方已启用 X 博主在近 24~48 小时有确凿可验证的 x.com 原帖链接时才收录，否则不输出 x 条目（严禁猜测或编造链接）。
 4. 论文精选（category="papers"）：
-   - 若论文方向已启用，严格挑选与「评测 / Benchmark / 验证」最相关、价值最高的前 3 篇（Top 3）！
+   - 若论文方向已启用，严格挑选近 7 天内与「评测 / Benchmark / 验证」最相关、价值最高的论文，最多 3 篇（Top 1~3；若近 7 天候选池不足 3 篇或高质量评测论文较少，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
    - 优先参考候选池中的 `eval_score`、`signals`（Hugging Face Daily Papers 点赞热度、AlphaXiv 划词讨论数/投票/7日阅读量、开源评测代码/数据集、机构背书）以及标题纯度：优先选真正提出新评测基准、评测方法、失败归因审计或可复现 Harness 的论文，淘汰只是“发新模型顺便跑个分”的论文。
    - source 必须使用上方已启用的论文方向名称（如 "Agent 评测" 或 "Skill 评测"）；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
 5. 头版头条评选（is_lead）：
@@ -1009,7 +1009,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                 response = client.models.generate_content(model=model, contents=prompt, config=cfg)
                 parsed = extract_json_object(response.text or "")
                 raw_items = parsed.get("items", [])
+                today_date = datetime.fromisoformat(today_str).date()
                 curated = []
+                papers_count = 0
                 for raw_item in raw_items:
                     valid_links = []
                     for lk in raw_item.get("links", []):
@@ -1032,6 +1034,17 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                     cat = raw_item.get("category", "")
                     if cat not in ("companies", "blogs", "x", "papers"):
                         continue
+                    item_date_str = raw_item.get("date") or today_str
+                    if cat == "papers":
+                        if papers_count >= 3:
+                            continue
+                        try:
+                            item_dt = datetime.fromisoformat(item_date_str).date()
+                            if (today_date - item_dt).days > 7:
+                                continue
+                        except ValueError:
+                            pass
+                        papers_count += 1
                     item_id = hashlib.sha256(
                         (cat + "|" + raw_item.get("source", "") + "|" + norm_url(valid_links[0]["url"])).encode()
                     ).hexdigest()[:20]
@@ -1039,7 +1052,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                         "id": item_id,
                         "category": cat,
                         "source": raw_item.get("source", ""),
-                        "date": raw_item.get("date") or today_str,
+                        "date": item_date_str,
                         "bucket": "latest",
                         "title": raw_item["title"].strip(),
                         "summary": raw_item["summary"].strip(),
@@ -1276,15 +1289,19 @@ def main():
         except Exception as exc:
             print(f"arXiv API failed: {exc}", flush=True)
 
-    # Exclude arXiv IDs already covered in past 7 days during scheduled runs to avoid repeat papers across days.
+    # Exclude arXiv IDs already covered in past 7 days during scheduled or Cloudflare-dispatched daily runs.
     exclude_arxiv_ids = set()
-    if event_name == "schedule":
+    if event_name in ("schedule", "workflow_dispatch"):
         for old_it in existing_items:
-            if old_it.get("category") == "papers":
-                for lk in old_it.get("links") or []:
-                    aid = extract_arxiv_id(lk.get("url", ""))
-                    if aid:
-                        exclude_arxiv_ids.add(aid)
+            if old_it.get("category") != "papers":
+                continue
+            # On same-day manual re-runs, keep today's latest papers eligible while still excluding prior days' papers.
+            if existing_date == today_str and old_it.get("bucket") == "latest":
+                continue
+            for lk in old_it.get("links") or []:
+                aid = extract_arxiv_id(lk.get("url", ""))
+                if aid:
+                    exclude_arxiv_ids.add(aid)
 
     ranked_papers = rank_eval_papers(raw_paper_candidates, enabled_papers, exclude_arxiv_ids)
 
