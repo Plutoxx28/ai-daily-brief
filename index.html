@@ -317,16 +317,17 @@
             <div>
               <span class="font-mono-meta text-xs ed-ytext font-semibold">03 / X FEED</span>
               <h3 class="font-serif-cn text-xl font-semibold mt-0.5 ed-ink">X 博主关注</h3>
-              <p class="text-xs ed-ink-3 mt-1">严格只展示已关注博主的最新动态</p>
+              <p class="text-xs ed-ink-3 mt-1">配置 <a href="https://rss.app/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-[#111111]">RSS.app</a> 等桥接链接后可稳定实时抓取新帖与 X Article</p>
             </div>
             <span id="count-x" class="font-mono-meta text-xs ed-ink-3">0/0</span>
           </div>
           <form id="form-add-x" class="mt-2 space-y-2">
             <div class="flex gap-2">
-              <input id="input-add-x" type="text" placeholder="输入 X 用户名，如 @sama 或 ylecun" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+              <input id="input-add-x" type="text" placeholder="输入 X 用户名，如 @sama 或 GoogleCloudTech" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
               <button type="submit" class="yellow-stamp-btn shrink-0 cursor-pointer px-3.5 py-1.5 font-mono-meta text-xs font-semibold">+ 添加</button>
             </div>
-            <input id="input-add-x-note" type="text" placeholder="备注（可选，如 OpenAI CEO / AI 研究员）" class="w-full bg-transparent border-b ed-border py-1 text-xs ed-ink-2 placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+            <input id="input-add-x-rss" type="url" placeholder="RSS 桥接地址（推荐，如 https://rss.app/feeds/xxxx.xml）" class="w-full bg-transparent border-b ed-border py-1 text-xs ed-ink-2 placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+            <input id="input-add-x-note" type="text" placeholder="备注（可选，如 Google Cloud / AI 研究员）" class="w-full bg-transparent border-b ed-border py-1 text-xs ed-ink-2 placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
           </form>
           <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
             <span class="ed-ink-4">快速添加：</span>
@@ -930,6 +931,7 @@
         syncingCloud: false,
         refreshingBrief: false,
         refreshTimerId: null,
+        editingXRssId: '',
         sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources()
       };
 
@@ -1219,9 +1221,9 @@
             const numStr = String(storyCounter).padStart(2, '0');
             const figCode = 'FIG.' + numStr;
             const item = secItems[0];
-            html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
-            html += '<div class="lg:col-span-5"><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + numStr + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', figCode, usedImages, usedNewsMotifs) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
+            html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start">';
+            html += '<div class="lg:col-span-7"><div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + numStr + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
+            html += '<div class="lg:col-span-5 lg:pt-7">' + renderVisualPlate(item, 'card', figCode, usedImages, usedNewsMotifs) + '</div>';
             html += '</article>';
           } else {
             html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
@@ -1265,8 +1267,8 @@
               const citation = p.tag ? p.tag.split(' · ')[0] : '';
               const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
               html += '<div class="border-y ed-border-mid ed-bg-soft"><article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">';
-              html += '<div class="lg:col-span-5"><div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">01</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>' + renderVisualPlate(p, 'paper', 'FIG.P1', usedImages, usedPaperMotifs) + '</div>';
-              html += '<div class="lg:col-span-7 flex flex-col justify-between h-full"><div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>' + renderKeywordsRow(p, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(p.summary) + '</p></div><div>' + renderTakeaway(p.takeaway, 'paper') + '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div></div></div>';
+              html += '<div class="lg:col-span-7"><div class="flex items-center gap-3 mb-4"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">01</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>' + renderKeywordsRow(p, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(p.summary) + '</p>' + renderTakeaway(p.takeaway, 'paper') + '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div></div>';
+              html += '<div class="lg:col-span-5 lg:pt-10">' + renderVisualPlate(p, 'paper', 'FIG.P1', usedImages, usedPaperMotifs) + '</div>';
               html += '</article></div></section>';
             } else {
               const paperGridCols = papers.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
@@ -1313,8 +1315,22 @@
             return;
           }
           ul.innerHTML = list.map(function (src) {
-            const subInfo = src.note ? escapeHtml(src.note) : (src.url ? escapeHtml(src.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) : (src.builtIn ? '默认订阅' : '自定义新增'));
-            return '<li class="flex items-center justify-between gap-3 py-3"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="truncate text-xs font-semibold ' + (src.enabled ? 'ed-ink' : 'ed-ink-4 line-through') + '">' + escapeHtml(src.name) + '</span>' + (!src.builtIn ? '<span class="yellow-stamp px-1.5 py-0.5 font-mono-meta text-[10px] font-semibold">NEW</span>' : '') + '</div><p class="truncate font-mono-meta text-[11px] ed-ink-4 mt-0.5">' + subInfo + '</p></div><div class="flex shrink-0 items-center gap-2"><button type="button" data-src-action="toggle" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs px-2.5 py-1 border transition ' + (src.enabled ? 'border-[#111111]/25 ed-ink hover:border-[#111111]' : 'ed-border ed-ink-4 hover:text-[#111111]') + '">' + (src.enabled ? '● 已监控' : '○ 已暂停') + '</button><button type="button" data-src-action="delete" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" title="删除订阅源" class="cursor-pointer p-1 ed-ink-4 hover:text-[#B91C1C] transition">' + iconTrash() + '</button></div></li>';
+            const rssStr = String(src.rssUrl || '').trim();
+            const cleanRss = rssStr.replace(/^https?:\/\//, '').replace(/\/$/, '');
+            const subParts = [];
+            if (src.note) subParts.push(src.note);
+            if (cat === 'x' && cleanRss) subParts.push('RSS: ' + cleanRss);
+            else if (src.url) subParts.push(src.url.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+            const subInfo = escapeHtml(subParts.length ? subParts.join(' · ') : (cat === 'x' ? '未配置 RSS 桥接（仅搜索兜底）' : (src.builtIn ? '默认订阅' : '自定义新增')));
+            const isEditingRss = cat === 'x' && state.editingXRssId === src.id;
+            const rssBadge = cat === 'x' && rssStr ? '<span class="bg-[#111111] text-[#F4F4F2] px-1.5 py-0.5 font-mono-meta text-[10px] font-semibold">RSS</span>' : '';
+            const rssBtn = cat === 'x'
+              ? '<button type="button" data-src-action="edit-rss" data-src-cat="x" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs px-2 py-1 border transition ' + (rssStr ? 'border-[#111111]/25 ed-ink hover:border-[#111111]' : 'ed-border ed-ytext hover:border-[#111111]') + '">' + (rssStr ? '改 RSS' : '+ 配 RSS') + '</button>'
+              : '';
+            const editRow = isEditingRss
+              ? '<div class="mt-2.5 flex flex-wrap items-center gap-2 border-l-2 pl-3 py-1" style="border-color: var(--ed-yellow);"><input type="url" data-rss-input="' + escapeHtml(src.id) + '" value="' + escapeHtml(rssStr) + '" placeholder="粘贴 RSS.app / RSS 桥接链接（留空保存即清除）" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" /><button type="button" data-src-action="save-rss" data-src-cat="x" data-src-id="' + escapeHtml(src.id) + '" class="yellow-stamp-btn cursor-pointer px-2.5 py-1 font-mono-meta text-xs font-semibold">保存</button><button type="button" data-src-action="cancel-rss" data-src-cat="x" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs ed-ink-4 hover:text-[#111111] px-1.5 py-1">取消</button></div>'
+              : '';
+            return '<li class="py-3"><div class="flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="truncate text-xs font-semibold ' + (src.enabled ? 'ed-ink' : 'ed-ink-4 line-through') + '">' + escapeHtml(src.name) + '</span>' + rssBadge + (!src.builtIn ? '<span class="yellow-stamp px-1.5 py-0.5 font-mono-meta text-[10px] font-semibold">NEW</span>' : '') + '</div><p class="truncate font-mono-meta text-[11px] ed-ink-4 mt-0.5">' + subInfo + '</p></div><div class="flex shrink-0 items-center gap-1.5">' + rssBtn + '<button type="button" data-src-action="toggle" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs px-2.5 py-1 border transition ' + (src.enabled ? 'border-[#111111]/25 ed-ink hover:border-[#111111]' : 'ed-border ed-ink-4 hover:text-[#111111]') + '">' + (src.enabled ? '● 已监控' : '○ 已暂停') + '</button><button type="button" data-src-action="delete" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" title="删除订阅源" class="cursor-pointer p-1 ed-ink-4 hover:text-[#B91C1C] transition">' + iconTrash() + '</button></div></div>' + editRow + '</li>';
           }).join('');
         });
         document.getElementById('sync-command-preview').textContent = buildSyncCommand();
@@ -1419,14 +1435,20 @@
         }
       }
 
-      function addSource(cat, rawName, extra) {
+      function addSource(cat, rawName, extra, extraRss) {
         let name = (rawName || '').trim();
         if (!name) { showToast('请输入订阅源名称', 'error'); return false; }
         if (cat === 'x' && !name.startsWith('@')) name = '@' + name.replace(/^@+/, '');
         if (state.sources[cat].some(s => s.name.toLowerCase() === name.toLowerCase())) { showToast('「' + name + '」已经在订阅列表中了', 'error'); return false; }
+        const rssClean = String(extraRss || '').trim();
+        if (cat === 'x' && rssClean && !/^https?:\/\//i.test(rssClean)) {
+          showToast('RSS 桥接地址需以 http:// 或 https:// 开头', 'error');
+          return false;
+        }
         const entry = { id: cat + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000), name: name, enabled: true, builtIn: false };
         if (cat === 'blogs' && extra) entry.url = extra.trim();
         if (cat === 'x' && extra) entry.note = extra.trim();
+        if (cat === 'x' && rssClean) entry.rssUrl = rssClean;
         state.sources[cat].unshift(entry);
         renderAll();
         if (!state.cloudAuth) showToast('已添加到本机：' + name + '（绑定上方凭据可自动同步云端）', 'success');
@@ -1752,7 +1774,7 @@
 
       document.getElementById('form-add-companies').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-companies'); if (addSource('companies', inp.value)) inp.value = ''; });
       document.getElementById('form-add-blogs').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-blogs'), u = document.getElementById('input-add-blogs-url'); if (addSource('blogs', inp.value, u.value)) { inp.value = ''; u.value = ''; } });
-      document.getElementById('form-add-x').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-x'), n = document.getElementById('input-add-x-note'); if (addSource('x', inp.value, n.value)) { inp.value = ''; n.value = ''; } });
+      document.getElementById('form-add-x').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-x'), r = document.getElementById('input-add-x-rss'), n = document.getElementById('input-add-x-note'); if (addSource('x', inp.value, n.value, r.value)) { inp.value = ''; r.value = ''; n.value = ''; } });
       document.getElementById('form-add-papers').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-papers'); if (addSource('papers', inp.value)) inp.value = ''; });
 
       document.querySelectorAll('.quick-add-btn').forEach(btn => btn.addEventListener('click', () => addSource(btn.getAttribute('data-quick-cat'), btn.getAttribute('data-quick-name'), btn.getAttribute('data-quick-url') || btn.getAttribute('data-quick-note') || '')));
@@ -1761,7 +1783,42 @@
         const btn = e.target.closest('button[data-src-action]'); if (!btn) return;
         const action = btn.getAttribute('data-src-action'), cat = btn.getAttribute('data-src-cat'), id = btn.getAttribute('data-src-id');
         if (action === 'toggle') { const t = state.sources[cat].find(s => s.id === id); if (t) { t.enabled = !t.enabled; renderAll(); syncSourcesToCloud('toggle ' + t.name); } }
-        else if (action === 'delete') { const idx = state.sources[cat].findIndex(s => s.id === id); if (idx !== -1) { const r = state.sources[cat].splice(idx, 1)[0]; renderAll(); if (!state.cloudAuth) showToast('已移除：' + r.name); syncSourcesToCloud('delete ' + r.name); } }
+        else if (action === 'delete') { const idx = state.sources[cat].findIndex(s => s.id === id); if (idx !== -1) { const r = state.sources[cat].splice(idx, 1)[0]; if (state.editingXRssId === id) state.editingXRssId = ''; renderAll(); if (!state.cloudAuth) showToast('已移除：' + r.name); syncSourcesToCloud('delete ' + r.name); } }
+        else if (action === 'edit-rss') {
+          state.editingXRssId = state.editingXRssId === id ? '' : id;
+          renderSources();
+          const inp = document.querySelector('input[data-rss-input="' + id + '"]');
+          if (inp) inp.focus();
+        } else if (action === 'cancel-rss') {
+          state.editingXRssId = '';
+          renderSources();
+        } else if (action === 'save-rss') {
+          const t = state.sources.x.find(s => s.id === id);
+          const inp = document.querySelector('input[data-rss-input="' + id + '"]');
+          if (!t || !inp) return;
+          const val = (inp.value || '').trim();
+          if (val && !/^https?:\/\//i.test(val)) {
+            showToast('RSS 桥接地址需以 http:// 或 https:// 开头', 'error');
+            inp.focus();
+            return;
+          }
+          if (val) t.rssUrl = val;
+          else delete t.rssUrl;
+          state.editingXRssId = '';
+          renderAll();
+          if (!state.cloudAuth) showToast(val ? ('已保存 RSS 桥接：' + t.name) : ('已清除 RSS 桥接：' + t.name), 'success');
+          syncSourcesToCloud('rss ' + t.name);
+        }
+      });
+
+      document.getElementById('view-sources').addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const inp = e.target.closest('input[data-rss-input]');
+        if (!inp) return;
+        e.preventDefault();
+        const id = inp.getAttribute('data-rss-input');
+        const saveBtn = document.querySelector('button[data-src-action="save-rss"][data-src-id="' + id + '"]');
+        if (saveBtn) saveBtn.click();
       });
 
       document.getElementById('btn-reset-sources').addEventListener('click', () => { state.sources = cloneDefaultSources(); renderAll(); if (!state.cloudAuth) showToast('已恢复默认订阅源', 'success'); syncSourcesToCloud('reset'); });

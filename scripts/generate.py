@@ -906,13 +906,140 @@ def ensure_single_lead(items: list) -> list:
 
 
 def normalize_x_url(raw_url: str) -> tuple:
-    """Validate and normalize an X/Twitter status URL. Returns (clean_url, handle_lower, status_id) or ('', '', '')."""
+    """Validate and normalize an X/Twitter status or X Article URL. Returns (clean_url, handle_lower, item_id) or ('', '', '')."""
     u = (raw_url or "").strip()
-    m = re.match(r"^https?://(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)/([A-Za-z0-9_]+)/status/(\d+)", u, re.I)
-    if not m:
-        return "", "", ""
-    handle, status_id = m.group(1), m.group(2)
-    return f"https://x.com/{handle}/status/{status_id}", handle.lower(), status_id
+    m_i = re.match(
+        r"^https?://(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)/i/(?:web/)?(status|article|articles)/(\d+)",
+        u,
+        re.I,
+    )
+    if m_i:
+        kind, item_id = m_i.group(1).lower(), m_i.group(2)
+        if kind == "articles":
+            kind = "article"
+        return f"https://x.com/i/{kind}/{item_id}", "", item_id
+    m = re.match(
+        r"^https?://(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)/([A-Za-z0-9_]+)/(status|article|articles)/(\d+)",
+        u,
+        re.I,
+    )
+    if m:
+        handle, kind, item_id = m.group(1), m.group(2).lower(), m.group(3)
+        if kind == "articles":
+            kind = "article"
+        return f"https://x.com/{handle}/{kind}/{item_id}", handle.lower(), item_id
+    return "", "", ""
+
+
+def extract_first_img_from_html(raw_html: str) -> str:
+    for m in re.finditer(r'<img\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']', raw_html or "", re.I):
+        cand = html.unescape(m.group(1)).strip()
+        low = cand.lower()
+        if any(skip in low for skip in ("profile_images", "emoji", "twemoji", "abs.twimg.com/sticky")):
+            continue
+        if is_valid_cover_image(cand):
+            return cand
+    return ""
+
+
+def parse_x_rss_xml(raw_xml: bytes, source_name: str, today) -> list:
+    """Parse an RSS/Atom bridge feed (e.g. RSS.app, RSSHub) for a configured X handle."""
+    root = ET.fromstring(raw_xml)
+    for node in root.iter():
+        node.tag = node.tag.rsplit("}", 1)[-1]
+    entries = root.findall(".//item") + root.findall(".//entry")
+    if not entries:
+        return []
+    canonical_src = source_name if str(source_name).startswith("@") else f"@{str(source_name).strip().lstrip('@')}"
+    items = []
+    seen_links = set()
+    for entry in entries:
+        raw_title = entry.findtext("title") or ""
+        raw_desc = (
+            entry.findtext("encoded")
+            or entry.findtext("description")
+            or entry.findtext("summary")
+            or entry.findtext("content")
+            or ""
+        )
+        title = plain(raw_title)
+        summary = plain(raw_desc)
+        link = next(
+            (
+                (n.get("href") or n.text or "").strip()
+                for n in entry.findall("link")
+                if n.get("rel", "alternate") == "alternate"
+            ),
+            "",
+        )
+        if not link:
+            link = (entry.findtext("guid") or "").strip()
+        norm_x, _, _ = normalize_x_url(link)
+        if norm_x:
+            link = norm_x
+        elif urlsplit(link).scheme not in ("http", "https"):
+            continue
+        if not (title or summary):
+            continue
+        lk_key = norm_url(link)
+        if lk_key in seen_links:
+            continue
+        stamp = (
+            entry.findtext("pubDate")
+            or entry.findtext("published")
+            or entry.findtext("updated")
+            or entry.findtext("date")
+            or ""
+        )
+        dt = parse_dt(stamp)
+        if dt:
+            date = dt.astimezone(ZONE).date()
+            age = (today - date).days
+            if age > 7:
+                continue
+            date_str = (today if age < 0 else date).isoformat()
+            age = max(0, age)
+        else:
+            date_str = today.isoformat()
+            age = 0
+        img_url = ""
+        for media_tag in ("content", "thumbnail", "enclosure"):
+            for m_node in entry.findall(f".//{media_tag}"):
+                cand_img = (m_node.get("url") or "").strip()
+                m_type = (m_node.get("type") or "").lower()
+                if media_tag == "enclosure" and m_type and not m_type.startswith("image/"):
+                    continue
+                low = cand_img.lower()
+                if any(skip in low for skip in ("profile_images", "emoji", "twemoji")):
+                    continue
+                if is_valid_cover_image(cand_img):
+                    img_url = cand_img
+                    break
+            if img_url:
+                break
+        if not img_url:
+            img_url = extract_first_img_from_html(raw_desc)
+        seen_links.add(lk_key)
+        row = dict(
+            category="x",
+            source=canonical_src,
+            date=date_str,
+            age=age,
+            title=(title or summary)[:220],
+            summary=(summary or title)[:1000],
+            url=link,
+            from_x_rss=True,
+        )
+        if img_url:
+            row["image"] = img_url
+        items.append(row)
+    items.sort(key=lambda r: r.get("age", 99))
+    return items[:6]
+
+
+def read_x_rss_feed(source_name: str, rss_url: str, today) -> list:
+    raw = fetch_bytes(rss_url, timeout=25)
+    return parse_x_rss_xml(raw, source_name, today)
 
 
 def fetch_x_candidates_with_gemini(today, enabled_x: list) -> list:
@@ -1099,7 +1226,8 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     client = genai.Client()
     last_err = None
     x_source_map = {str(x).strip().lstrip("@").lower(): (x if str(x).startswith("@") else f"@{str(x).strip()}") for x in unmatched_x if str(x).strip()}
-    search_modes = (True, False) if (unmatched_companies or unmatched_x) else (False,)
+    search_x_list = enabled_summary.get("search_x", unmatched_x)
+    search_modes = (True, False) if (unmatched_companies or search_x_list) else (False,)
     for model in GEMINI_MODELS:
         for use_search in search_modes:
             try:
@@ -1131,9 +1259,15 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                         u = (lk.get("url") or "").strip()
                         if cat == "x":
                             norm_x, x_handle, _ = normalize_x_url(u)
-                            if not norm_x or (x_source_map and x_handle not in x_source_map):
+                            cand_u = norm_x or u
+                            if norm_url(cand_u) in allowed_url_map:
+                                u = allowed_url_map[norm_url(cand_u)]
+                            elif norm_url(u) in allowed_url_map:
+                                u = allowed_url_map[norm_url(u)]
+                            elif norm_x and (not x_source_map or not x_handle or x_handle in x_source_map):
+                                u = norm_x
+                            else:
                                 continue
-                            u = norm_x
                         nu = norm_url(u)
                         host = urlsplit(u).netloc.lower()
                         if not u.startswith("https://") or any(b in host for b in BLOCKED_DOMAINS):
@@ -1293,7 +1427,8 @@ def main():
 
     enabled_companies = [s["name"] for s in sources_cfg.get("companies", []) if s.get("enabled")]
     enabled_blogs = [s for s in sources_cfg.get("blogs", []) if s.get("enabled")]
-    enabled_x = [s["name"] for s in sources_cfg.get("x", []) if s.get("enabled")]
+    enabled_x_objs = [s for s in sources_cfg.get("x", []) if s.get("enabled")]
+    enabled_x = [s["name"] for s in enabled_x_objs]
     enabled_papers = [s["name"] for s in sources_cfg.get("papers", []) if s.get("enabled")]
 
     # Routine code/UI push (not sources.json): only sync static site without rewriting latest.json or spending Gemini quota.
@@ -1428,9 +1563,25 @@ def main():
     ranked_papers = rank_eval_papers(raw_paper_candidates, enabled_papers, exclude_arxiv_ids)
 
     x_candidates = []
-    if enabled_x:
+    search_x_handles = []
+    for x_obj in enabled_x_objs:
+        x_name = x_obj["name"]
+        rss_url = (x_obj.get("rssUrl") or x_obj.get("url") or "").strip()
+        if rss_url.startswith(("http://", "https://")):
+            try:
+                rows = read_x_rss_feed(x_name, rss_url, today)
+                print(f"X RSS ({x_name}): {len(rows)} recent posts", flush=True)
+                x_candidates.extend(rows)
+            except Exception as exc:
+                print(f"X RSS ({x_name} -> {rss_url}) failed: {exc}", flush=True)
+                failed.append(x_name)
+                search_x_handles.append(x_name)
+        else:
+            search_x_handles.append(x_name)
+
+    if search_x_handles:
         try:
-            x_candidates = fetch_x_candidates_with_gemini(today, enabled_x)
+            x_candidates.extend(fetch_x_candidates_with_gemini(today, search_x_handles))
         except Exception as exc:
             print(f"X candidates fetch failed: {exc}", flush=True)
 
@@ -1442,11 +1593,11 @@ def main():
     print(
         f"Collected {len(raw_candidates)} news candidates + {len(x_candidates)} X candidates + {len(raw_paper_candidates)} raw papers -> "
         f"{len(fresh_pool)} in fresh_pool ({len(ranked_papers)} ranked eval papers, "
-        f"search_companies={search_companies}, enabled_x={enabled_x})",
+        f"search_companies={search_companies}, enabled_x={enabled_x}, search_x={search_x_handles})",
         flush=True,
     )
 
-    if not fresh_pool and not search_companies and not enabled_x and (ROOT / "latest.json").is_file():
+    if not fresh_pool and not search_companies and not search_x_handles and (ROOT / "latest.json").is_file():
         print("No fresh candidates found; preserving existing latest.json and syncing _site.", flush=True)
         sync_site_only()
         return
@@ -1455,6 +1606,7 @@ def main():
         "companies": enabled_companies,
         "blogs": [b["name"] for b in enabled_blogs],
         "enabled_x": enabled_x,
+        "search_x": search_x_handles,
         "papers": enabled_papers,
         "search_companies": search_companies,
     }
