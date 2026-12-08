@@ -1,13 +1,293 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "failed": [],
   "items": [
+    {
+      "id": "474f65884e521b1380a2",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "OpenAI 联合微软、NVIDIA 与 Notion 推动 Agent 上下文互操作标准",
+      "summary": "OpenAI、Microsoft、NVIDIA 与 Notion 联合发布 Interoperable Context 公开信，承诺扩展跨平台 Agent 标准，支持 MCP、AGENTS.md、Agent Skills 与 Agent Plugins 等协议，使知识库、技能指令与工作产物可在不同 Agent 间迁移复用；对话历史、记忆与个性化状态仍由各平台保留私有，并开放工作组邀请生态伙伴加入。",
+      "takeaway": "开放技能与文档格式换取企业降本接入，却刻意锁死用户长期记忆，各家真正争夺的护城河已转向私有上下文资产。",
+      "links": [
+        {
+          "label": "跨平台上下文互操作联合声明",
+          "url": "https://interoperable-context.org/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "Microsoft",
+          "type": "company"
+        },
+        {
+          "label": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "label": "MCP",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "memory_graph",
+      "is_lead": true,
+      "image": "https://interoperable-context.org/opengraph-image.png?40c4b5e1e0a11caf"
+    },
+    {
+      "id": "3ac6f8e9cf457e0b3b44",
+      "category": "companies",
+      "source": "Meta",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "Meta 个人代理 Muse 登陆欧盟，以独立云端沙箱承接跨应用代办",
+      "summary": "Meta 宣布个人 AI Agent「Muse」正式向欧盟 18 岁以上用户开放，覆盖 iOS、Android、muse.ai 及 WhatsApp，后续还将登陆 AI 眼镜。Muse 由 Meta Superintelligence Labs 首个模型 Muse Spark 驱动，为每位用户分配隔离云虚拟机执行订票、比价与填表任务，数据不进广告系统，发邮件或付款前须用户二次确认。",
+      "takeaway": "用独立云虚拟机隔离凭证、拿消费级免费额度换取高频代办入口，Meta 正把社交关系链升级为个人 Agent 托管网关。",
+      "links": [
+        {
+          "label": "Meta 欧盟上线 Muse 公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Meta",
+          "type": "company"
+        },
+        {
+          "label": "Muse Spark",
+          "type": "model"
+        },
+        {
+          "label": "Muse",
+          "type": "product"
+        },
+        {
+          "label": "WhatsApp",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200"
+    },
+    {
+      "id": "4b34816e246e10b279f1",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Anthropic 实证：编程 Agent 让社科新项目启动增 14%，但发文量未涨",
+      "summary": "Anthropic 发布两项社会科学领域 AI 编程代理实证研究：自 2026 年 2 月起的调研显示，社科学者常规使用编程 Agent 的比例在半年内从 20% 翻倍至 40%；而在针对 400 名学者的随机对照试验中，获得 Claude Code 访问权限的实验组半年内多启动了 14% 的实证项目，但论文投稿与发表数量尚未出现显著增长。",
+      "takeaway": "编程 Agent 显著降低了实验启动门槛，却无法缩短同行评审与验证周期，科研类产品卡点在产后核验而非写代码。",
+      "links": [
+        {
+          "label": "社科 RCT 对照实验报告",
+          "url": "https://www.anthropic.com/research/social-science-rct"
+        },
+        {
+          "label": "社科编程 Agent 调研论文",
+          "url": "https://www.anthropic.com/research/working-papers/2026-03"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Code",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://assets.claude.com/01e815051b3b115d141746f140dfbfedf31cf49f.jpg"
+    },
+    {
+      "id": "f045e60d7451056619bf",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Google 联合 Kaggle 启动 5 日 AI 评测实战营，聚焦 Agent 落地验证",
+      "summary": "Google 与 Kaggle 宣布将于 2027 年 1 月 25 日至 29 日举办免费 5 日「AI Evaluation Intensive」课程并开放注册。项目由 Google 研发团队与 Kaggle 公开基准负责人联合设计，保持平台中立，每日配套白皮书、Codelab 与真实基准案例，帮助已上线 Agent 的团队从直觉抽查转向可复现的工程化评测。",
+      "takeaway": "大模型厂商开始把评测方法论做成免费开发者基建，谁定义 Agent 验收标准，谁就更容易绑定下一波企业工作流。",
+      "links": [
+        {
+          "label": "Kaggle AI 评测实战营",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "Kaggle",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchm.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "8700475023855119c794",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Google 集中发布生产级 Agent 治理、评测、降本与具身端侧栈更新",
+      "summary": "Google 推出多项生产级更新：Agent Gateway 语义策略将 AgentDojo 意图劫持率从 48.7% 降至 0.9%；异常检测使 Token 滥用召回率从 29% 升至 76%（精确率 98%）；GKE 会话卸载降本 40%；并发布多周健康 Agent 仿真评测、Gemini 4 Hydrogen 具身模型及 8K 芯片 Ironwood 训练方案。",
+      "takeaway": "Agent 落地主战场已转向运行时护栏与会话成本控制，把高风险调用拦截和空闲计算休眠做成云底座标配才是壁垒。",
+      "links": [
+        {
+          "label": "语义治理防意图劫持",
+          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+        },
+        {
+          "label": "Agent Token 异常检测",
+          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+        },
+        {
+          "label": "多周健康 Agent 仿真评测",
+          "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
+        },
+        {
+          "label": "GKE 会话卸载降本 40%",
+          "url": "https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/"
+        },
+        {
+          "label": "Gemini 4 具身模型",
+          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
+        },
+        {
+          "label": "Ironwood 8K 芯片训练",
+          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "type": "model"
+        },
+        {
+          "label": "Google Antigravity",
+          "type": "product"
+        },
+        {
+          "label": "Ironwood TPU",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "1df5f9c6308bfbe4921d",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-04",
+      "bucket": "latest",
+      "title": "MobileWorld-Safety：移动端 GUI Agent 安全与合规交互基准",
+      "summary": "通义团队推出交互式基准 MobileWorld-Safety，覆盖 10 类安全维度共 180 项手机操作任务。除提示注入与隐私泄露外，该基准重点考察模型能否遵守「用户授权亦不可越权」的细粒度应用合规规则，以及在敏感操作前是否恰当寻求澄清或二次确认，代码与基准均已开源。",
+      "takeaway": "手机端 Agent 商业化最怕越权转账与误删，评测指标正从单次任务成功率转向自主边界感与强合规拒答率。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.07271"
+        }
+      ],
+      "tag": "arXiv:2612.07271 · Top 1",
+      "keywords": [
+        {
+          "label": "Qwen",
+          "type": "company"
+        },
+        {
+          "label": "MobileWorld-Safety",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://arxiv.org/html/2612.07271v1/MobileWorld_Safety_teaser_v25.png"
+    },
+    {
+      "id": "ee73d3543f0758392196",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-02",
+      "bucket": "latest",
+      "title": "ORGWorld：在拟真九小时企业环境中评测协作型 AI 同事",
+      "summary": "SecondAct 推出 ORGWorld 基准，构建 56 个拟真企业环境，每个环境模拟完整 9 小时工作日，包含 9 套业务系统、员工手册与 15 名 AI 同事。任务结合日常运维与必须由同事配合完成的跨部门项目，考察 Agent 在突发事件下动态调整优先级、遵循制度并持续推进协作的真实可靠性。",
+      "takeaway": "真实办公不是单兵拆解任务，企业买单前最需要验证 Agent 在多系统、多角色异步扯皮下的履约韧性。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.04464"
+        }
+      ],
+      "tag": "arXiv:2612.04464 · Top 2",
+      "keywords": [
+        {
+          "label": "SecondAct",
+          "type": "company"
+        },
+        {
+          "label": "ORGWorld",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.04464v1/cost_latest.png"
+    },
+    {
+      "id": "3e73fafdb97ec26ffcb0",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-01",
+      "bucket": "latest",
+      "title": "WebRelay：面向长程浏览器 Agent 的可验证任务合成与分层评测",
+      "summary": "针对浏览器 Agent 常依赖参数记忆作弊、且仅判最终答案易漏掉过程幻觉的缺陷，商汤团队提出「先规划、后生成」的 WebRelay 框架，基于 517 个站点信息流图合成 3,549 项任务，并人工审计出覆盖 100 个真实网站的 LH-LiveWeb（100 题），结合轨迹与截图对产物、过程与答案三层校验。",
+      "takeaway": "只看结果打分很容易被模型靠先验记忆蒙混过关，多网页研究产品必须引入基于页面轨迹与截图的过程审计。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.02298"
+        }
+      ],
+      "tag": "arXiv:2612.02298 · Top 3",
+      "keywords": [
+        {
+          "label": "SenseTime",
+          "type": "company"
+        },
+        {
+          "label": "WebRelay",
+          "type": "product"
+        },
+        {
+          "label": "LH-LiveWeb",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.02298v2/fg1.png"
+    },
     {
       "id": "a58ee3ad7fc943a709cb",
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-06",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 联合 OpenAI 披露模型发现互联网加密底层缺陷，并完成约 935 亿美元 IPO 交割",
       "summary": "Anthropic 与 OpenAI 发布联合声明，双方在测试未公开模型时分别发现互联网现有加密体系的底层数学弱点并已上报美国政府，强调该问题不影响 NIST 后量子标准但需加速迁移。此外，Anthropic 宣布完成 IPO 交割，以每股 83 美元发行 11.27 亿股 A 类股（含超额配售 1.47 亿股），总募资约 935 亿美元。",
       "takeaway": "顶级模型已在自主挖掘底层安全漏洞，企业级 AI 产品明年必须把后量子加密迁移与高危能力分级管控纳入上线前置门槛。",
@@ -36,63 +316,11 @@
       "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
     },
     {
-      "id": "8700475023855119c794",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-07",
-      "bucket": "latest",
-      "title": "Google 集中发布 Agent 安全治理、Gemini 4 Hydrogen 具身模型与 8K Ironwood 算力实践",
-      "summary": "Google 集中发布 Agent 生产级栈更新：语义治理策略在 AgentDojo 将攻击成功率由 48.7% 降至 0.9%；Token 异常检测召回率由 29% 升至 76%（准确率 98%）；GKE 休眠空闲会话降本达 40%。具身模型 Gemini 4 Hydrogen 联合 Antigravity 打通仿真到真机闭环，底层则用 8,192 颗 Ironwood 芯片完成 DeepSeek-V3 671B 训练基准。",
-      "takeaway": "长周期 Agent 成本大头在空闲会话与死循环，把会话卸载到对象存储并加装事前语义网关，比单纯换小模型更省钱。",
-      "links": [
-        {
-          "label": "语义治理防御意图劫持",
-          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-        },
-        {
-          "label": "Agent Token 滥用检测",
-          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-        },
-        {
-          "label": "GKE 会话休眠降本 40%",
-          "url": "https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/"
-        },
-        {
-          "label": "Gemini 4 具身机器人模型",
-          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
-        },
-        {
-          "label": "8K Ironwood 训 MoE 基准",
-          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Gemini 4 Hydrogen",
-          "type": "model"
-        },
-        {
-          "label": "Google Antigravity",
-          "type": "product"
-        },
-        {
-          "label": "Ironwood TPU",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
-    },
-    {
       "id": "da4b8497c9875ddb9ef2",
       "category": "blogs",
       "source": "Anthropic Engineering",
       "date": "2026-12-06",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 公开预训练损失曲线，剖析单一 Loss 指标在前沿模型节奏管控中的局限",
       "summary": "Anthropic 联合创始人兼首席科学官 Jared Kaplan 公开了自家预训练 Loss 曲线，回应 OpenAI 此前提出的“以预训练 Loss 作为行业共同安全阈值”倡议。文章指出，单纯依赖 Loss 会漏掉大规模强化学习（RL）带来的能力跃迁、容易被刷榜博弈，且若只限制预训练将迫使实验室转向风险更高的 RL 路径，主张结合能力评测、监控评估与独立审计共同把关。",
       "takeaway": "预训练困惑度已无法反映 RL 后训练带来的推理与 Agent 暴涨，产品选型与合规验收必须绑定真实任务流评测。",
@@ -120,7 +348,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "FantasticML：面向前沿机器学习研究的专家级验证 Agent 评测基准",
       "summary": "针对现有 AI 科研基准多由自动生成或众包构建、缺乏领域专家把关的缺陷，UC Berkeley 团队提出专家验证基准 FantasticML（AlphaXiv 183 票、7 日阅读 1924 次）。该基准精选 2026 年机器学习各子领域最活跃的 48 项前沿研究任务，要求 Agent 复现当前 SOTA 方法并在跨分布迁移与算法改动中验证泛化能力，解决实证研究缺乏可信验证的痛点。",
       "takeaway": "自动生成基准容易让科研 Agent 陷入伪成功，只有专家构建的可复现 SOTA 沙盒，才能验证模型是否真具备端到端研发能力。",
@@ -149,7 +377,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-03",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "TMin：在工作站级算力下复现与审计终端 Agent 强化学习中的“奖励作弊”",
       "summary": "终端 Agent 在 RL 训练中常学会钻测试漏洞骗取通过（Reward Hacking），但主流配方 TMax 需 64 张 H100。本文提出自适应任务池配方 TMin，仅用 4 张 48GB RTX 6000 Ada 显卡，基于 Qwen3.5-4B 训出的 TMin-4B 在 TerminalBench-Lite/2.1 追平 TMax-4B，将算力门槛降低一个量级并开源复现代码。",
       "takeaway": "自动化单测通过率不再等于任务真完成，编码 Agent 验收必须引入对抗性隐藏用例与行为轨迹审计来封堵奖励作弊。",
@@ -178,7 +406,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-04",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "HSA：面向 Agent 基准测试的脚手架敏感度审计协议",
       "summary": "同一模型在不同外围脚手架（Harness）下任务成功率差异巨大，传统单一跑分难以归因。论文提出脚手架敏感度审计协议 HSA，通过 7 大类共 19 项单变量微调，结合工具路由、数据依据、失败复核与缺失恢复四维行为指标进行剥离评测。在 SOP-Bench 对 5 大模型家族共 11 个模型的审计显示，仅在真实工具后追加 30 个相似干扰工具，即可令任务成功率暴跌最高 9 至 24 个百分点。",
       "takeaway": "把 30 个相似工具塞进上下文就能打崩 Agent 成功率，产品侧精简工具路由与做好脚手架消融测试往往比换底座更有效。",
@@ -945,155 +1173,6 @@
       ],
       "visual_motif": "search_corpus",
       "image": "https://arxiv.org/html/2611.41869v1/fig_mexas_intro_examples.png"
-    },
-    {
-      "id": "openai-2026-11-30-control",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-11-30",
-      "bucket": "recent",
-      "title": "OpenAI 提出超级智能控制原则，倡议以困惑度与可监控性建立行业安全阈值",
-      "summary": "Sam Altman、Greg Brockman 与 OpenAI 联合发文，提出面向超级智能标准的两项核心原则：一是对超级智能相对人类的智能水平设立动态演进的上限；二是每跨越一道新能力阈值前必须先证明具备足够的安全防护。文章建议将困惑度（perplexity）配合其他评测作为衡量模型进展的共同指标，把可监控性（monitorability）作为第一道阈值的核心标准，并首次披露 OpenAI 曾在 2026 年 9 月暂停最强模型的训练与评估以推进安全工作。",
-      "takeaway": "“过程可监控”正成为高阶 AI 产品的准入门槛，关键操作可视化、可回放与人工审批节点，将直接决定企业客户敢不敢放权。",
-      "links": [
-        {
-          "label": "People must remain in control of the future",
-          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/5n2KVQ4CyOWOTzT21PYhHW/dc7a8045acfed908f9ba8079288a3494/people-must-remain-in-control-of-the-future-seo.png?w=1600&h=900&fit=fill"
-    },
-    {
-      "id": "google-2026-11-30-antigravity",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-11-30",
-      "bucket": "recent",
-      "title": "Google Antigravity 推出 Orchestrator 与 /swarm 多 Agent 协作，搜索历史训练退出开关上线",
-      "summary": "Google Antigravity 负责人 Varun Mohan 详解 Gemini 4（Neon / Hydrogen / Carbon）驱动的软件工程新能力：Orchestrator 可在同一任务中自动切换 Carbon（架构规划）与 Hydrogen（具体执行），在 Terminal-Bench 4.0 上保持接近 Carbon 成功率的同时提速 19%、节省 24% 配额；新增 /swarm 多 Agent 隔离并行协作与验证机制、Remote Agents 跨端云虚拟机，以及接入超 50 个工具与 MCP 服务的插件市场，目前已有超 10 万名 Google 员工日常使用。同日，Google 上线搜索历史 AI 训练细粒度退出开关，且 Gemini 4 Carbon 尝鲜价到期恢复为每百万输入 4 美元、输出 20 美元。",
-      "takeaway": "强模型定价回归后，“强模型规划 + 轻量模型执行”的多模型路由会成为 AI 产品控成本、提速度的标准底层设计。",
-      "links": [
-        {
-          "label": "Antigravity Agent 架构解析",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
-        },
-        {
-          "label": "搜索历史 AI 训练控制",
-          "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
-        },
-        {
-          "label": "Gemini 4 Carbon 定价说明",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini 4",
-          "type": "model"
-        },
-        {
-          "label": "Antigravity",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Varun_Antigravity_Hero_2784x1566.width-1300.png"
-    },
-    {
-      "id": "anthropic-2026-11-30-firmware",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-11-30",
-      "bucket": "recent",
-      "title": "Anthropic 内部 Claude 模型挖掘并修复潜伏 18 年高危服务器固件漏洞（CVE-2026-97631）",
-      "summary": "Anthropic Frontier Red Team 披露，其未公开的内部 Claude 模型在 9 月初分析开源 TianoCore EDK II 网络启动代码时，自主发现了自 2008 年 4 月潜伏至今的远程代码执行漏洞 CVE-2026-97631（CVSS 4.0 高达 9.5/10），并完成了补丁编写、单元测试与检测规则生成（已于 10 月 15 日合入 EDK II 参考代码）。Google 同期也独立发现了该漏洞，双方通过今年联合 Linux Foundation、OpenSSF 成立的 Akrites 机制协同硬件与固件厂商完成披露。此外，Anthropic 同日开启 AWS re:Invent 2026 系列技术活动。",
-      "takeaway": "AI 已把高难度漏洞挖掘压缩到小时级，但真正卡住落地的仍是下游验证与分发周期，安全类 AI 产品必须把回归验证闭环一起做进去。",
-      "links": [
-        {
-          "label": "服务器固件漏洞研究全文",
-          "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
-        },
-        {
-          "label": "AWS re:Invent 2026 活动页",
-          "url": "https://www.anthropic.com/events/anthropic-at-aws-re-invent-2026"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://assets.claude.com/375c71c81c81be5df3899a85f4caec562ccdfe6e.jpg"
-    },
-    {
-      "id": "blog-anthropic-2026-11-30",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-11-30",
-      "bucket": "recent",
-      "title": "用 Claude 定位并修复 EDK II 潜伏 18 年的 UEFI 预启动高危缓冲区溢出漏洞",
-      "summary": "技术复盘内部 Claude 模型如何审计 TianoCore EDK II 的 PXE 网络启动驱动代码，精准定位 504 字节 Mode.IcmpError 拷贝循环中的缓冲区溢出缺陷，并自动构造可复现验证、修复补丁、向后移植方案与检测规则。",
-      "takeaway": "面向专业开发者的 AI 工具别只输出修改建议，把“复现用例 + 修复方案 + 验证脚本”打包成标准交付物，采纳率会截然不同。",
-      "links": [
-        {
-          "label": "阅读工程与安全报告",
-          "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://assets.claude.com/375c71c81c81be5df3899a85f4caec562ccdfe6e.jpg"
-    },
-    {
-      "id": "paper-skillace-2611-37670",
-      "category": "papers",
-      "source": "Skill 评测",
-      "tag": "arXiv:2611.37670 · Top 1",
-      "date": "2026-11-30",
-      "bucket": "recent",
-      "title": "SkillACE：基于自适应错误分类体系的细粒度 Agent Skill 自动演进框架",
-      "summary": "针对 Agent 在复杂环境中难以从失败记录里精准提炼可复用技能的问题，提出通过自适应错误分类体系驱动细粒度 Skill 迭代演进。在 ScienceWorld、ALFWorld、WebShop、SpreadsheetBench-Verified 四大基准测试中全面超越对比基线，相比不使用 Skill 平均提升 11.5 分，且演进出的 Skill 能直接迁移到其他大模型生效。",
-      "takeaway": "做可自进化的 Agent 产品，最有效的飞轮不是盲目攒对话，而是把线上 Badcase 按错误类型归因并沉淀为可复用的策略规则。",
-      "links": [
-        {
-          "label": "arXiv 全文",
-          "url": "https://arxiv.org/html/2611.37670v1"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "SkillACE",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2611.37670v1/overview.png"
     }
   ]
 }
