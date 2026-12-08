@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T03:00:21.782Z",
+  "updatedAt": "2026-12-08T02:49:49.065Z",
   "companies": [
     {
       "id": "c-deepseek",
@@ -63,6 +63,12 @@
     }
   ],
   "x": [
+    {
+      "id": "x-1796698189058-613",
+      "name": "@GoogleCloudTech",
+      "enabled": true,
+      "builtIn": false
+    },
     {
       "id": "x-karpathy",
       "name": "@karpathy",
