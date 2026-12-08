@@ -136,7 +136,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4 border-b ed-border pb-4 text-xs">
       <div class="flex items-center gap-2 font-mono-meta tracking-wider ed-ink-3">
         <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color: var(--ed-yellow);"></span>
-        <span>每日北京时间 09:00 自动更新</span>
+        <span>每日北京时间 08:30 自动更新</span>
       </div>
 
       <nav class="flex items-center gap-6 sm:gap-8" role="tablist" aria-label="主导航">
@@ -194,11 +194,24 @@
             <button type="button" data-edition="recent" class="edition-btn cursor-pointer pb-0.5 transition focus:outline-none">近 7 天</button>
           </div>
           <span class="ed-ink-4 hidden sm:inline">|</span>
-          <div class="relative flex items-center flex-1 min-w-[150px] sm:flex-none">
+          <div class="relative flex items-center flex-1 min-w-[140px] sm:flex-none">
             <svg class="w-3.5 h-3.5 ed-ink-4 mr-1.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search-input" type="text" placeholder="检索关键词..." class="w-full sm:w-48 xl:w-64 bg-transparent border-b ed-border-mid pb-0.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none transition" />
+            <input id="search-input" type="text" placeholder="检索关键词..." class="w-full sm:w-44 xl:w-56 bg-transparent border-b ed-border-mid pb-0.5 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none transition" />
           </div>
+          <button id="btn-refresh-brief" type="button" title="按当前订阅源立即重新抓取并刷新早报" class="cursor-pointer inline-flex items-center gap-1.5 border ed-border-mid px-2.5 py-1 font-mono-meta text-xs font-medium ed-ink hover:border-[#111111] hover:bg-[#F4CE2A] transition shrink-0">
+            <svg id="icon-refresh-brief" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span id="label-refresh-brief">重新抓取</span>
+          </button>
         </div>
+      </div>
+
+      <!-- Refresh / Re-Crawl Live Status Strip -->
+      <div id="refresh-status-banner" class="hidden mt-5 flex flex-wrap items-center justify-between gap-3 border-l-[3px] px-5 py-3 text-xs" style="background-color: var(--ed-bg-note); border-color: var(--ed-yellow);">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1 ed-ink">
+          <span id="refresh-status-tag" class="font-mono-meta text-[11px] font-semibold ed-ytext uppercase shrink-0">REFRESH</span>
+          <span id="refresh-status-text" class="leading-relaxed"></span>
+        </div>
+        <div id="refresh-status-actions" class="flex flex-wrap items-center gap-3 shrink-0"></div>
       </div>
 
       <!-- Optional Custom Sources Notice (Quiet Swiss Editorial Strip) -->
@@ -228,7 +241,7 @@
               <span id="cloud-sync-badge" class="font-mono-meta text-xs px-2.5 py-0.5 border ed-border ed-bg-soft ed-ink-2">未开启云端同步</span>
             </div>
             <h2 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">四大板块一手订阅源配置</h2>
-            <p class="mt-2 text-xs leading-[1.85] ed-ink-3">开启云端同步后，在页面上增删或调整监控状态会自动保存到仓库 sources.json，每日 09:00 自动抓取同步生效。</p>
+            <p class="mt-2 text-xs leading-[1.85] ed-ink-3">开启云端同步后，在页面上增删或调整监控状态会自动保存到仓库 sources.json，每日 08:30 自动抓取同步生效。</p>
           </div>
           <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-xs">
             <button id="btn-reset-sources" type="button" class="cursor-pointer border ed-border-mid px-3.5 py-2 font-medium ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">恢复默认</button>
@@ -397,10 +410,10 @@
       };
 
       const CATEGORY_META = {
-        companies: { label: '公司新鲜事', en: 'COMPANIES' },
-        blogs: { label: '工程博客进展', en: 'ENGINEERING' },
-        x: { label: 'X 最新动态', en: 'X FEED' },
-        papers: { label: '论文精选（Agent / Skill 评测）', en: 'ARXIV PAPERS' }
+        companies: { code: 'SEC 01', label: '公司新鲜事', en: 'COMPANIES', unit: 'STORIES' },
+        blogs: { code: 'SEC 02', label: '工程博客', en: 'ENGINEERING', unit: 'STORIES' },
+        x: { code: 'SEC 03', label: 'X 动态', en: 'X FEED', unit: 'POSTS' },
+        papers: { code: 'SEC 04', label: '论文精选', en: 'ARXIV RESEARCH FOLIO', unit: 'PAPERS' }
       };
 
       function escapeHtml(str) {
@@ -813,16 +826,23 @@
         return;
       }
 
-      const NEWS_ITEMS = Array.isArray(brief.items) ? brief.items : [];
-      const [year, month, day] = String(brief.date || '2026-12-01').split('-').map(Number);
-      const editionDate = year + '年' + month + '月' + day + '日';
+      let NEWS_ITEMS = [];
 
-      document.title = 'THE AI DAILY · ' + editionDate;
-      document.getElementById('edition-year').textContent = String(year);
-      document.getElementById('edition-date-cn').textContent = formatSolarDateWithWeekday(year, month, day);
+      function getBriefFingerprint(briefObj) {
+        const list = Array.isArray(briefObj && briefObj.items) ? briefObj.items : [];
+        return String((briefObj && briefObj.date) || '') + '|' + list.map(i => String(i.id || '') + ':' + String(i.bucket || '')).join(',');
+      }
 
-      // Set helpful dynamic keyword hints in the search input placeholder (company / model / product)
-      (function () {
+      function applyBriefData(nextBrief) {
+        brief = nextBrief || { date: '2026-12-01', items: [] };
+        NEWS_ITEMS = Array.isArray(brief.items) ? brief.items : [];
+        const [year, month, day] = String(brief.date || '2026-12-01').split('-').map(Number);
+        const editionDate = year + '年' + month + '月' + day + '日';
+
+        document.title = 'THE AI DAILY · ' + editionDate;
+        document.getElementById('edition-year').textContent = String(year);
+        document.getElementById('edition-date-cn').textContent = formatSolarDateWithWeekday(year, month, day);
+
         const byType = { company: '', model: '', product: '' };
         NEWS_ITEMS.filter(i => i.bucket === 'latest').forEach(it => {
           getItemKeywordTags(it).forEach(t => {
@@ -833,13 +853,18 @@
         if (sample.length) {
           document.getElementById('search-input').placeholder = '检索，如 ' + sample.join(' / ') + '...';
         }
-      })();
 
-      if (Array.isArray(brief.failed) && brief.failed.length) {
         const noteEl = document.getElementById('failed-sources-note');
-        noteEl.textContent = '本次暂未更新：' + brief.failed.join('、');
-        noteEl.classList.remove('hidden');
+        if (Array.isArray(brief.failed) && brief.failed.length) {
+          noteEl.textContent = '本次暂未更新：' + brief.failed.join('、');
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.textContent = '';
+          noteEl.classList.add('hidden');
+        }
       }
+
+      applyBriefData(brief);
 
       function safeReadStorage(key, fallback) {
         try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -903,6 +928,8 @@
         onlyEnabledSources: true,
         cloudAuth: typeof savedCloudAuth === 'string' ? savedCloudAuth : '',
         syncingCloud: false,
+        refreshingBrief: false,
+        refreshTimerId: null,
         sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources()
       };
 
@@ -942,8 +969,13 @@
         } catch (e) { showToast('复制失败，请手动选中复制', 'error'); }
       }
 
+      function normalizeSourceKey(cat, name) {
+        const s = String(name || '').trim().toLowerCase();
+        return cat === 'x' ? s.replace(/^@+/, '') : s;
+      }
+
       function getEnabledSourceNames(cat) {
-        return new Set(state.sources[cat].filter(s => s.enabled).map(s => s.name.toLowerCase()));
+        return new Set((state.sources[cat] || []).filter(s => s.enabled).map(s => normalizeSourceKey(cat, s.name)));
       }
 
       function isWithinSevenDays(itemDateStr) {
@@ -960,7 +992,7 @@
           if (!isWithinSevenDays(item.date)) return false;
           if (state.editionFilter === 'latest' && item.bucket !== 'latest') return false;
           if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
-          if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(String(item.source || '').toLowerCase())) return false;
+          if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(normalizeSourceKey(item.category, item.source))) return false;
           if (q) {
             const kwText = getItemKeywords(item).join(' ');
             const hay = (item.title + ' ' + item.summary + ' ' + item.takeaway + ' ' + item.source + ' ' + (item.tag || '') + ' ' + kwText).toLowerCase();
@@ -1063,24 +1095,33 @@
       function renderNewsFeed() {
         const items = getFilteredNews();
         const container = document.getElementById('news-feed');
+        const hasSearch = state.searchQuery.trim().length > 0;
 
         if (!items.length) {
           let emptyTitle = '当前筛选条件下暂无新动态';
           let emptySub = '可切换「近 7 天」或清空搜索关键词查看往期内容。';
           if (state.categoryFilter === 'x' && state.editionFilter === 'latest') {
-            emptyTitle = 'X 关注博主今日暂无新动态';
-            emptySub = 'Andrej Karpathy（@karpathy）等已关注账号当日暂无新帖，可点击下方查看近 7 天动态。';
+            const xNames = (state.sources.x || []).filter(s => s.enabled).map(s => s.name);
+            emptyTitle = 'X 关注博主当日暂无新动态';
+            emptySub = (xNames.length ? xNames.join('、') : '已关注账号') + ' 当日暂无检索到新帖，可点击重新抓取或查看近 7 天动态。';
           }
-          container.innerHTML = '<div class="py-24 text-center space-y-3"><div class="font-serif-cn text-2xl ed-ink">' + emptyTitle + '</div><p class="text-xs ed-ink-3">' + emptySub + '</p>' + (state.editionFilter === 'latest' ? '<div class="pt-2"><button type="button" data-action="switch-recent" class="yellow-stamp-btn cursor-pointer px-4 py-2 text-xs font-semibold">查看近 7 天动态</button></div>' : '') + '</div>';
+          container.innerHTML = '<div class="py-24 text-center space-y-3"><div class="font-serif-cn text-2xl ed-ink">' + escapeHtml(emptyTitle) + '</div><p class="text-xs ed-ink-3">' + escapeHtml(emptySub) + '</p><div class="pt-2 flex flex-wrap items-center justify-center gap-3">' + (state.editionFilter === 'latest' ? '<button type="button" data-action="switch-recent" class="yellow-stamp-btn cursor-pointer px-4 py-2 text-xs font-semibold">查看近 7 天动态</button>' : '') + '<button type="button" data-action="trigger-refresh" class="cursor-pointer border ed-border-mid px-4 py-2 text-xs font-medium ed-ink hover:border-[#111111] transition">立即重新抓取</button></div></div>';
           return;
         }
 
+        const companiesAll = items.filter(i => i.category === 'companies');
+        const blogsAll = items.filter(i => i.category === 'blogs');
+        const xAll = items.filter(i => i.category === 'x');
         const papers = items.filter(i => i.category === 'papers');
-        const nonPapers = items.filter(i => i.category !== 'papers');
-        const showPapersOnly = state.categoryFilter === 'papers' || (!nonPapers.length && papers.length);
+        const nonPapers = companiesAll.concat(blogsAll, xAll);
+        const isAllView = state.categoryFilter === 'all';
 
         function pickLeadItem(list) {
           if (!list.length) return null;
+          if (state.editionFilter === 'latest') {
+            const aiLeadAny = list.find(i => i.is_lead === true);
+            if (aiLeadAny) return aiLeadAny;
+          }
           const newestDate = list[0].date;
           const sameDay = list.filter(i => i.date === newestDate);
           const aiLead = sameDay.find(i => i.is_lead === true);
@@ -1095,17 +1136,22 @@
           })[0];
         }
 
-        const lead = showPapersOnly ? null : pickLeadItem(nonPapers);
-        const restNonPapers = lead ? nonPapers.filter(i => i.id !== lead.id) : [];
-        const orderedIndex = (lead ? [lead] : []).concat(restNonPapers).concat(papers);
+        const lead = isAllView && nonPapers.length ? pickLeadItem(nonPapers) : null;
+        const secCompanies = companiesAll.filter(i => !lead || i.id !== lead.id);
+        const secBlogs = blogsAll.filter(i => !lead || i.id !== lead.id);
+        const secX = xAll.filter(i => !lead || i.id !== lead.id);
+        const orderedIndex = (lead ? [lead] : []).concat(secCompanies, secBlogs, secX, papers);
         const usedImages = new Set();
         const usedNewsMotifs = new Set();
         const usedPaperMotifs = new Set();
 
         let html = '';
+        let hasRenderedSection = false;
+        let storyCounter = lead ? 1 : 0;
 
-        // 1. LEAD STORY SPREAD
+        // 1. LEAD STORY SPREAD (All-Categories Front Page)
         if (lead) {
+          hasRenderedSection = true;
           html += '<section id="item-' + escapeHtml(lead.id) + '" class="pt-9 pb-14 sm:pt-14 sm:pb-20 xl:pt-16 xl:pb-24 scroll-mt-10">';
           html += '<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-start">';
 
@@ -1135,27 +1181,58 @@
           html += '</div></section>';
         }
 
-        // 2. SECONDARY EDITORIAL SPREAD (Companies / Blogs / X)
-        if (restNonPapers.length) {
-          const secTitle = state.categoryFilter === 'all' ? '行业与工程进展' : (CATEGORY_META[state.categoryFilter] ? CATEGORY_META[state.categoryFilter].label : '行业与工程进展');
-          html += '<section class="border-t-[1.5px] ed-border-strong pt-6 pb-20 xl:pb-24">';
-          html += '<div class="flex items-baseline justify-between mb-10"><div class="flex items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 01</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">' + escapeHtml(secTitle) + '</h3></div><span class="font-mono-meta text-xs ed-ink-4">' + String(restNonPapers.length).padStart(2, '0') + ' STORIES</span></div>';
+        function renderEditorialSection(catKey, secItems) {
+          const meta = CATEGORY_META[catKey];
+          if (!meta) return;
+          if (!isAllView && state.categoryFilter !== catKey) return;
+          const enabledNames = (state.sources[catKey] || []).filter(s => s.enabled).map(s => s.name);
+          const leadInCat = lead && lead.category === catKey;
 
-          if (restNonPapers.length === 1) {
-            // Balanced full-width asymmetric row so a single story never leaves a blank right half
-            const item = restNonPapers[0];
+          if (!secItems.length) {
+            if (!isAllView || hasSearch || !enabledNames.length) return;
+            const topCls = hasRenderedSection ? 'border-t-[1.5px] ed-border-strong pt-6 pb-10' : 'pt-10 pb-10';
+            hasRenderedSection = true;
+            const noteText = leadInCat
+              ? '本期该板块焦点已置顶至上方头版头条'
+              : ('已监控 ' + enabledNames.join('、') + ' · ' + (state.editionFilter === 'latest' ? '当日暂无新增动态' : '近 7 天暂无动态'));
+            html += '<section class="' + topCls + '">';
+            html += '<div class="flex flex-wrap items-baseline justify-between gap-3">';
+            html += '<div class="flex flex-wrap items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + meta.code + '</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">' + escapeHtml(meta.label) + '</h3><span class="font-mono-meta text-[11px] tracking-[0.16em] ed-ink-4 uppercase hidden sm:inline">' + meta.en + '</span></div>';
+            html += '<span class="font-mono-meta text-xs ed-ink-4">' + (leadInCat ? 'ON LEAD' : ('00 ' + meta.unit)) + '</span>';
+            html += '</div>';
+            html += '<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t ed-border pt-3.5 text-xs ed-ink-3">';
+            html += '<span>' + escapeHtml(noteText) + '</span>';
+            if (!leadInCat && state.editionFilter === 'latest') {
+              html += '<div class="flex items-center gap-4 shrink-0"><button type="button" data-action="switch-recent" class="cursor-pointer ed-ink-2 hover:text-[#111111] underline underline-offset-4 transition">查看近 7 天</button><button type="button" data-action="trigger-refresh" class="cursor-pointer ed-ink-2 hover:text-[#111111] underline underline-offset-4 transition">重新抓取</button></div>';
+            }
+            html += '</div></section>';
+            return;
+          }
+
+          const topCls = hasRenderedSection ? 'border-t-[1.5px] ed-border-strong pt-6 pb-16 xl:pb-20' : 'pt-10 pb-16 xl:pb-20';
+          hasRenderedSection = true;
+          html += '<section class="' + topCls + '">';
+          html += '<div class="flex flex-wrap items-baseline justify-between gap-3 mb-10"><div class="flex flex-wrap items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + meta.code + '</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">' + escapeHtml(meta.label) + '</h3><span class="font-mono-meta text-[11px] tracking-[0.16em] ed-ink-4 uppercase hidden sm:inline">' + meta.en + '</span></div><span class="font-mono-meta text-xs ed-ink-4">' + String(secItems.length).padStart(2, '0') + ' ' + meta.unit + '</span></div>';
+
+          if (secItems.length === 1) {
+            storyCounter += 1;
+            const numStr = String(storyCounter).padStart(2, '0');
+            const figCode = 'FIG.' + numStr;
+            const item = secItems[0];
             html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">';
-            html += '<div class="lg:col-span-5"><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">02</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div>';
-            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', 'FIG.02', usedImages, usedNewsMotifs) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
+            html += '<div class="lg:col-span-5"><div class="flex items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + numStr + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>' + renderKeywordsRow(item, 'mt-3.5') + '</div>';
+            html += '<div class="lg:col-span-7 lg:pl-10 xl:pl-14 lg:border-l ed-border"><div class="mb-6">' + renderVisualPlate(item, 'card', figCode, usedImages, usedNewsMotifs) + '</div><p class="ed-sec-body ed-ink-2">' + escapeHtml(item.summary) + '</p>' + renderTakeaway(item.takeaway, 'sec') + '<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">' + renderLinksInline(item.links, true) + '</div></div>';
             html += '</article>';
           } else {
             html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">';
-            restNonPapers.forEach(function (item, idx) {
+            secItems.forEach(function (item, idx) {
+              storyCounter += 1;
+              const numStr = String(storyCounter).padStart(2, '0');
               const isRight = idx % 2 === 1;
               const rowTopRule = idx >= 2 ? ' pt-12 border-t ed-border' : (idx === 1 ? ' pt-12 border-t ed-border md:pt-0 md:border-t-0' : '');
-              const figCode = 'FIG.' + String(idx + 2).padStart(2, '0');
+              const figCode = 'FIG.' + numStr;
               html += '<article id="item-' + escapeHtml(item.id) + '" class="scroll-mt-12 ' + (isRight ? 'md:pl-10 lg:pl-12 xl:pl-16 md:border-l ed-border' : 'md:pr-10 lg:pr-12 xl:pr-16') + rowTopRule + '">';
-              html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + String(idx + 2).padStart(2, '0') + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
+              html += '<div class="flex flex-wrap items-center gap-2 font-mono-meta text-xs ed-ink-3 mb-4"><span class="ed-ytext font-semibold">' + numStr + '</span><span class="ed-ink-4">/</span><span class="ed-ink font-medium">' + escapeHtml(item.source) + '</span><span class="ed-ink-4">·</span><span>' + escapeHtml(item.date) + '</span></div>';
               html += '<div class="mb-5">' + renderVisualPlate(item, 'card', figCode, usedImages, usedNewsMotifs) + '</div>';
               html += '<h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(item.title) + '</h4>';
               html += renderKeywordsRow(item, 'mt-3.5');
@@ -1169,41 +1246,57 @@
           html += '</section>';
         }
 
-        // 3. UNIFIED LIGHT-PAPER ARXIV RESEARCH FOLIO (No Dark Band!)
-        if (papers.length) {
-          html += '<section class="' + (lead ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10') + '">';
-          html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">' + (lead ? 'SEC 02' : 'ARXIV') + '</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hugging Face Daily Papers、AlphaXiv 讨论热度与 arXiv 多学科检索，精选可复现的评测基准与方法审计。</p></div>';
+        // SEC 01 公司新鲜事 / SEC 02 工程博客 / SEC 03 X 动态
+        renderEditorialSection('companies', secCompanies);
+        renderEditorialSection('blogs', secBlogs);
+        renderEditorialSection('x', secX);
 
-          if (papers.length === 1) {
-            const p = papers[0];
-            const citation = p.tag ? p.tag.split(' · ')[0] : '';
-            const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
-            html += '<div class="border-y ed-border-mid ed-bg-soft"><article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">';
-            html += '<div class="lg:col-span-5"><div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">01</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>' + renderVisualPlate(p, 'paper', 'FIG.P1', usedImages, usedPaperMotifs) + '</div>';
-            html += '<div class="lg:col-span-7 flex flex-col justify-between h-full"><div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>' + renderKeywordsRow(p, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(p.summary) + '</p></div><div>' + renderTakeaway(p.takeaway, 'paper') + '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div></div></div>';
-            html += '</article></div></section>';
-          } else {
-            const paperGridCols = papers.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
-            html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 ' + paperGridCols + ' divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
-            papers.forEach(function (p, idx) {
+        // SEC 04 论文精选 (UNIFIED LIGHT-PAPER ARXIV RESEARCH FOLIO)
+        const enabledPaperTopics = (state.sources.papers || []).filter(s => s.enabled).map(s => s.name);
+        if (isAllView || state.categoryFilter === 'papers') {
+          if (papers.length) {
+            const paperTopCls = hasRenderedSection ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10';
+            hasRenderedSection = true;
+            html += '<section class="' + paperTopCls + '">';
+            html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 04</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><div class="flex flex-col lg:items-end gap-1.5"><span class="font-mono-meta text-xs ed-ink-4">' + String(papers.length).padStart(2, '0') + ' PAPERS</span><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hugging Face Daily Papers、AlphaXiv 讨论热度与 arXiv 多学科检索，精选近 7 天可复现的评测基准与方法审计。</p></div></div>';
+
+            if (papers.length === 1) {
+              const p = papers[0];
               const citation = p.tag ? p.tag.split(' · ')[0] : '';
               const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
-              const pFigCode = 'FIG.P' + String(idx + 1);
-              html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
-              html += '<div>';
-              html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
-              html += '<div class="mb-6">' + renderVisualPlate(p, 'paper', pFigCode, usedImages, usedPaperMotifs) + '</div>';
-              html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
-              html += renderKeywordsRow(p, 'mt-3');
-              html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
-              html += '</div>';
-              html += '<div>';
-              html += renderTakeaway(p.takeaway, 'paper');
-              html += '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div>';
-              html += '</div>';
-              html += '</article>';
-            });
-            html += '</div></div></section>';
+              html += '<div class="border-y ed-border-mid ed-bg-soft"><article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">';
+              html += '<div class="lg:col-span-5"><div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">01</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>' + renderVisualPlate(p, 'paper', 'FIG.P1', usedImages, usedPaperMotifs) + '</div>';
+              html += '<div class="lg:col-span-7 flex flex-col justify-between h-full"><div><h4 class="font-serif-cn ed-sec-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>' + renderKeywordsRow(p, 'mt-3.5') + '<p class="mt-4 ed-sec-body ed-ink-2">' + escapeHtml(p.summary) + '</p></div><div>' + renderTakeaway(p.takeaway, 'paper') + '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div></div></div>';
+              html += '</article></div></section>';
+            } else {
+              const paperGridCols = papers.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
+              html += '<div class="border-y ed-border-mid ed-bg-soft"><div class="grid grid-cols-1 ' + paperGridCols + ' divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">';
+              papers.forEach(function (p, idx) {
+                const citation = p.tag ? p.tag.split(' · ')[0] : '';
+                const paperMeta = [citation, p.date].filter(Boolean).join(' · ');
+                const pFigCode = 'FIG.P' + String(idx + 1);
+                html += '<article id="item-' + escapeHtml(p.id) + '" class="scroll-mt-12 p-6 sm:p-8 xl:p-11 flex flex-col justify-between">';
+                html += '<div>';
+                html += '<div class="flex items-center gap-3 mb-5"><span class="font-mono-meta text-2xl xl:text-[28px] font-semibold leading-none tracking-tight ed-ink yellow-marker px-1">' + String(idx + 1).padStart(2, '0') + '</span><div class="font-mono-meta text-xs leading-tight"><div class="ed-ytext font-semibold">' + escapeHtml(p.source) + '</div><div class="ed-ink-4 mt-1">' + escapeHtml(paperMeta) + '</div></div></div>';
+                html += '<div class="mb-6">' + renderVisualPlate(p, 'paper', pFigCode, usedImages, usedPaperMotifs) + '</div>';
+                html += '<h4 class="font-serif-cn ed-paper-title font-semibold ed-ink">' + escapeHtml(p.title) + '</h4>';
+                html += renderKeywordsRow(p, 'mt-3');
+                html += '<p class="mt-4 ed-paper-body ed-ink-2">' + escapeHtml(p.summary) + '</p>';
+                html += '</div>';
+                html += '<div>';
+                html += renderTakeaway(p.takeaway, 'paper');
+                html += '<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">' + renderLinksInline(p.links, true) + '</div>';
+                html += '</div>';
+                html += '</article>';
+              });
+              html += '</div></div></section>';
+            }
+          } else if (isAllView && !hasSearch && enabledPaperTopics.length) {
+            const paperTopCls = hasRenderedSection ? 'border-t-[1.5px] ed-border-strong pt-6 pb-10' : 'pt-10 pb-10';
+            hasRenderedSection = true;
+            html += '<section class="' + paperTopCls + '">';
+            html += '<div class="flex flex-wrap items-baseline justify-between gap-3"><div class="flex flex-wrap items-baseline gap-3"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 04</span><h3 class="font-serif-cn text-xl sm:text-2xl font-semibold ed-ink">论文精选</h3><span class="font-mono-meta text-[11px] tracking-[0.16em] ed-ink-4 uppercase hidden sm:inline">ARXIV RESEARCH FOLIO</span></div><span class="font-mono-meta text-xs ed-ink-4">00 PAPERS</span></div>';
+            html += '<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t ed-border pt-3.5 text-xs ed-ink-3"><span>已监控 ' + escapeHtml(enabledPaperTopics.join('、')) + ' · 当日暂无新增精选评测论文</span>' + (state.editionFilter === 'latest' ? '<button type="button" data-action="switch-recent" class="cursor-pointer ed-ink-2 hover:text-[#111111] underline underline-offset-4 transition">查看近 7 天</button>' : '') + '</div></section>';
           }
         }
 
@@ -1341,6 +1434,282 @@
         return true;
       }
 
+      function setRefreshButtonState(isBusy, labelText) {
+        const btn = document.getElementById('btn-refresh-brief');
+        const icon = document.getElementById('icon-refresh-brief');
+        const label = document.getElementById('label-refresh-brief');
+        if (!btn || !icon || !label) return;
+        state.refreshingBrief = !!isBusy;
+        if (isBusy) {
+          icon.classList.add('animate-spin');
+          label.textContent = labelText || '抓取中…';
+          btn.style.backgroundColor = 'var(--ed-yellow)';
+          btn.style.borderColor = '#111111';
+        } else {
+          icon.classList.remove('animate-spin');
+          label.textContent = labelText || '重新抓取';
+          btn.style.backgroundColor = '';
+          btn.style.borderColor = '';
+        }
+      }
+
+      function showRefreshBanner(tag, text, actionsHtml) {
+        const banner = document.getElementById('refresh-status-banner');
+        const tagEl = document.getElementById('refresh-status-tag');
+        const textEl = document.getElementById('refresh-status-text');
+        const actionsEl = document.getElementById('refresh-status-actions');
+        if (!banner || !tagEl || !textEl || !actionsEl) return;
+        tagEl.textContent = tag || 'REFRESH';
+        textEl.textContent = text || '';
+        actionsEl.innerHTML = (actionsHtml || '') + '<button type="button" data-refresh-action="dismiss" aria-label="关闭提示" class="cursor-pointer font-mono-meta ed-ink-4 hover:text-[#111111] px-1 transition">×</button>';
+        banner.classList.remove('hidden');
+      }
+
+      function hideRefreshBanner() {
+        const banner = document.getElementById('refresh-status-banner');
+        if (banner) banner.classList.add('hidden');
+      }
+
+      function stopRefreshPolling() {
+        if (state.refreshTimerId) {
+          clearInterval(state.refreshTimerId);
+          state.refreshTimerId = null;
+        }
+      }
+
+      async function reloadBriefData(silent) {
+        const prevFp = getBriefFingerprint(brief);
+        const ts = Date.now();
+        try {
+          const [briefResp, srcResp] = await Promise.all([
+            fetch('./latest.json?t=' + ts, { cache: 'no-store' }),
+            fetch('./sources.json?t=' + ts, { cache: 'no-store' }).catch(() => null)
+          ]);
+          if (!briefResp.ok) throw new Error('HTTP ' + briefResp.status);
+          const nextBrief = await briefResp.json();
+          const nextFp = getBriefFingerprint(nextBrief);
+          applyBriefData(nextBrief);
+
+          if (srcResp && srcResp.ok) {
+            try {
+              const nextSrc = await srcResp.json();
+              if (nextSrc && nextSrc.companies && nextSrc.blogs && nextSrc.x && nextSrc.papers) {
+                const curTs = state.sources && state.sources.updatedAt ? Date.parse(state.sources.updatedAt) : 0;
+                const remoteTs = nextSrc.updatedAt ? Date.parse(nextSrc.updatedAt) : 0;
+                if (!curTs || (remoteTs && remoteTs >= curTs)) {
+                  state.sources = {
+                    updatedAt: nextSrc.updatedAt || new Date().toISOString(),
+                    companies: nextSrc.companies,
+                    blogs: nextSrc.blogs,
+                    x: nextSrc.x,
+                    papers: nextSrc.papers
+                  };
+                  safeWriteStorage(STORAGE_KEYS.sources, state.sources);
+                }
+              }
+            } catch (e) {}
+          }
+
+          renderAll();
+          const changed = nextFp !== prevFp;
+          if (!silent) {
+            showToast(changed ? '已加载最新早报数据' : '当前已是最新已发布内容', 'success');
+          }
+          return { ok: true, changed: changed };
+        } catch (err) {
+          if (!silent) showToast('刷新页面数据失败，请稍后重试', 'error');
+          return { ok: false, changed: false };
+        }
+      }
+
+      async function triggerBriefRefresh() {
+        const actionsUrl = 'https://github.com/Plutoxx28/ai-daily-brief/actions/workflows/daily.yml';
+        if (state.refreshingBrief) {
+          const res = await reloadBriefData(false);
+          if (res.changed) {
+            stopRefreshPolling();
+            setRefreshButtonState(false);
+            showRefreshBanner('DONE', '已拉取到最新重新抓取的早报内容！', '');
+          }
+          return;
+        }
+
+        if (!state.cloudAuth) {
+          await reloadBriefData(true);
+          showRefreshBanner(
+            'SYNC',
+            '已刷新最新页面数据。如需在网页一键触发云端重新抓取，请先在「订阅源」绑定 GitHub 凭据，或前往 GitHub Actions 手动运行。',
+            '<button type="button" data-refresh-action="goto-bind" class="yellow-stamp-btn cursor-pointer px-3 py-1 text-xs font-semibold">去绑定凭据</button>'
+              + '<a href="' + actionsUrl + '" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 ed-ink-2 hover:text-[#111111] transition">打开 GitHub Actions ↗</a>'
+          );
+          return;
+        }
+
+        stopRefreshPolling();
+        setRefreshButtonState(true, '触发中…');
+        const beforeFp = getBriefFingerprint(brief);
+        const startedAtMs = Date.now();
+        let triggerMode = 'dispatch';
+        let runUrl = actionsUrl;
+        let runCompletedAt = 0;
+
+        try {
+          const mod = await import('https://esm.sh/@octokit/core@6.1.2');
+          const octokit = new mod.Octokit({ auth: state.cloudAuth });
+
+          try {
+            await octokit.request('POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches', {
+              owner: 'Plutoxx28',
+              repo: 'ai-daily-brief',
+              workflow_id: 'daily.yml',
+              ref: 'main'
+            });
+          } catch (dispatchErr) {
+            if (dispatchErr && dispatchErr.status === 403) {
+              // Token only has Contents: write — fall back seamlessly to refreshing sources.json timestamp to trigger daily.yml (SOURCES_CHANGED=1)
+              triggerMode = 'sources_sync';
+              const cur = await octokit.request('GET /repos/{owner}/{repo}/contents/{path}', {
+                owner: 'Plutoxx28',
+                repo: 'ai-daily-brief',
+                path: 'sources.json'
+              });
+              const sha = cur.data && cur.data.sha;
+              const nowIso = new Date().toISOString();
+              state.sources.updatedAt = nowIso;
+              safeWriteStorage(STORAGE_KEYS.sources, state.sources);
+              const doc = {
+                updatedAt: nowIso,
+                companies: state.sources.companies,
+                blogs: state.sources.blogs,
+                x: state.sources.x,
+                papers: state.sources.papers
+              };
+              await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
+                owner: 'Plutoxx28',
+                repo: 'ai-daily-brief',
+                path: 'sources.json',
+                message: 'chore: sync sources.json (manual refresh)',
+                content: encodeUtf8Base64(JSON.stringify(doc, null, 2) + '\n'),
+                sha: sha,
+                author: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' },
+                committer: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' }
+              });
+            } else {
+              throw dispatchErr;
+            }
+          }
+
+          setRefreshButtonState(true, '抓取中…');
+          showToast('已触发云端重新抓取，预计 1.5～2.5 分钟自动刷新', 'success');
+
+          function renderPollingBanner(stageMsg) {
+            const elapsedSec = Math.max(1, Math.round((Date.now() - startedAtMs) / 1000));
+            showRefreshBanner(
+              'CRAWLING',
+              stageMsg + '（已耗时 ' + elapsedSec + 's，完成后将自动刷新页面）',
+              '<button type="button" data-refresh-action="reload" class="cursor-pointer underline underline-offset-4 ed-ink-2 hover:text-[#111111] transition">立即检查</button>'
+                + '<a href="' + escapeHtml(runUrl) + '" target="_blank" rel="noopener noreferrer" class="yellow-stamp-btn px-3 py-1 text-xs font-semibold">查看进度 ↗</a>'
+            );
+          }
+
+          renderPollingBanner(triggerMode === 'dispatch' ? '已启动云端重新抓取全部已启用订阅源' : '已通过订阅源同步触发云端重新抓取');
+
+          state.refreshTimerId = setInterval(async function () {
+            const elapsedSec = Math.round((Date.now() - startedAtMs) / 1000);
+            if (elapsedSec > 260) {
+              stopRefreshPolling();
+              setRefreshButtonState(false);
+              await reloadBriefData(true);
+              showRefreshBanner(
+                'TIMEOUT',
+                '后台仍在执行或 Pages 缓存延迟，可点击查看 Actions 进度或稍后手动刷新页面。',
+                '<button type="button" data-refresh-action="reload" class="yellow-stamp-btn cursor-pointer px-3 py-1 text-xs font-semibold">重新加载数据</button>'
+                  + '<a href="' + escapeHtml(runUrl) + '" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 ed-ink-2 hover:text-[#111111] transition">查看 Actions ↗</a>'
+              );
+              return;
+            }
+
+            let stageText = '云端正在抓取官方源并整理中文早报';
+            try {
+              const runsResp = await octokit.request('GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs', {
+                owner: 'Plutoxx28',
+                repo: 'ai-daily-brief',
+                workflow_id: 'daily.yml',
+                per_page: 3
+              });
+              const runs = (runsResp.data && runsResp.data.workflow_runs) || [];
+              const matched = runs.find(r => Date.parse(r.created_at) >= startedAtMs - 15000);
+              if (matched) {
+                if (matched.html_url) runUrl = matched.html_url;
+                if (matched.status === 'queued' || matched.status === 'waiting') {
+                  stageText = '任务已进入 GitHub Actions 队列（Run #' + matched.run_number + '）';
+                } else if (matched.status === 'in_progress') {
+                  stageText = '正在抓取订阅源并由 Gemini 生成早报（Run #' + matched.run_number + '）';
+                } else if (matched.status === 'completed') {
+                  if (matched.conclusion === 'success') {
+                    stageText = '抓取完成，正在同步最新页面数据（Run #' + matched.run_number + '）';
+                    if (!runCompletedAt) runCompletedAt = Date.now();
+                  } else {
+                    stopRefreshPolling();
+                    setRefreshButtonState(false);
+                    showRefreshBanner(
+                      'ERROR',
+                      '本次云端抓取失败（Run #' + matched.run_number + ' · ' + (matched.conclusion || 'failed') + '），请查看运行日志。',
+                      '<a href="' + escapeHtml(runUrl) + '" target="_blank" rel="noopener noreferrer" class="yellow-stamp-btn px-3 py-1 text-xs font-semibold">查看失败日志 ↗</a>'
+                    );
+                    showToast('云端抓取未成功，请点击查看日志', 'error');
+                    return;
+                  }
+                }
+              }
+            } catch (pollErr) {}
+
+            if (elapsedSec >= 35 || runCompletedAt) {
+              const res = await reloadBriefData(true);
+              const updatedNow = res.ok && getBriefFingerprint(brief) !== beforeFp;
+              if (updatedNow || (runCompletedAt && Date.now() - runCompletedAt >= 18000)) {
+                stopRefreshPolling();
+                setRefreshButtonState(false);
+                showRefreshBanner('DONE', updatedNow ? '已自动抓取并更新为最新早报内容 ✅' : '云端抓取已完成并刷新页面数据（本次内容与当前一致）✅', '');
+                showToast('早报已刷新至最新抓取结果', 'success');
+                return;
+              }
+            }
+
+            renderPollingBanner(stageText);
+          }, 12000);
+        } catch (err) {
+          stopRefreshPolling();
+          setRefreshButtonState(false);
+          const msg = err && err.status === 401
+            ? '云端凭据已失效（401），请前往「订阅源」重新粘贴有效的 GitHub Token。'
+            : '无法触发云端重新抓取，请检查凭据权限（需 Contents 或 Actions 读写权限）或前往 GitHub Actions 手动运行。';
+          showRefreshBanner(
+            'ERROR',
+            msg,
+            '<button type="button" data-refresh-action="goto-bind" class="yellow-stamp-btn cursor-pointer px-3 py-1 text-xs font-semibold">去检查凭据</button>'
+              + '<a href="' + actionsUrl + '" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 ed-ink-2 hover:text-[#111111] transition">打开 GitHub Actions ↗</a>'
+          );
+          showToast('触发重新抓取失败', 'error');
+        }
+      }
+
+      document.getElementById('btn-refresh-brief').addEventListener('click', () => triggerBriefRefresh());
+      document.getElementById('refresh-status-banner').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-refresh-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-refresh-action');
+        if (action === 'dismiss') hideRefreshBanner();
+        else if (action === 'reload') reloadBriefData(false);
+        else if (action === 'goto-bind') {
+          state.activeTab = 'sources';
+          renderTabs();
+          renderCloudSyncStatus();
+          const inp = document.getElementById('input-cloud-key');
+          if (inp) setTimeout(() => inp.focus(), 120);
+        }
+      });
+
       document.getElementById('form-cloud-sync').addEventListener('submit', e => {
         e.preventDefault();
         const inp = document.getElementById('input-cloud-key');
@@ -1371,6 +1740,7 @@
         const btn = e.target.closest('button[data-action]'); if (!btn) return;
         const action = btn.getAttribute('data-action');
         if (action === 'switch-recent') { state.editionFilter = 'recent'; renderBriefControls(); renderNewsFeed(); }
+        else if (action === 'trigger-refresh') { triggerBriefRefresh(); }
         else if (action === 'filter-keyword') {
           const kw = btn.getAttribute('data-keyword') || '';
           const next = state.searchQuery.trim().toLowerCase() === kw.toLowerCase() ? '' : kw;

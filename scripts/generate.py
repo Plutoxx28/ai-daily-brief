@@ -905,6 +905,111 @@ def ensure_single_lead(items: list) -> list:
     return [chosen] + [it for it in items if it is not chosen]
 
 
+def normalize_x_url(raw_url: str) -> tuple:
+    """Validate and normalize an X/Twitter status URL. Returns (clean_url, handle_lower, status_id) or ('', '', '')."""
+    u = (raw_url or "").strip()
+    m = re.match(r"^https?://(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)/([A-Za-z0-9_]+)/status/(\d+)", u, re.I)
+    if not m:
+        return "", "", ""
+    handle, status_id = m.group(1), m.group(2)
+    return f"https://x.com/{handle}/status/{status_id}", handle.lower(), status_id
+
+
+def fetch_x_candidates_with_gemini(today, enabled_x: list) -> list:
+    """Use a focused Gemini Google Search pass to discover recent verified x.com status posts for enabled X handles."""
+    if not enabled_x:
+        return []
+    from google import genai
+    from google.genai import types
+
+    handle_map = {}
+    search_hints = []
+    for raw_name in enabled_x:
+        clean_handle = str(raw_name or "").strip().lstrip("@")
+        if not clean_handle:
+            continue
+        canonical = raw_name if str(raw_name).startswith("@") else f"@{clean_handle}"
+        handle_map[clean_handle.lower()] = canonical
+        search_hints.append(f"site:x.com/{clean_handle}")
+    if not handle_map:
+        return []
+
+    today_str = today.isoformat()
+    prompt = f"""请使用 Google Search 检索以下 X (Twitter) 官方/博主账号在 {today_str} 前 72 小时（若不足可放宽至近 7 天内最新）发布的有实质技术/产品/AI 进展价值的原帖：
+账号列表：{", ".join(handle_map.values())}
+建议检索关键词：{", ".join(search_hints)}
+
+严格要求：
+1. 只收录来自上述账号本人发布的真实原帖，每条必须带有搜索结果中确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 链接；严禁猜测、拼凑或编造任何 status ID。
+2. 过滤无实质内容的转发/寒暄/纯广告；每个账号最多返回 3 条最新且最有价值的原帖。
+3. 若某个账号在近 7 天确实检索不到确凿的原帖链接，则不要输出该账号。
+
+只输出合法 JSON 对象（不要 Markdown 代码块）：
+{{
+  "posts": [
+    {{
+      "handle": "@GoogleCloudTech",
+      "date": "YYYY-MM-DD",
+      "title": "原帖主题简述",
+      "summary": "原帖核心内容与关键细节",
+      "url": "https://x.com/GoogleCloudTech/status/1234567890123456789"
+    }}
+  ]
+}}
+"""
+
+    client = genai.Client()
+    for model in GEMINI_MODELS:
+        try:
+            cfg = types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+                temperature=0.1,
+            )
+            response = client.models.generate_content(model=model, contents=prompt, config=cfg)
+            parsed = extract_json_object(response.text or "")
+            raw_posts = parsed.get("posts") if isinstance(parsed, dict) else []
+            results = []
+            seen_ids = set()
+            for post in raw_posts or []:
+                if not isinstance(post, dict):
+                    continue
+                clean_url, url_handle, status_id = normalize_x_url(post.get("url", ""))
+                if not clean_url or url_handle not in handle_map or status_id in seen_ids:
+                    continue
+                date_str = str(post.get("date") or today_str).strip()
+                try:
+                    dt_d = datetime.fromisoformat(date_str[:10]).date()
+                    age = (today - dt_d).days
+                    if age > 7:
+                        continue
+                    date_str = (today if age < 0 else dt_d).isoformat()
+                except ValueError:
+                    age = 0
+                    date_str = today_str
+                title = plain(post.get("title") or "")
+                summary = plain(post.get("summary") or "")
+                if not (title or summary):
+                    continue
+                seen_ids.add(status_id)
+                results.append(
+                    dict(
+                        category="x",
+                        source=handle_map[url_handle],
+                        date=date_str,
+                        age=max(0, age),
+                        title=(title or summary)[:180],
+                        summary=(summary or title)[:800],
+                        url=clean_url,
+                    )
+                )
+            print(f"X search via {model} found {len(results)} verified posts", flush=True)
+            return results
+        except Exception as exc:
+            print(f"X search attempt via {model} failed: {exc}", flush=True)
+            continue
+    return []
+
+
 def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) -> list:
     from google import genai
     from google.genai import types
@@ -932,7 +1037,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
    - source 必须严格属于上方已启用的工程博客团队列表。
    - 每个有实质技术更新的团队最多整理为 1 条精华（同日多篇重要文章可合并为 1 条并附多个 links），过滤琐碎小改动。
 3. X 最新动态（category="x"）：
-   - 仅当上方已启用 X 博主在近 24~48 小时有确凿可验证的 x.com 原帖链接时才收录，否则不输出 x 条目（严禁猜测或编造链接）。
+   - source 必须严格使用上方已启用 X 博主列表中的原名（带 `@`，如 `@GoogleCloudTech`、`@karpathy`）。
+   - 优先整合下方候选池中已抓到的 `category="x"` 原帖；若启用了搜索工具，也可定向核查已启用 X 博主近 48~72 小时（最多 7 天内）确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
+   - 每位有实质技术/产品价值的 X 博主最多整合为 1 条动态（多帖合并进同一条 summary 并附多个 links）；严禁猜测或编造任何链接，无确凿原帖则不输出。
 4. 论文精选（category="papers"）：
    - 若论文方向已启用，严格挑选近 7 天内与「评测 / Benchmark / 验证」最相关、价值最高的论文，最多 3 篇（Top 1~3；若近 7 天候选池不足 3 篇或高质量评测论文较少，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
    - 优先参考候选池中的 `eval_score`、`signals`（Hugging Face Daily Papers 点赞热度、AlphaXiv 划词讨论数/投票/7日阅读量、开源评测代码/数据集、机构背书）以及标题纯度：优先选真正提出新评测基准、评测方法、失败归因审计或可复现 Harness 的论文，淘汰只是“发新模型顺便跑个分”的论文。
@@ -991,6 +1098,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
 
     client = genai.Client()
     last_err = None
+    x_source_map = {str(x).strip().lstrip("@").lower(): (x if str(x).startswith("@") else f"@{str(x).strip()}") for x in unmatched_x if str(x).strip()}
     search_modes = (True, False) if (unmatched_companies or unmatched_x) else (False,)
     for model in GEMINI_MODELS:
         for use_search in search_modes:
@@ -1013,11 +1121,19 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                 curated = []
                 papers_count = 0
                 for raw_item in raw_items:
+                    cat = raw_item.get("category", "")
+                    if cat not in ("companies", "blogs", "x", "papers"):
+                        continue
                     valid_links = []
                     for lk in raw_item.get("links", []):
                         if not isinstance(lk, dict):
                             continue
                         u = (lk.get("url") or "").strip()
+                        if cat == "x":
+                            norm_x, x_handle, _ = normalize_x_url(u)
+                            if not norm_x or (x_source_map and x_handle not in x_source_map):
+                                continue
+                            u = norm_x
                         nu = norm_url(u)
                         host = urlsplit(u).netloc.lower()
                         if not u.startswith("https://") or any(b in host for b in BLOCKED_DOMAINS):
@@ -1031,9 +1147,15 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                         valid_links.append({"label": str(lk.get("label") or "阅读原文")[:24], "url": u})
                     if not valid_links or not raw_item.get("title") or not raw_item.get("summary"):
                         continue
-                    cat = raw_item.get("category", "")
-                    if cat not in ("companies", "blogs", "x", "papers"):
-                        continue
+                    src_name = str(raw_item.get("source") or "").strip()
+                    if cat == "x":
+                        x_key = src_name.lstrip("@").lower()
+                        if x_key in x_source_map:
+                            src_name = x_source_map[x_key]
+                        else:
+                            _, first_handle, _ = normalize_x_url(valid_links[0]["url"])
+                            if first_handle in x_source_map:
+                                src_name = x_source_map[first_handle]
                     item_date_str = raw_item.get("date") or today_str
                     if cat == "papers":
                         if papers_count >= 3:
@@ -1046,12 +1168,12 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                             pass
                         papers_count += 1
                     item_id = hashlib.sha256(
-                        (cat + "|" + raw_item.get("source", "") + "|" + norm_url(valid_links[0]["url"])).encode()
+                        (cat + "|" + src_name + "|" + norm_url(valid_links[0]["url"])).encode()
                     ).hexdigest()[:20]
                     entry = {
                         "id": item_id,
                         "category": cat,
-                        "source": raw_item.get("source", ""),
+                        "source": src_name,
                         "date": item_date_str,
                         "bucket": "latest",
                         "title": raw_item["title"].strip(),
@@ -1289,9 +1411,9 @@ def main():
         except Exception as exc:
             print(f"arXiv API failed: {exc}", flush=True)
 
-    # Exclude arXiv IDs already covered in past 7 days during scheduled or Cloudflare-dispatched daily runs.
+    # Exclude arXiv IDs already covered in past 7 days during scheduled, Cloudflare-dispatched, or source-refresh runs.
     exclude_arxiv_ids = set()
-    if event_name in ("schedule", "workflow_dispatch"):
+    if event_name in ("schedule", "workflow_dispatch") or changed_sources:
         for old_it in existing_items:
             if old_it.get("category") != "papers":
                 continue
@@ -1305,17 +1427,26 @@ def main():
 
     ranked_papers = rank_eval_papers(raw_paper_candidates, enabled_papers, exclude_arxiv_ids)
 
-    fresh_pool = [
-        c for c in raw_candidates if (c["category"] in ("companies", "blogs") and c["age"] <= 1)
-    ][:28] + ranked_papers
+    x_candidates = []
+    if enabled_x:
+        try:
+            x_candidates = fetch_x_candidates_with_gemini(today, enabled_x)
+        except Exception as exc:
+            print(f"X candidates fetch failed: {exc}", flush=True)
+
+    fresh_pool = (
+        [c for c in raw_candidates if (c["category"] in ("companies", "blogs") and c["age"] <= 1)][:28]
+        + x_candidates
+        + ranked_papers
+    )
     print(
-        f"Collected {len(raw_candidates)} news candidates + {len(raw_paper_candidates)} raw papers -> "
+        f"Collected {len(raw_candidates)} news candidates + {len(x_candidates)} X candidates + {len(raw_paper_candidates)} raw papers -> "
         f"{len(fresh_pool)} in fresh_pool ({len(ranked_papers)} ranked eval papers, "
         f"search_companies={search_companies}, enabled_x={enabled_x})",
         flush=True,
     )
 
-    if not fresh_pool and not search_companies and (ROOT / "latest.json").is_file():
+    if not fresh_pool and not search_companies and not enabled_x and (ROOT / "latest.json").is_file():
         print("No fresh candidates found; preserving existing latest.json and syncing _site.", flush=True)
         sync_site_only()
         return
