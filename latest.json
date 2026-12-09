@@ -1,13 +1,220 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "failed": [],
   "items": [
+    {
+      "id": "33843e12599aae352e64",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "Google Search 接入图像模型 Nano Banana 3，Analytics 上线 Ask Advisor",
+      "summary": "Google 宣布在 Google Search 中上线图像模型 Nano Banana 3，支持多轮精准分步编辑与透明背景生成；同时在 Google Analytics 推出基于 Gemini 的对话式诊断助手 Ask Advisor 复盘年度业务数据，并联合 Kaggle 开放 2027 年 1 月 AI Evaluation Intensive 评测课程报名。",
+      "takeaway": "把顶级生图编辑直接塞进搜索框，用户不再为修图切出主流程；高频消费级入口的模型直出，正在吞噬独立轻量工具的生存空间。",
+      "links": [
+        {
+          "label": "Search 生图官方公告",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        },
+        {
+          "label": "Analytics 顾问功能",
+          "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
+        },
+        {
+          "label": "Kaggle 评测训练营",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "Nano Banana 3",
+          "type": "model"
+        },
+        {
+          "label": "Gemini",
+          "type": "model"
+        },
+        {
+          "label": "Google Search",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "is_lead": true,
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1920x1080_Holiday_Sweaters.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "1acabeef1c4d65ead0f1",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "OpenAI 披露利用 Codex 规模化协调高危漏洞响应与补丁前防御测试",
+      "summary": "OpenAI 公开其安全团队使用 Codex 规模化应对高危安全漏洞的工程实践：通过 Codex 自动化协调多产品线的漏洞风险评估，并在官方修复补丁尚未发布前构建与验证临时防御方案，将编码智能体直接嵌入企业级应急安全响应链路。",
+      "takeaway": "用 Codex 在补丁前预演攻防，把安全响应从人工排障变为自动化验证，防御侧终于拿到与自动化挖洞对等的算力杠杆。",
+      "links": [
+        {
+          "label": "Codex 漏洞响应官方博客",
+          "url": "https://openai.com/index/vulnerability-response-with-ai"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "Codex",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/3CVU88rLjMFTtBOWozIHvQ/1b46d9532542cbe2c7d68a33cef7df8c/vulnerability-response-with-ai-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "8700475023855119c794",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "Google Cloud 密集发布企业级 Agent 语义治理、Token 滥用检测与跨月仿真评测栈",
+      "summary": "Google 发布多项生产级 Agent 工程更新：Agent Gateway 推出语义治理策略，在 AgentDojo 上将 Gemini 2.5 Flash 意图劫持攻击成功率从 48.7% 降至 0.9%；Agent Anomaly Detection 将 Token 滥用召回率从 29% 提至 76%（精确率 98%）；同时推出虚拟时钟长周期评测框架及 Vertex AI 一键引用检索 API。",
+      "takeaway": "企业 Agent 卡在越权与死循环烧钱，把网关拦截、异常熔断和跨月仿真做成云端标配，才是锁住生产流量的核心壁垒。",
+      "links": [
+        {
+          "label": "语义治理防御意图劫持",
+          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+        },
+        {
+          "label": "Agent 异常检测博客",
+          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+        },
+        {
+          "label": "长周期仿真评测框架",
+          "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
+        },
+        {
+          "label": "Agent 检索与引用 API",
+          "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "type": "model"
+        },
+        {
+          "label": "Agent Gateway",
+          "type": "product"
+        },
+        {
+          "label": "Vertex AI",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "e284c829a932d65af25e",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "DejaVuBench：NVIDIA 评测超长周期 Agent 是否真正能从历史经验中持续学习",
+      "summary": "NVIDIA 提出超长周期记忆基准 DejaVuBench，覆盖数据科学、金融 API、运维工单与软件工程六大任务集（单轮处理 6M–35M Token，远超 1M 上下文窗口），对比 9 款前沿及开源模型在上下文学习与外部记忆下的经验迁移表现。实验显示现有记忆机制极不稳定，不同随机种子下留存经验的微小差异会持续拉大最终成功率差距。",
+      "takeaway": "现有记忆在超长任务流中极不稳定，早期一条错经验就会滚雪球放大；长程 Agent 产品必须内置记忆清洗与版本回滚。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.10884"
+        }
+      ],
+      "tag": "arXiv:2612.10884 · Top 1",
+      "keywords": [
+        {
+          "label": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "label": "DejaVuBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "memory_graph",
+      "image": "https://arxiv.org/html/2612.10884v1/cross-task-and-cross-attempt-transfer-v2.png"
+    },
+    {
+      "id": "94e430b8e12e91b7bb8c",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-05",
+      "bucket": "latest",
+      "title": "DemoShift-Bench：检验上下文学习策略与 VLM Agent 在非标日常视频下的泛化崩塌",
+      "summary": "约翰·霍普金斯大学开源 DemoShift-Bench，将真实人类日常拍摄视频与操作任务配对，沿视角切换（俯拍/第三人称/手持）、倍速变化（0.5x/2x）、场景干扰物、指令约束及跨模态冲突五个维度施加受控偏移。评测表明，现有上下文学习策略与前沿 Agent VLM 策略在偏移下的平均成功率均下滑 12–14 个百分点。",
+      "takeaway": "随手拍视频一换视角或倍速，策略成功率就掉 12% 以上；多模态操控离开精调演示棚仍缺鲁棒性，难直接交付 C 端。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.08887"
+        },
+        {
+          "label": "GitHub 开源基准",
+          "url": "https://github.com/MYMY-young/DemoShift-Bench"
+        }
+      ],
+      "tag": "arXiv:2612.08887 · Top 2",
+      "keywords": [
+        {
+          "label": "Johns Hopkins Universi",
+          "type": "company"
+        },
+        {
+          "label": "DemoShift-Bench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.08887v1/fig_teaser_img.png"
+    },
+    {
+      "id": "481e091f1c7f316fd4e1",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "ResearchWorld：基于检查点契约的可插拔科研 Agent 归因评测与技能蒸馏环境",
+      "summary": "针对现有科研 Agent 流水线高度耦合、只能按最终论文结果黑盒评分且重跑成本高昂的难题，ResearchWorld 将持久化项目状态与可替换编码 Agent 节点彻底解耦，通过带检查点的契约、产物与调用回执支持中途热插拔评测，精准归因单一角色对下游结果的贡献，并可从基准或轨迹中蒸馏技能包原位重部署。",
+      "takeaway": "把长链条 Agent 拆成带状态契约的可替换节点，终于让评测从只看终稿碰运气，变成可归因且能热更新的工程管线。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.09905"
+        }
+      ],
+      "tag": "arXiv:2612.09905 · Top 3",
+      "keywords": [
+        {
+          "label": "ResearchWorld",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark"
+    },
     {
       "id": "3ac6f8e9cf457e0b3b44",
       "category": "companies",
       "source": "Meta",
       "date": "2026-12-07",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Meta 个人智能体 Muse 正式登陆欧盟：Muse Spark 驱动、独立云端沙箱运行",
       "summary": "Meta 面向欧盟 18 岁以上用户推出个人智能体 Muse，覆盖 App、网页端及 WhatsApp，后续将登陆 AI 眼镜。Muse 由 Meta Superintelligence Labs 首款智能体模型 Muse Spark 驱动，可在后台跨应用与网站执行多步任务；每位用户享有与广告系统隔离的独立云端虚拟机，发邮件或付款前强制人工确认，基础版免费并提供订阅档位。",
       "takeaway": "把隔离云电脑塞进 WhatsApp 并强制付款审批，Meta 用隐私沙箱拿下欧盟异步 Agent 入口，渠道分发壁垒远比模型关键。",
@@ -44,7 +251,7 @@
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 半年对照实验：Claude Code 令社科新项目启动量增 14%，论文产出暂未提速",
       "summary": "Anthropic 公布两项聚焦社会科学领域的编程智能体实证研究：自 2026 年 2 月起的追踪调查显示，半年内常规使用编程智能体的社科研究者占比从 20% 翻倍至 40%；而在针对 400 名学者的随机对照试验（RCT）中，获配 Claude Code 的实验组 6 个月内多启动了 14% 的实证项目，但论文投稿与预印本发布量尚未出现显著增长。",
       "takeaway": "Claude Code 推高开题数却未加速发表，说明执行提效先放大量产前戏，产品别把过程活跃度误当终局交付。",
@@ -72,91 +279,11 @@
       "image": "https://assets.claude.com/01e815051b3b115d141746f140dfbfedf31cf49f.jpg"
     },
     {
-      "id": "f045e60d7451056619bf",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-08",
-      "bucket": "latest",
-      "title": "Google 联合 Kaggle 推出 5 天 AI Agent 评测实战营，明年 1 月开课",
-      "summary": "Google 与 Kaggle 宣布将于 2027 年 1 月 25 日至 29 日举办免费线上课程“5-Day AI Evaluation Intensive”，面向已上线 AI Agent 的开发者开放报名。课程由 Google 研究员与 Kaggle 基准团队联合设计，通过每日白皮书、配套播客、Codelab 及真实 Kaggle 竞赛案例直播，教授跨模型与跨框架的可复现评测方法。",
-      "takeaway": "用免费实战营输出评测标准，Google 借 Kaggle 抢占 Agent 验收心智，本质是在给自家云工具链做上游心智锚定。",
-      "links": [
-        {
-          "label": "Google 官方课程公告",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Kaggle",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchm.max-600x600.format-webp.webp"
-    },
-    {
-      "id": "a9d9f15816125f538494",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-08",
-      "bucket": "latest",
-      "title": "Google 密集发布 Agent 全栈更新：Gemini 4 具身模型、网关防劫持与 GKE 会话降本",
-      "summary": "Google 推出具身模型 Gemini 4 Hydrogen 及 Antigravity 机器人插件，实现单日下午完成真机到仿真闭环；Agent Gateway 语义策略将 AgentDojo 劫持成功率从 48.7% 压至 0.9%，Token 滥用检测精确率达 98%；GKE 会话休眠机制可省 40% 节点成本，并公开 8,192 颗 Ironwood 芯片训练 DeepSeek-V3 基准。",
-      "takeaway": "将长驻会话剥离出 Pod 降本四成、网关层拦截意图劫持，Agent 工程竞争已转向有状态基础设施与运行时风控。",
-      "links": [
-        {
-          "label": "Gemini 4 具身模型",
-          "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
-        },
-        {
-          "label": "语义治理防劫持",
-          "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-        },
-        {
-          "label": "Token 滥用检测",
-          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-        },
-        {
-          "label": "GKE 会话降本 40%",
-          "url": "https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/"
-        },
-        {
-          "label": "Ironwood 8K 卡基准",
-          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Gemini 4 Hydrogen",
-          "type": "model"
-        },
-        {
-          "label": "Google Antigravity",
-          "type": "product"
-        },
-        {
-          "label": "Ironwood TPU",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Robotics_Banner.2e16d0ba.fill-1200x600.jpg"
-    },
-    {
       "id": "ee73d3543f0758392196",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-02",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "ORGWorld：在 56 个仿真公司环境中评测 AI Agent 的全天协同工作能力",
       "summary": "针对现有基准缺乏组织协同与动态优先级考察的问题，SecondAct 开源 ORGWorld 基准，构建了 56 个完整的 9 小时仿真公司工作日环境。每个环境包含 9 套业务系统、员工手册与 15 名模拟同事，要求 Agent 在常规运营之外推进必须依赖同事协作完成的跨部门项目，并在突发事件下动态调整待办，全面检验无监督办公场景下的真实履职能力。",
       "takeaway": "把评测从单兵任务拉进 15 名同事的跨部门协同流，直接戳破了孤岛跑分高但进团队就卡死的 Agent 交付泡沫。",
@@ -185,48 +312,11 @@
       "image": "https://arxiv.org/html/2612.04464v1/cost_latest.png"
     },
     {
-      "id": "3e73fafdb97ec26ffcb0",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-01",
-      "bucket": "latest",
-      "title": "WebRelay：先规划后生成的长程浏览器 Agent 可验证评测基准",
-      "summary": "针对浏览器 Agent 易依赖参数记忆“蒙对答案”及仅按终态评分的漏洞，商汤团队提出先规划后措辞的任务合成框架 WebRelay。该框架基于 517 个站点的类型化信息流图锁定跨站路径，生成 3,549 项任务，并人工审计出涵盖 100 个真实域名的 LH-LiveWeb 评测集，结合轨迹与截图从交付物、过程与答案三层校验。",
-      "takeaway": "强制锁定跨站信息流并审计中间截图与轨迹，堵死了浏览器 Agent 靠预训练记忆蒙混过关的评测作弊漏洞。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.02298"
-        },
-        {
-          "label": "GitHub 开源代码",
-          "url": "https://github.com/ACE-Prism/WebRelay"
-        }
-      ],
-      "tag": "arXiv:2612.02298 · Top 2",
-      "keywords": [
-        {
-          "label": "SenseTime",
-          "type": "company"
-        },
-        {
-          "label": "WebRelay",
-          "type": "product"
-        },
-        {
-          "label": "LH-LiveWeb",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.02298v2/fg1.png"
-    },
-    {
       "id": "aedf090f35b23e46bf44",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-03",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "LLM-as-Environment：用专家提示的大模型裁判评测长程开放式决策",
       "summary": "针对职业规划与商业战略等无法用硬编码规则描述的“模糊决策问题”，斯坦福大学提出受兵棋推演启发的 LLM-as-Environment 评测范式。该方法让领域专家仅需一次性将知识编码进提示词，由 LLM 担任环境裁判动态推演多步决策后果，在保持高逼真度的同时显著降低了长程开放式决策评测的成本与延迟。",
       "takeaway": "用专家规则化的 LLM 裁判替代死板状态机，为商业推演等非标长程 Agent 提供了低成本可扩缩的沙盒评测路径。",
@@ -747,39 +837,6 @@
       "image": "https://arxiv.org/html/2612.05396v1/teaser.png"
     },
     {
-      "id": "4ffa8958fb2ccdf7f1b4",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "PrevisWorld：基于多层级 3D 预演的智能体视频创作解耦评测基准",
-      "summary": "针对多智能体视频生成链路耦合过紧、难以定位瓶颈的问题，TongyiLab 推出分层 3D 预演评测基准 PrevisWorld。基准按空间白模（L1）、关节动作（L2）和精细部件几何（L3）三个代理粒度解耦评测代码 Agent、执行框架、提示工程与生成后端各自的贡献度，避免仅凭成片质量评估的盲区，代码与基准均已开源。",
-      "takeaway": "拆解 Agent 生成链路各层级误差比端到端看成片更有商业价值，这直接决定了视频工作流该在哪个环节加钱换精度。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.02018"
-        },
-        {
-          "label": "GitHub 开源代码",
-          "url": "https://github.com/PrevisWorld/PrevisWorld"
-        }
-      ],
-      "tag": "arXiv:2612.02018 · Top 2",
-      "keywords": [
-        {
-          "label": "TongyiLab",
-          "type": "company"
-        },
-        {
-          "label": "PrevisWorld",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.02018v1/PrevisWorld-overview.png"
-    },
-    {
       "id": "1aada25a4be02f8563e6",
       "category": "papers",
       "source": "Agent 评测",
@@ -851,68 +908,6 @@
       ],
       "visual_motif": "security_audit",
       "image": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories/opengraph-image/og"
-    },
-    {
-      "id": "29d6aa94ccb4ed04d290",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "3AGameFactory-GameBench：全流程分阶段评测大模型真实游戏开发能力",
-      "summary": "针对现有游戏生成基准仅覆盖短片段、缺乏长链路诊断的缺陷，北京大学提出全周期游戏开发基准 3AGameFactory-GameBench（开源仓库已获 1557 Stars）。该基准将复杂游戏研发拆解为白盒框架搭建、独立资产生成与试玩测试调优三大阶段，既支持对单环节失败进行精细归因，又以最终可玩成品作为端到端验收标准。",
-      "takeaway": "长链路创作型 Agent 不能只按成品打分，拆解阶段门控与试玩闭环才是可落地的验收粒度。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.01413"
-        },
-        {
-          "label": "GitHub 开源基准仓库",
-          "url": "https://github.com/OpenDCAI/GameFactory-3A"
-        }
-      ],
-      "tag": "arXiv:2612.01413 · Top 1",
-      "keywords": [
-        {
-          "label": "Peking University",
-          "type": "company"
-        },
-        {
-          "label": "3AGameFactory-GameBenc",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.01413v2/figure1_teaser.png"
-    },
-    {
-      "id": "a7d644ec82e08b8b65be",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "EnterpriseSim：用 PostgreSQL 事务状态硬核验证企业级 Agent 并发可靠性",
-      "summary": "传统单线程评测忽视了 Agent 表面结单却写坏数据库的致命隐患。佐治亚理工开源基于 PostgreSQL 的事务沙盒 EnterpriseSim，涵盖 6 个跨部门场景共 83 项任务（53 项多并发故障），引入网络超时与 4 个后台并发 Worker，弃用 LLM 裁判而直接断言 SQL 状态并支持确定性回放。在 3619 次测试中，即便有提示词引导，模型多故障通过率仍从 98.1% 骤降至 47.2%。",
-      "takeaway": "拿真实数据库并发回放和 SQL 终态做硬断言，直接撕掉单次成功率的虚假安全感。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.01881"
-        }
-      ],
-      "tag": "arXiv:2612.01881 · Top 2",
-      "keywords": [
-        {
-          "label": "Georgia Institute of T",
-          "type": "company"
-        },
-        {
-          "label": "EnterpriseSim",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.01881v1/fig0_a2_architecture_stack.png"
     },
     {
       "id": "aae2b511c02e1a05a6c0",
@@ -1088,128 +1083,6 @@
       ],
       "visual_motif": "search_corpus",
       "image": "https://arxiv.org/html/2612.00339v1/overview_v2.png"
-    },
-    {
-      "id": "anthropic-2026-12-01-projects-beta",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "Claude Team 与 Enterprise 上线新版 Projects 测试，12 月 9 日起默认开启",
-      "summary": "Anthropic 更新 Claude 官方发布日志，宣布面向 Team 与 Enterprise 订阅用户推出新版 Projects 测试功能：用户可以在同一条连续对话中持续交付一系列相关任务，让 Claude 在统一上下文里连贯推进多步骤项目工作。符合条件的 Team 组织将自 2026 年 12 月 9 日起默认开启该体验（管理员也可保持关闭状态）。",
-      "takeaway": "企业 AI 正从单次问答框转向有状态的持续项目空间，帮团队省去反复贴背景的摩擦，是拉高协作留存的核心抓手。",
-      "links": [
-        {
-          "label": "Claude 官方更新日志",
-          "url": "https://support.claude.com/en/articles/12138966-release-notes"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Projects",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace"
-    },
-    {
-      "id": "paper-skills-under-change-2611-39662",
-      "category": "papers",
-      "source": "Skill 评测",
-      "tag": "arXiv:2611.39662 · Top 1",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "Agent Skills Under Change：动态变化场景下的 Skill 生命周期基准与坐标式增量更新",
-      "summary": "针对 Agent 技能在工具接口、规则或事实变化后“整篇重写容易改坏旧逻辑、且耗费大量 Token”的痛点，论文构建了包含 385 条变更事件规范的 LifecycleSkillBench（覆盖 ToolSandbox、TimeWarp、AgentDojo、SkillsBench），并提出 CoordinateClosure 方法，按事实、接口、执行边界与策略 4 个维度做定位式增量更新。实验显示，首次通过率在 Qwen3.7-Plus 上从 68.8% 跃升至 98.4%、在 GLM-5.2 上从 76.6% 升至 85.9%；在 4 组 16 步连续维护流中实现 64/64 完全安全状态（整篇重写为 56/64），Token 消耗从 958,833 降至 42,225（减少 95.6%）。",
-      "takeaway": "复杂 Agent 产品的指令与规则库不能靠全量重写维护；按事实、接口、边界、策略模块化拆解，迭代更稳且成本直降九成。",
-      "links": [
-        {
-          "label": "arXiv 全文",
-          "url": "https://arxiv.org/html/2611.39662"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Qwen3.7-Plus",
-          "type": "model"
-        },
-        {
-          "label": "GLM-5.2",
-          "type": "model"
-        },
-        {
-          "label": "LifecycleSkillBench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2611.39662v1/figures/approved_v10/method_spacious_v16.png"
-    },
-    {
-      "id": "paper-jarvis-bench-2611-40844",
-      "category": "papers",
-      "source": "Agent 评测",
-      "tag": "arXiv:2611.40844 · Top 2",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "JARVIS-Bench：基于真实用户长周期日常轨迹的个人智能 Agent 评测基准",
-      "summary": "针对现有 Agent 评测偏重短对话或合成数据、难以衡量“长期个人助理是否真懂用户”的痛点，论文收集了 42 位真实参与者 28–44 天的多模态日常记录及跨 8 个领域的 100 题隐性偏好问卷，设计了隐性偏好推理、主动协助预测、情绪感知建模与跨领域迁移 4 类任务及 5 级记忆阶梯，系统评测了 11 个家族共 54 款大模型。结果显示，即便提供理想终身记忆，最强模型准确率也仅达 73.2%，若只靠长轨迹上下文则跌至 55.0%。",
-      "takeaway": "指望模型靠历史对话自动猜懂用户仍有硬上限，个人 AI 助理必须把显式偏好设置和可控记忆编辑做成一等交互。",
-      "links": [
-        {
-          "label": "arXiv 全文",
-          "url": "https://arxiv.org/html/2611.40844"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "JARVIS-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "memory_graph",
-      "image": "https://arxiv.org/html/2611.40844v1/persona_fig1.png"
-    },
-    {
-      "id": "paper-mexas-2611-41869",
-      "category": "papers",
-      "source": "Agent 评测",
-      "tag": "arXiv:2611.41869 · Top 3",
-      "date": "2026-12-01",
-      "bucket": "recent",
-      "title": "MExAS：大规模语料库下的穷举式 Agentic 搜索评测基准",
-      "summary": "针对信息核查、法律、医疗与代码审计中需要“找全所有匹配文档”而非只找一两条答案的场景，论文构建了覆盖 10 个大型语料库（4,676 至 290,956 篇文档）的 MExAS 基准，评测 GPT-6.1-Sol / GPT-6-Astra（Codex）与 Claude Opus 5.5（Claude Code）。虽然模型单篇判断 F1 高达 92.9%–94.0%，但做全库穷举检索时表现骤降：最强 Opus 5.5 搭配 Haiku 5.5 子 Agent 仅获 64.4% F1（召回率 81.9%，花费 317.17 美元）；Codex 召回率为 62.8%–69.6%（花费 35.58–172.90 美元），且在检查不足半数语料时也极少主动提醒结果不完整；反而是轻量模型 GPT-6-Luna 全量暴力扫描以 29.07 美元拿到 80.8% 召回率。",
-      "takeaway": "合同与审计类“不能漏检”场景里，强模型 Agent 反而会偷懒提前交卷；流程应拆成轻量全量初筛加主模型复核，省钱九成且更全。",
-      "links": [
-        {
-          "label": "arXiv 全文",
-          "url": "https://arxiv.org/html/2611.41869"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Claude Opus 5.5",
-          "type": "model"
-        },
-        {
-          "label": "GPT-6-Luna",
-          "type": "model"
-        },
-        {
-          "label": "Claude Code",
-          "type": "product"
-        },
-        {
-          "label": "Codex",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "search_corpus",
-      "image": "https://arxiv.org/html/2611.41869v1/fig_mexas_intro_examples.png"
     }
   ]
 }
