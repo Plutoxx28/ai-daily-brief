@@ -3,26 +3,59 @@
   "failed": [],
   "items": [
     {
+      "id": "93461405cdfb47eab7db",
+      "category": "companies",
+      "source": "Meta",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Meta 发布 Muse Ember 1.1：取消长文本加价，单任务成本腰斩",
+      "summary": "Meta 发布轻量多模态模型 Muse Ember 1.1（1M 上下文、512K 输出），主打高频子智能体执行。新架构将 256K 上下文单 Token 成本压至前代 48K 水平，API 定价降 30% 至 $0.07/$0.35（每百万 Token），缓存降 50% 至 $0.002，且取消 200K 以上长文本加价（12 月 15 日前免费）。其 Terminal-Bench 4.1-AA 达 54.0，单任务成本 $0.077 较前代近乎腰斩。",
+      "takeaway": "大模型做规划、小模型跑子任务的路由架构已成定局，取消 200K 价格悬崖直接打掉了生产级长循环的最大账单隐患。",
+      "links": [
+        {
+          "label": "Meta AI 研究博客公告",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+        },
+        {
+          "label": "Meta 开发者博客详解",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Meta",
+          "type": "company"
+        },
+        {
+          "label": "Muse Ember 1.1",
+          "type": "model"
+        },
+        {
+          "label": "Meta Model API",
+          "type": "product"
+        },
+        {
+          "label": "Muse Code",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "is_lead": true,
+      "image": "https://research.meta.ai/articles/muse-ember-1-1/social/muse-ember-1-1-social-v1.jpg"
+    },
+    {
       "id": "33843e12599aae352e64",
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-09",
       "bucket": "latest",
-      "title": "Google Search 接入图像模型 Nano Banana 3，Analytics 上线 Ask Advisor",
-      "summary": "Google 宣布在 Google Search 中上线图像模型 Nano Banana 3，支持多轮精准分步编辑与透明背景生成；同时在 Google Analytics 推出基于 Gemini 的对话式诊断助手 Ask Advisor 复盘年度业务数据，并联合 Kaggle 开放 2027 年 1 月 AI Evaluation Intensive 评测课程报名。",
-      "takeaway": "把顶级生图编辑直接塞进搜索框，用户不再为修图切出主流程；高频消费级入口的模型直出，正在吞噬独立轻量工具的生存空间。",
+      "title": "Google 搜索全面接入图像模型 Nano Banana 3，支持多步精准编辑",
+      "summary": "Google 宣布将最新图像生成与编辑模型 Nano Banana 3 直接集成至 Google Search 入口。用户可在搜索界面内完成高质量文生图、多轮分步精准局部修改以及透明背景抠图等操作，无需切换至独立创作工具。此举将高频轻量级图像生成与编辑能力直接下沉至全球最大搜索分发渠道，大幅缩短从信息检索到视觉资产产出的用户路径。",
+      "takeaway": "把图像精修和透明底抠图塞进搜索框，本质是用高频刚需入口截胡独立设计工具的轻量化修图流量。",
       "links": [
         {
-          "label": "Search 生图官方公告",
+          "label": "Google 搜索接入公告",
           "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
-        },
-        {
-          "label": "Analytics 顾问功能",
-          "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
-        },
-        {
-          "label": "Kaggle 评测训练营",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
         }
       ],
       "keywords": [
@@ -35,16 +68,11 @@
           "type": "model"
         },
         {
-          "label": "Gemini",
-          "type": "model"
-        },
-        {
           "label": "Google Search",
           "type": "product"
         }
       ],
-      "visual_motif": "model_release",
-      "is_lead": true,
+      "visual_motif": "search_corpus",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1920x1080_Holiday_Sweaters.max-600x600.format-webp.webp"
     },
     {
@@ -53,12 +81,12 @@
       "source": "OpenAI",
       "date": "2026-12-09",
       "bucket": "latest",
-      "title": "OpenAI 披露利用 Codex 规模化协调高危漏洞响应与补丁前防御测试",
-      "summary": "OpenAI 公开其安全团队使用 Codex 规模化应对高危安全漏洞的工程实践：通过 Codex 自动化协调多产品线的漏洞风险评估，并在官方修复补丁尚未发布前构建与验证临时防御方案，将编码智能体直接嵌入企业级应急安全响应链路。",
-      "takeaway": "用 Codex 在补丁前预演攻防，把安全响应从人工排障变为自动化验证，防御侧终于拿到与自动化挖洞对等的算力杠杆。",
+      "title": "OpenAI 公开 Codex 规模化应急漏洞响应机制：补丁前先测防御",
+      "summary": "OpenAI 披露其利用 Codex 规模化协调高危安全漏洞应急响应的实战流程。面对跨多款软件产品的共性安全缺陷，团队通过 Codex 快速完成全产品矩阵的受影响面排查与风险评估，并在上游官方补丁尚未发布前的窗口期内，自动生成并验证临时缓解与防御方案，显著压缩高危漏洞从发现到形成可用防线的响应周期。",
+      "takeaway": "AI 加速漏洞挖掘后，安全产品真正的付费痛点已变成“几分钟内摸清受影响部署面并上线临时热防线”。",
       "links": [
         {
-          "label": "Codex 漏洞响应官方博客",
+          "label": "OpenAI 漏洞响应官方博客",
           "url": "https://openai.com/index/vulnerability-response-with-ai"
         }
       ],
@@ -81,25 +109,25 @@
       "source": "Google Developers",
       "date": "2026-12-09",
       "bucket": "latest",
-      "title": "Google Cloud 密集发布企业级 Agent 语义治理、Token 滥用检测与跨月仿真评测栈",
-      "summary": "Google 发布多项生产级 Agent 工程更新：Agent Gateway 推出语义治理策略，在 AgentDojo 上将 Gemini 2.5 Flash 意图劫持攻击成功率从 48.7% 降至 0.9%；Agent Anomaly Detection 将 Token 滥用召回率从 29% 提至 76%（精确率 98%）；同时推出虚拟时钟长周期评测框架及 Vertex AI 一键引用检索 API。",
-      "takeaway": "企业 Agent 卡在越权与死循环烧钱，把网关拦截、异常熔断和跨月仿真做成云端标配，才是锁住生产流量的核心壁垒。",
+      "title": "Google 工程矩阵密集更新：Agent 语义治理、异常检测与端侧 MedGemma 2",
+      "summary": "Google Developers 同日更新多项核心工程能力：Agent Gateway 语义治理将 AgentDojo 攻击率从 48.7% 压至 0.9%；Token 异常检测使死循环滥用召回率从 29% 升至 76%（精确率 98%）。此外，端侧医疗模型 MedGemma 2 E4B 支持 4–5GB 内存全离线运行，Ironwood (TPU v7x) 完成 8,192 芯片级 DeepSeek-V3 671B 训练基准。",
+      "takeaway": "Agent 进企业后安全边界和账单失控比能力上限更致命，网关级拦截与实时计费熔断正成为标配基建。",
       "links": [
         {
-          "label": "语义治理防御意图劫持",
+          "label": "Agent 语义治理防劫持",
           "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
         },
         {
-          "label": "Agent 异常检测博客",
+          "label": "Token 滥用异常检测机制",
           "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
         },
         {
-          "label": "长周期仿真评测框架",
-          "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
+          "label": "MedGemma 2 端侧离线医疗",
+          "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/"
         },
         {
-          "label": "Agent 检索与引用 API",
-          "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+          "label": "Ironwood MoE 基准",
+          "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
         }
       ],
       "keywords": [
@@ -112,11 +140,11 @@
           "type": "model"
         },
         {
-          "label": "Agent Gateway",
-          "type": "product"
+          "label": "MedGemma 2",
+          "type": "model"
         },
         {
-          "label": "Vertex AI",
+          "label": "Agent Gateway",
           "type": "product"
         }
       ],
@@ -124,14 +152,73 @@
       "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
     },
     {
+      "id": "9b05e66de4abcc1a439a",
+      "category": "blogs",
+      "source": "Anthropic Engineering",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "Anthropic 公开企业 Agent 落地五阶段 13 步工程指南",
+      "summary": "Anthropic 前线部署工程师总结了将企业级 AI Agent 从创意推进至生产的五阶段 13 步方法论（立项筛选、调研设计、构建评测、上线、运维）。文章指出原型搭建并非瓶颈，真正拖慢交付的是系统权限审批、专家评审与风控签核；团队必须先与审批方书面约定验收标准，基于真实生产数据快照构建评测集，并在确定性环节优先采用传统代码。",
+      "takeaway": "企业 Agent 交付卡点不在 Prompt 调优而在权限与合规签核，立项阶段就得把评测集和代码边界锁死。",
+      "links": [
+        {
+          "label": "Anthropic 工程方法论",
+          "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents/opengraph-image/og"
+    },
+    {
+      "id": "6bab5fedd16c5bda0456",
+      "category": "x",
+      "source": "@GoogleCloudTech",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Google Cloud 工程师拆解生产级 Agent 四层 Harness 架构",
+      "summary": "Google Cloud 开发者关系工程师发表长文指出：中等模型搭配顶级执行框架（Harness）能稳定击败顶级模型搭配劣质框架。文章将生产级 Agent 循环拆解为四层架构：Learn 层用 AGENTS.md 与按需 Skills 防止失忆；Guard 层用沙箱、静态检查与 TDD 强制纠偏；Review 层拉起独立空上下文审查者做视觉与逻辑巡检；Score 层用轨迹断言防退化。",
+      "takeaway": "换更强基座模型只是懒惰解法，把上下文路由、独立审查和轨迹回归做成确定性框架才是真正护城河。",
+      "links": [
+        {
+          "label": "Agent 循环架构原帖",
+          "url": "https://x.com/GoogleCloudTech/status/2129999268446400616"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google Cloud",
+          "type": "company"
+        },
+        {
+          "label": "AGENTS.md",
+          "type": "product"
+        },
+        {
+          "label": "Terminal-Bench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent"
+    },
+    {
       "id": "e284c829a932d65af25e",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-07",
       "bucket": "latest",
-      "title": "DejaVuBench：NVIDIA 评测超长周期 Agent 是否真正能从历史经验中持续学习",
-      "summary": "NVIDIA 提出超长周期记忆基准 DejaVuBench，覆盖数据科学、金融 API、运维工单与软件工程六大任务集（单轮处理 6M–35M Token，远超 1M 上下文窗口），对比 9 款前沿及开源模型在上下文学习与外部记忆下的经验迁移表现。实验显示现有记忆机制极不稳定，不同随机种子下留存经验的微小差异会持续拉大最终成功率差距。",
-      "takeaway": "现有记忆在超长任务流中极不稳定，早期一条错经验就会滚雪球放大；长程 Agent 产品必须内置记忆清洗与版本回滚。",
+      "title": "DejaVuBench：超长程任务下 Agent 真的能从经验中学习吗？",
+      "summary": "NVIDIA 提出超长程智能体记忆评测基准 DejaVuBench，覆盖数据科学、金融 API、运维工单等六大任务集，单次运行处理 6M–35M Token（远超 1M 上下文），并加入中途策略变更与无关干扰。团队对比 9 个前沿及开源模型后发现：现有记忆机制在跨轮次持续学习中极不稳定，不同随机种子保留的经验差异会造成持续性的成功率分化。",
+      "takeaway": "长记忆机制目前仍像抽盲盒，产品设计若依赖 Agent 跨周“越用越聪明”，必须先补齐记忆清洗与确定性校验。",
       "links": [
         {
           "label": "arXiv 论文原文",
@@ -158,16 +245,16 @@
       "source": "Agent 评测",
       "date": "2026-12-05",
       "bucket": "latest",
-      "title": "DemoShift-Bench：检验上下文学习策略与 VLM Agent 在非标日常视频下的泛化崩塌",
-      "summary": "约翰·霍普金斯大学开源 DemoShift-Bench，将真实人类日常拍摄视频与操作任务配对，沿视角切换（俯拍/第三人称/手持）、倍速变化（0.5x/2x）、场景干扰物、指令约束及跨模态冲突五个维度施加受控偏移。评测表明，现有上下文学习策略与前沿 Agent VLM 策略在偏移下的平均成功率均下滑 12–14 个百分点。",
-      "takeaway": "随手拍视频一换视角或倍速，策略成功率就掉 12% 以上；多模态操控离开精调演示棚仍缺鲁棒性，难直接交付 C 端。",
+      "title": "DemoShift-Bench：具身上下文学习策略能否经受非标演示偏移？",
+      "summary": "约翰霍普金斯大学开源基准 DemoShift-Bench，将真实人类日常操作视频与机器人控制任务配对，系统测试了视角变换、0.5x/2x 变速、场景干扰物、指令细则及跨模态图文冲突五大分布偏移维度。评测结果显示，现有上下文学习策略与前沿智能体 VLM 策略在真实偏移条件下成功率平均暴跌 12–14 个百分点。",
+      "takeaway": "实验室精修示范录屏跑出的高分极具欺骗性，日常随手拍视角和语图冲突才是决定端到端交互可用性的试金石。",
       "links": [
         {
           "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.08887"
         },
         {
-          "label": "GitHub 开源基准",
+          "label": "GitHub 开源基准代码",
           "url": "https://github.com/MYMY-young/DemoShift-Bench"
         }
       ],
@@ -186,11 +273,40 @@
       "image": "https://arxiv.org/html/2612.08887v1/fig_teaser_img.png"
     },
     {
+      "id": "bf0a4f003b74f82b0514",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "GigaEvo-Robotics：从失败轨迹提炼可复用技能的成对回归评测框架",
+      "summary": "该研究提出面向长程操作的智能体演化与技能评测框架 GigaEvo-Robotics，将代码智能体、轨迹驱动的程序修正与质量-多样性搜索结合。通过在完全一致的任务配置下对父代与子代控制器进行成对 rollout 评测，系统精准定位能力改进与功能退化，并将搜索过程中的失败教训与成功策略沉淀为可执行技能库，已在仿真及真机任务中验证复用效果。",
+      "takeaway": "把每次失败 rollout 和父代做同条件对照审计，比单纯看最终通过率更能防止技能库迭代时的隐性退化。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.02290"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/CognitiveAISystems/GigaEvo-Robotics"
+        }
+      ],
+      "tag": "arXiv:2612.02290 · Top 3",
+      "keywords": [
+        {
+          "label": "GigaEvo-Robotics",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.02290v2/gigaevo-robotics-method.png"
+    },
+    {
       "id": "481e091f1c7f316fd4e1",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "ResearchWorld：基于检查点契约的可插拔科研 Agent 归因评测与技能蒸馏环境",
       "summary": "针对现有科研 Agent 流水线高度耦合、只能按最终论文结果黑盒评分且重跑成本高昂的难题，ResearchWorld 将持久化项目状态与可替换编码 Agent 节点彻底解耦，通过带检查点的契约、产物与调用回执支持中途热插拔评测，精准归因单一角色对下游结果的贡献，并可从基准或轨迹中蒸馏技能包原位重部署。",
       "takeaway": "把长链条 Agent 拆成带状态契约的可替换节点，终于让评测从只看终稿碰运气，变成可归因且能热更新的工程管线。",
