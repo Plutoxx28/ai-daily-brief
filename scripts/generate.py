@@ -18,6 +18,7 @@ ZONE = ZoneInfo("Asia/Shanghai")
 
 COMPANY_FEED_CATALOG = {
     "openai": ["https://openai.com/news/rss.xml"],
+    "meta": ["https://engineering.fb.com/feed/"],
     "google deepmind": [
         "https://deepmind.google/blog/rss.xml",
         "https://blog.google/innovation-and-ai/technology/ai/rss/",
@@ -476,6 +477,162 @@ def read_anthropic_sitemap(today, want_company: bool, want_blog: bool):
             if og_img:
                 rec_b["image"] = og_img
             results.append(rec_b)
+    return results
+
+
+CLAUDE_ENG_HINT_RE = re.compile(
+    r"\b(engineer\w*|agent\w*|code|coding|mcp|protocol|authorization|security|safeguard\w*|bedrock|aws|architect\w*|eval\w*|observability|harness|runtime|api|sdk|context|infra\w*)\b",
+    re.I,
+)
+
+
+def parse_en_month_date(text: str):
+    m = re.search(
+        r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),\s+(20\d{2})\b",
+        text or "",
+        re.I,
+    )
+    if not m:
+        return None
+    mon_raw, day_s, year_s = m.group(1)[:3].title(), m.group(2), m.group(3)
+    try:
+        return datetime.strptime(f"{mon_raw} {day_s} {year_s}", "%b %d %Y").date()
+    except ValueError:
+        return None
+
+
+def parse_claude_blog_listing(page_html: str, today) -> list:
+    """Extract recent (age <= 3d) article tuples (age, date_str, full_url, fallback_title) from claude.com/blog."""
+    found = []
+    seen = set()
+    for m in re.finditer(r'<a\s+href="(/resources/articles/[a-z0-9-]+)"[^>]*>(.*?)</a>', page_html or "", re.I | re.S):
+        rel = m.group(1).strip()
+        full_url = f"https://claude.com{rel}"
+        if full_url in seen:
+            continue
+        card_txt = plain(m.group(2))
+        d = parse_en_month_date(card_txt)
+        if not d:
+            continue
+        age = (today - d).days
+        if not -1 <= age <= 3:
+            continue
+        seen.add(full_url)
+        found.append((max(0, age), (today if age < 0 else d).isoformat(), full_url, card_txt[:220]))
+    found.sort(key=lambda x: x[0])
+    return found[:6]
+
+
+def read_claude_blog(today, want_company: bool, want_blog: bool) -> list:
+    if not (want_company or want_blog):
+        return []
+    listing_html = fetch_bytes("https://claude.com/blog", timeout=25).decode("utf-8", errors="ignore")
+    candidates = parse_claude_blog_listing(listing_html, today)
+    results = []
+    for age, date_str, loc, fallback_txt in candidates:
+        title, summary, og_img = "", "", ""
+        try:
+            page_html = fetch_bytes(loc, timeout=15).decode("utf-8", errors="ignore")
+            title_m = re.search(r"<title[^>]*>(.*?)</title>", page_html, re.I | re.S)
+            desc_m = re.search(
+                r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]+content=["\'](.*?)["\']',
+                page_html,
+                re.I | re.S,
+            )
+            title = plain(title_m.group(1) if title_m else "").replace("| Claude", "").replace("| Anthropic", "").strip()
+            summary = plain(desc_m.group(1) if desc_m else "")
+            og_img = extract_og_image_from_html(page_html, loc)
+        except Exception:
+            title = fallback_txt
+        if not title:
+            continue
+        if want_company:
+            rec = dict(
+                category="companies",
+                source="Anthropic",
+                date=date_str,
+                age=age,
+                title=title,
+                summary=(summary or fallback_txt)[:800],
+                url=loc,
+            )
+            if og_img:
+                rec["image"] = og_img
+            results.append(rec)
+        if want_blog and CLAUDE_ENG_HINT_RE.search(f"{loc} {title} {summary}"):
+            rec_b = dict(
+                category="blogs",
+                source="Anthropic Engineering",
+                date=date_str,
+                age=age,
+                title=title,
+                summary=(summary or fallback_txt)[:800],
+                url=loc,
+            )
+            if og_img:
+                rec_b["image"] = og_img
+            results.append(rec_b)
+    return results
+
+
+def parse_meta_research_sitemap_xml(raw_xml: bytes, today) -> list:
+    root = ET.fromstring(raw_xml)
+    for node in root.iter():
+        node.tag = node.tag.rsplit("}", 1)[-1]
+    candidates = []
+    for url_node in root.findall(".//url"):
+        loc = (url_node.findtext("loc") or "").strip()
+        lastmod = (url_node.findtext("lastmod") or "").strip()
+        if not loc or not lastmod or "/blog/" not in loc:
+            continue
+        dt = parse_dt(lastmod)
+        if not dt:
+            try:
+                d = datetime.fromisoformat(lastmod[:10]).date()
+            except ValueError:
+                continue
+        else:
+            d = dt.astimezone(ZONE).date()
+        age = (today - d).days
+        if not -1 <= age <= 4:
+            continue
+        candidates.append((max(0, age), (today if age < 0 else d).isoformat(), loc))
+    candidates.sort(key=lambda x: x[0])
+    return candidates[:5]
+
+
+def read_meta_research_sitemap(today) -> list:
+    raw = fetch_bytes("https://research.meta.ai/sitemap.xml", timeout=25)
+    candidates = parse_meta_research_sitemap_xml(raw, today)
+    results = []
+    for age, date_str, loc in candidates:
+        try:
+            page_html = fetch_bytes(loc, timeout=15).decode("utf-8", errors="ignore")
+        except Exception:
+            continue
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", page_html, re.I | re.S)
+        desc_m = re.search(
+            r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]+content=["\'](.*?)["\']',
+            page_html,
+            re.I | re.S,
+        )
+        title = plain(title_m.group(1) if title_m else "").replace("| Meta", "").strip()
+        summary = plain(desc_m.group(1) if desc_m else "")
+        og_img = extract_og_image_from_html(page_html, loc)
+        if not title:
+            continue
+        rec = dict(
+            category="companies",
+            source="Meta",
+            date=date_str,
+            age=age,
+            title=title,
+            summary=summary[:800],
+            url=loc,
+        )
+        if og_img:
+            rec["image"] = og_img
+        results.append(rec)
     return results
 
 
@@ -1137,6 +1294,99 @@ def fetch_x_candidates_with_gemini(today, enabled_x: list) -> list:
     return []
 
 
+def fetch_company_search_candidates_with_gemini(today, search_companies: list) -> list:
+    """Dedicated lightweight Google Search pass for companies lacking complete RSS feeds (e.g. DeepSeek, Meta)."""
+    if not search_companies:
+        return []
+    from google import genai
+    from google.genai import types
+
+    comp_map = {str(c).strip().lower(): str(c).strip() for c in search_companies if str(c).strip()}
+    if not comp_map:
+        return []
+
+    today_str = today.isoformat()
+    prompt = f"""请使用 Google Search 检索以下 AI 公司在 {today_str} 前 72 小时内发布在**官方域名**上的重磅产品、模型、政策或技术博客公告：
+目标公司：{", ".join(comp_map.values())}
+
+严格要求：
+1. 只收录公司**官方域名**的一手页面（例如 research.meta.ai、dev.meta.ai、about.fb.com、ai.meta.com、deepseek.com、api-docs.deepseek.com、github.com/deepseek-ai 等），严禁任何第三方媒体、转载站或聚合站。
+2. 每条必须带有搜索结果中确凿可验证的原始 `https://...` URL，严禁猜测或编造链接。
+3. 若某家公司近 72 小时没有新的官方公告，不要输出该公司。
+
+只输出合法 JSON 对象（不要 Markdown 代码块）：
+{{
+  "articles": [
+    {{
+      "company": "Meta",
+      "date": "YYYY-MM-DD",
+      "title": "官方公告标题",
+      "summary": "核心发布内容与关键指标",
+      "url": "https://research.meta.ai/blog/..."
+    }}
+  ]
+}}
+"""
+    blocked = ("cryptobriefing.com", "explainx.ai", "gptunnel.ru", "wisevoter.com", "af.net", "news.google.com", "techcrunch.com", "theverge.com", "reuters.com", "bloomberg.com", "medium.com")
+    client = genai.Client()
+    for model in GEMINI_MODELS:
+        try:
+            cfg = types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+                temperature=0.1,
+            )
+            response = client.models.generate_content(model=model, contents=prompt, config=cfg)
+            parsed = extract_json_object(response.text or "")
+            raw_articles = parsed.get("articles") if isinstance(parsed, dict) else []
+            results = []
+            seen_u = set()
+            for art in raw_articles or []:
+                if not isinstance(art, dict):
+                    continue
+                comp_key = str(art.get("company") or "").strip().lower()
+                if comp_key not in comp_map:
+                    continue
+                u = (art.get("url") or "").strip()
+                host = urlsplit(u).netloc.lower()
+                if not u.startswith("https://") or any(b in host for b in blocked):
+                    continue
+                nu = norm_url(u)
+                if nu in seen_u:
+                    continue
+                date_str = str(art.get("date") or today_str).strip()
+                try:
+                    dt_d = datetime.fromisoformat(date_str[:10]).date()
+                    age = (today - dt_d).days
+                    if age > 3:
+                        continue
+                    date_str = (today if age < 0 else dt_d).isoformat()
+                except ValueError:
+                    age = 0
+                    date_str = today_str
+                title = plain(art.get("title") or "")
+                summary = plain(art.get("summary") or "")
+                if not (title or summary):
+                    continue
+                seen_u.add(nu)
+                results.append(
+                    dict(
+                        category="companies",
+                        source=comp_map[comp_key],
+                        date=date_str,
+                        age=max(0, age),
+                        title=(title or summary)[:200],
+                        summary=(summary or title)[:800],
+                        url=u,
+                    )
+                )
+            print(f"Company search via {model} found {len(results)} verified official posts", flush=True)
+            return results
+        except Exception as exc:
+            print(f"Company search attempt via {model} failed: {exc}", flush=True)
+            continue
+    return []
+
+
 def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) -> list:
     from google import genai
     from google.genai import types
@@ -1228,8 +1478,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     x_source_map = {str(x).strip().lstrip("@").lower(): (x if str(x).startswith("@") else f"@{str(x).strip()}") for x in unmatched_x if str(x).strip()}
     search_x_list = enabled_summary.get("search_x", unmatched_x)
     search_modes = (True, False) if (unmatched_companies or search_x_list) else (False,)
-    for model in GEMINI_MODELS:
-        for use_search in search_modes:
+    # Try Google Search across ALL candidate models before ever falling back to non-search mode.
+    for use_search in search_modes:
+        for model in GEMINI_MODELS:
             try:
                 cfg = (
                     types.GenerateContentConfig(
@@ -1463,15 +1714,16 @@ def main():
 
     want_anthropic_company = any(c.lower() == "anthropic" for c in enabled_companies)
     want_anthropic_blog = any("anthropic" in b["name"].lower() for b in enabled_blogs)
+    want_meta_company = any(c.lower() == "meta" for c in enabled_companies)
+    supplement_search_companies = {"meta", "deepseek"}
 
     for comp in enabled_companies:
         key_lower = comp.lower()
         if key_lower == "anthropic":
             continue
         feed_urls = COMPANY_FEED_CATALOG.get(key_lower, [])
-        if not feed_urls:
+        if not feed_urls or key_lower in supplement_search_companies:
             search_companies.append(comp)
-            continue
         for url in feed_urls:
             try:
                 for r in read_feed("companies", comp, url, today):
@@ -1516,6 +1768,38 @@ def main():
         except Exception as exc:
             print(f"Anthropic sitemap failed: {exc}", flush=True)
             failed.append("Anthropic")
+        try:
+            claude_rows = read_claude_blog(today, want_anthropic_company, want_anthropic_blog)
+            print(f"claude.com/blog candidates: {len(claude_rows)}", flush=True)
+            for r in claude_rows:
+                k = (r["category"], r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
+                    raw_candidates.append(r)
+        except Exception as exc:
+            print(f"claude.com/blog failed: {exc}", flush=True)
+
+    if want_meta_company:
+        try:
+            meta_rows = read_meta_research_sitemap(today)
+            print(f"research.meta.ai candidates: {len(meta_rows)}", flush=True)
+            for r in meta_rows:
+                k = (r["category"], r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
+                    raw_candidates.append(r)
+        except Exception as exc:
+            print(f"research.meta.ai sitemap failed: {exc}", flush=True)
+
+    if search_companies:
+        try:
+            for r in fetch_company_search_candidates_with_gemini(today, search_companies):
+                k = (r["category"], r["url"])
+                if k not in seen_urls:
+                    seen_urls.add(k)
+                    raw_candidates.append(r)
+        except Exception as exc:
+            print(f"Company search candidates failed: {exc}", flush=True)
 
     raw_paper_candidates = []
     if enabled_papers:
@@ -1585,8 +1869,22 @@ def main():
         except Exception as exc:
             print(f"X candidates fetch failed: {exc}", flush=True)
 
+    prior_news_urls = set()
+    for old_it in existing_items:
+        if old_it.get("category") in ("companies", "blogs"):
+            if existing_date == today_str and old_it.get("bucket") == "latest":
+                continue
+            for lk in old_it.get("links") or []:
+                if lk.get("url"):
+                    prior_news_urls.add(norm_url(lk["url"]))
+
     fresh_pool = (
-        [c for c in raw_candidates if (c["category"] in ("companies", "blogs") and c["age"] <= 1)][:28]
+        [
+            c
+            for c in raw_candidates
+            if c["category"] in ("companies", "blogs")
+            and (c["age"] <= 1 or (c["age"] == 2 and norm_url(c.get("url", "")) not in prior_news_urls))
+        ][:32]
         + x_candidates
         + ranked_papers
     )
