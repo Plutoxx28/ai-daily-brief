@@ -214,15 +214,16 @@
         <div id="refresh-status-actions" class="flex flex-wrap items-center gap-3 shrink-0"></div>
       </div>
 
-      <!-- Optional Custom Sources Notice (Quiet Swiss Editorial Strip) -->
+      <!-- Optional Unsynced Local Custom Sources Notice (Hidden once synced to cloud) -->
       <div id="custom-sources-banner" class="hidden mt-6 flex flex-wrap items-center justify-between gap-3 border-l-[3px] px-5 py-3 text-xs" style="background-color: var(--ed-bg-note); border-color: var(--ed-yellow);">
         <div class="flex items-center gap-2 ed-ink">
-          <span class="font-mono-meta text-[11px] font-semibold ed-ytext uppercase">CUSTOM</span>
+          <span class="font-mono-meta text-[11px] font-semibold ed-ytext uppercase">LOCAL</span>
           <span id="custom-sources-banner-text"></span>
         </div>
         <div class="flex items-center gap-3">
           <button id="btn-manage-sources-shortcut" type="button" class="cursor-pointer ed-ink-3 hover:text-[#111111] underline underline-offset-4 transition">管理订阅源</button>
           <button id="btn-copy-sync-inline" type="button" class="yellow-stamp-btn cursor-pointer px-3 py-1 text-xs font-semibold">复制订阅配置</button>
+          <button id="btn-dismiss-custom-banner" type="button" aria-label="关闭提示" class="cursor-pointer font-mono-meta ed-ink-4 hover:text-[#111111] px-1 transition">×</button>
         </div>
       </div>
 
@@ -886,6 +887,7 @@
       const savedCloudAuth = safeReadStorage(STORAGE_KEYS.cloudAuth, '');
 
       let remoteSources = null;
+      let latestCloudDoc = null;
       try {
         let parsedSrc = null;
         try {
@@ -904,6 +906,7 @@
           if (srcResp.ok) parsedSrc = await srcResp.json();
         }
         if (parsedSrc && parsedSrc.companies && parsedSrc.blogs && parsedSrc.x && parsedSrc.papers) {
+          latestCloudDoc = parsedSrc;
           const localTs = localSources && localSources.updatedAt ? Date.parse(localSources.updatedAt) : 0;
           const remoteTs = parsedSrc.updatedAt ? Date.parse(parsedSrc.updatedAt) : 0;
           if (!localTs || (remoteTs && remoteTs >= localTs)) {
@@ -932,8 +935,23 @@
         refreshingBrief: false,
         refreshTimerId: null,
         editingXRssId: '',
+        dismissedCustomBanner: false,
+        cloudSyncedKeys: new Set(),
         sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources()
       };
+
+      function recordCloudSyncedSources(doc) {
+        if (!doc) return;
+        const keys = new Set();
+        ['companies', 'blogs', 'x', 'papers'].forEach(function (cat) {
+          (doc[cat] || []).forEach(function (s) {
+            const norm = String((s && s.name) || '').trim().toLowerCase();
+            keys.add(cat + ':' + (cat === 'x' ? norm.replace(/^@+/, '') : norm));
+          });
+        });
+        state.cloudSyncedKeys = keys;
+      }
+      if (latestCloudDoc) recordCloudSyncedSources(latestCloudDoc);
 
       function showToast(message, type) {
         const container = document.getElementById('toast-container');
@@ -1053,15 +1071,18 @@
           btn.className = 'cat-btn cursor-pointer text-xs transition focus:outline-none ' + (active ? 'yellow-stamp px-2.5 py-1 font-semibold' : 'ed-ink-3 hover:text-[#111111] py-1');
         });
 
-        const customAdded = []
-          .concat(state.sources.companies.filter(s => !s.builtIn && s.enabled).map(s => s.name))
-          .concat(state.sources.blogs.filter(s => !s.builtIn && s.enabled).map(s => s.name))
-          .concat(state.sources.x.filter(s => !s.builtIn && s.enabled).map(s => s.name))
-          .concat(state.sources.papers.filter(s => !s.builtIn && s.enabled).map(s => s.name));
+        const unsyncedCustom = [];
+        ['companies', 'blogs', 'x', 'papers'].forEach(function (cat) {
+          (state.sources[cat] || []).forEach(function (s) {
+            if (!s.builtIn && s.enabled && !state.cloudSyncedKeys.has(cat + ':' + normalizeSourceKey(cat, s.name))) {
+              unsyncedCustom.push(s.name);
+            }
+          });
+        });
         const customBanner = document.getElementById('custom-sources-banner');
-        if (customAdded.length > 0) {
+        if (unsyncedCustom.length > 0 && !state.dismissedCustomBanner) {
           customBanner.classList.remove('hidden');
-          document.getElementById('custom-sources-banner-text').textContent = '你新增了 ' + customAdded.length + ' 个自定义订阅源（' + customAdded.join('、') + '），已保存到本机。';
+          document.getElementById('custom-sources-banner-text').textContent = '你新增了 ' + unsyncedCustom.length + ' 个仅保存在本机的订阅源（' + unsyncedCustom.join('、') + '），绑定凭据后可自动同步到云端。';
         } else {
           customBanner.classList.add('hidden');
         }
@@ -1405,6 +1426,7 @@
               papers: remoteDoc.papers
             };
             safeWriteStorage(STORAGE_KEYS.sources, state.sources);
+            recordCloudSyncedSources(remoteDoc);
             renderAll();
             showToast('已连接云端并加载最新订阅源配置', 'success');
             return;
@@ -1426,6 +1448,8 @@
             author: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' },
             committer: { name: 'Plutoxx28', email: '15666272+Plutoxx28@users.noreply.github.com' }
           });
+          recordCloudSyncedSources(doc);
+          renderBriefControls();
           showToast('已自动同步到云端（网页与每日邮件均已生效）', 'success');
         } catch (err) {
           showToast('云端同步未成功，请检查凭据是否具备 Contents 读写权限', 'error');
@@ -1516,6 +1540,7 @@
             try {
               const nextSrc = await srcResp.json();
               if (nextSrc && nextSrc.companies && nextSrc.blogs && nextSrc.x && nextSrc.papers) {
+                recordCloudSyncedSources(nextSrc);
                 const curTs = state.sources && state.sources.updatedAt ? Date.parse(state.sources.updatedAt) : 0;
                 const remoteTs = nextSrc.updatedAt ? Date.parse(nextSrc.updatedAt) : 0;
                 if (!curTs || (remoteTs && remoteTs >= curTs)) {
@@ -1757,6 +1782,7 @@
       document.getElementById('search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderNewsFeed(); });
       document.getElementById('btn-manage-sources-shortcut').addEventListener('click', () => { state.activeTab = 'sources'; renderTabs(); renderCloudSyncStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       document.getElementById('btn-copy-sync-inline').addEventListener('click', () => copyToClipboard(buildSyncCommand(), '已复制当前配置'));
+      document.getElementById('btn-dismiss-custom-banner').addEventListener('click', () => { state.dismissedCustomBanner = true; renderBriefControls(); });
 
       document.getElementById('news-feed').addEventListener('click', e => {
         const btn = e.target.closest('button[data-action]'); if (!btn) return;
