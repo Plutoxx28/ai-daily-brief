@@ -360,6 +360,17 @@
             <button type="button" data-quick-cat="papers" data-quick-name="Prompt 优化" class="quick-add-btn cursor-pointer border ed-border px-2 py-0.5 text-xs ed-ink-2 hover:border-[#111111] hover:text-[#111111] transition">+ Prompt 优化</button>
           </div>
           <ul id="list-papers" class="mt-5 flex-1 divide-y divide-[#111111]/10"></ul>
+          <div class="mt-6 border-t ed-border pt-4">
+            <div class="flex items-baseline justify-between mb-2">
+              <span class="font-mono-meta text-xs font-semibold ed-ink">论文屏蔽词（过滤水文/无关方向）</span>
+              <span id="count-paper-blocklist" class="font-mono-meta text-[11px] ed-ink-4">0 词</span>
+            </div>
+            <form id="form-add-paper-blocklist" class="flex gap-2">
+              <input id="input-add-paper-blocklist" type="text" placeholder="添加屏蔽词，如 MDP、马尔可夫、survey" class="min-w-0 flex-1 bg-transparent border-b ed-border-mid py-1 text-xs ed-ink placeholder:text-[#9E9E98] focus:border-[#111111] focus:outline-none" />
+              <button type="submit" class="cursor-pointer shrink-0 border ed-border-mid px-2.5 py-1 font-mono-meta text-xs font-medium ed-ink hover:border-[#111111] hover:bg-[#F4CE2A] transition">+ 屏蔽</button>
+            </form>
+            <div id="list-paper-blocklist" class="mt-3 flex flex-wrap gap-1.5"></div>
+          </div>
         </div>
       </div>
 
@@ -408,6 +419,18 @@
         papers: [
           { id: 'p-agent-eval', name: 'Agent 评测', note: 'Agent Evaluation / Benchmark', enabled: true, builtIn: true },
           { id: 'p-skill-eval', name: 'Skill 评测', note: 'Agent Skill Evaluation & Evolution', enabled: true, builtIn: true }
+        ],
+        paperBlocklist: [
+          '马尔可夫决策',
+          '马尔可夫',
+          'MDP',
+          'Markov',
+          'Markov Decision Process',
+          'survey',
+          'comprehensive review',
+          'literature review',
+          'position paper',
+          'bibliometric'
         ]
       };
 
@@ -915,7 +938,8 @@
               companies: parsedSrc.companies,
               blogs: parsedSrc.blogs,
               x: parsedSrc.x,
-              papers: parsedSrc.papers
+              papers: parsedSrc.papers,
+              paperBlocklist: Array.isArray(parsedSrc.paperBlocklist) ? parsedSrc.paperBlocklist : DEFAULT_SOURCES.paperBlocklist.slice()
             };
             safeWriteStorage(STORAGE_KEYS.sources, remoteSources);
           }
@@ -937,7 +961,11 @@
         editingXRssId: '',
         dismissedCustomBanner: false,
         cloudSyncedKeys: new Set(),
-        sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers ? savedSources : cloneDefaultSources()
+        sources: savedSources && savedSources.companies && savedSources.blogs && savedSources.x && savedSources.papers
+          ? Object.assign({}, savedSources, {
+              paperBlocklist: Array.isArray(savedSources.paperBlocklist) ? savedSources.paperBlocklist : DEFAULT_SOURCES.paperBlocklist.slice()
+            })
+          : cloneDefaultSources()
       };
 
       function recordCloudSyncedSources(doc) {
@@ -1006,6 +1034,23 @@
         return diffDays <= 7;
       }
 
+      function matchesPaperBlocklist(item) {
+        const terms = Array.isArray(state.sources.paperBlocklist) ? state.sources.paperBlocklist : [];
+        if (!terms.length) return false;
+        const hay = String((item.title || '') + ' ' + (item.summary || '') + ' ' + (item.takeaway || ''));
+        for (let i = 0; i < terms.length; i++) {
+          const term = String(terms[i] || '').trim();
+          if (!term) continue;
+          if (/^[A-Za-z0-9][A-Za-z0-9\s\-_]*[A-Za-z0-9]$/.test(term) || /^[A-Za-z0-9]+$/.test(term)) {
+            const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+            if (new RegExp('\\b' + escaped + '\\b', 'i').test(hay)) return true;
+          } else if (hay.toLowerCase().indexOf(term.toLowerCase()) !== -1) {
+            return true;
+          }
+        }
+        return false;
+      }
+
       function getFilteredNews() {
         const q = state.searchQuery.trim().toLowerCase();
         return NEWS_ITEMS.filter(function (item) {
@@ -1013,6 +1058,7 @@
           if (state.editionFilter === 'latest' && item.bucket !== 'latest') return false;
           if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
           if (state.onlyEnabledSources && !getEnabledSourceNames(item.category).has(normalizeSourceKey(item.category, item.source))) return false;
+          if (item.category === 'papers' && matchesPaperBlocklist(item)) return false;
           if (q) {
             const kwText = getItemKeywords(item).join(' ');
             const hay = (item.title + ' ' + item.summary + ' ' + item.takeaway + ' ' + item.source + ' ' + (item.tag || '') + ' ' + kwText).toLowerCase();
@@ -1281,7 +1327,7 @@
             const paperTopCls = hasRenderedSection ? 'border-t-[1.5px] ed-border-strong pt-6' : 'pt-10';
             hasRenderedSection = true;
             html += '<section class="' + paperTopCls + '">';
-            html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 04</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><div class="flex flex-col lg:items-end gap-1.5"><span class="font-mono-meta text-xs ed-ink-4">' + String(papers.length).padStart(2, '0') + ' PAPERS</span><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hugging Face Daily Papers、AlphaXiv 讨论热度与 arXiv 多学科检索，精选近 7 天可复现的评测基准与方法审计。</p></div></div>';
+            html += '<div class="flex flex-wrap items-end justify-between gap-4 mb-10"><div><div class="inline-flex items-center gap-2 mb-1.5"><span class="yellow-stamp font-mono-meta text-xs font-semibold px-2 py-0.5 tracking-wider uppercase">SEC 04</span><span class="font-mono-meta text-xs tracking-[0.2em] ed-ink-3 uppercase">ARXIV RESEARCH FOLIO</span></div><h3 class="font-serif-cn text-2xl sm:text-3xl font-semibold ed-ink">论文精选 · Agent & Skill 评测</h3></div><div class="flex flex-col lg:items-end gap-1.5"><span class="font-mono-meta text-xs ed-ink-4">' + String(papers.length).padStart(2, '0') + ' PAPERS</span><p class="text-xs ed-ink-3 max-w-sm leading-relaxed lg:text-right">融合 Hacker News 工程热议、顶会同行评审、Hugging Face 与 AlphaXiv 多维信号，结合屏蔽词过滤水论文，精选近 7 天可复现评测基准。</p></div></div>';
 
             if (papers.length === 1) {
               const p = papers[0];
@@ -1354,6 +1400,17 @@
             return '<li class="py-3"><div class="flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="truncate text-xs font-semibold ' + (src.enabled ? 'ed-ink' : 'ed-ink-4 line-through') + '">' + escapeHtml(src.name) + '</span>' + rssBadge + (!src.builtIn ? '<span class="yellow-stamp px-1.5 py-0.5 font-mono-meta text-[10px] font-semibold">NEW</span>' : '') + '</div><p class="truncate font-mono-meta text-[11px] ed-ink-4 mt-0.5">' + subInfo + '</p></div><div class="flex shrink-0 items-center gap-1.5">' + rssBtn + '<button type="button" data-src-action="toggle" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" class="cursor-pointer font-mono-meta text-xs px-2.5 py-1 border transition ' + (src.enabled ? 'border-[#111111]/25 ed-ink hover:border-[#111111]' : 'ed-border ed-ink-4 hover:text-[#111111]') + '">' + (src.enabled ? '● 已监控' : '○ 已暂停') + '</button><button type="button" data-src-action="delete" data-src-cat="' + cat + '" data-src-id="' + escapeHtml(src.id) + '" title="删除订阅源" class="cursor-pointer p-1 ed-ink-4 hover:text-[#B91C1C] transition">' + iconTrash() + '</button></div></div>' + editRow + '</li>';
           }).join('');
         });
+        const bl = Array.isArray(state.sources.paperBlocklist) ? state.sources.paperBlocklist : [];
+        const blCountEl = document.getElementById('count-paper-blocklist');
+        if (blCountEl) blCountEl.textContent = bl.length + ' 词';
+        const blEl = document.getElementById('list-paper-blocklist');
+        if (blEl) {
+          blEl.innerHTML = bl.length
+            ? bl.map(function (term) {
+                return '<span class="inline-flex items-center gap-1.5 bg-[#262624] text-[#F4F4F2] px-2 py-0.5 font-mono-meta text-[11px]"><span>' + escapeHtml(term) + '</span><button type="button" data-block-remove="' + escapeHtml(term) + '" aria-label="移除屏蔽词" class="cursor-pointer text-[#F4F4F2]/60 hover:text-[#F4CE2A] transition">×</button></span>';
+              }).join('')
+            : '<span class="text-xs ed-ink-4">暂未设置屏蔽词</span>';
+        }
         document.getElementById('sync-command-preview').textContent = buildSyncCommand();
       }
 
@@ -1423,7 +1480,8 @@
               companies: remoteDoc.companies,
               blogs: remoteDoc.blogs,
               x: remoteDoc.x,
-              papers: remoteDoc.papers
+              papers: remoteDoc.papers,
+              paperBlocklist: Array.isArray(remoteDoc.paperBlocklist) ? remoteDoc.paperBlocklist : DEFAULT_SOURCES.paperBlocklist.slice()
             };
             safeWriteStorage(STORAGE_KEYS.sources, state.sources);
             recordCloudSyncedSources(remoteDoc);
@@ -1436,7 +1494,8 @@
             companies: state.sources.companies,
             blogs: state.sources.blogs,
             x: state.sources.x,
-            papers: state.sources.papers
+            papers: state.sources.papers,
+            paperBlocklist: Array.isArray(state.sources.paperBlocklist) ? state.sources.paperBlocklist : []
           };
           await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
             owner: 'Plutoxx28',
@@ -1549,7 +1608,8 @@
                     companies: nextSrc.companies,
                     blogs: nextSrc.blogs,
                     x: nextSrc.x,
-                    papers: nextSrc.papers
+                    papers: nextSrc.papers,
+                    paperBlocklist: Array.isArray(nextSrc.paperBlocklist) ? nextSrc.paperBlocklist : DEFAULT_SOURCES.paperBlocklist.slice()
                   };
                   safeWriteStorage(STORAGE_KEYS.sources, state.sources);
                 }
@@ -1629,7 +1689,8 @@
                 companies: state.sources.companies,
                 blogs: state.sources.blogs,
                 x: state.sources.x,
-                papers: state.sources.papers
+                papers: state.sources.papers,
+                paperBlocklist: Array.isArray(state.sources.paperBlocklist) ? state.sources.paperBlocklist : []
               };
               await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
                 owner: 'Plutoxx28',
@@ -1802,10 +1863,39 @@
       document.getElementById('form-add-blogs').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-blogs'), u = document.getElementById('input-add-blogs-url'); if (addSource('blogs', inp.value, u.value)) { inp.value = ''; u.value = ''; } });
       document.getElementById('form-add-x').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-x'), r = document.getElementById('input-add-x-rss'), n = document.getElementById('input-add-x-note'); if (addSource('x', inp.value, n.value, r.value)) { inp.value = ''; r.value = ''; n.value = ''; } });
       document.getElementById('form-add-papers').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('input-add-papers'); if (addSource('papers', inp.value)) inp.value = ''; });
+      document.getElementById('form-add-paper-blocklist').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('input-add-paper-blocklist');
+        const raw = (inp.value || '').trim();
+        if (!raw) return;
+        if (!Array.isArray(state.sources.paperBlocklist)) state.sources.paperBlocklist = [];
+        const parts = raw.split(/[,，、;；]+/).map(s => s.trim()).filter(Boolean);
+        let added = 0;
+        parts.forEach(term => {
+          if (!state.sources.paperBlocklist.some(x => x.toLowerCase() === term.toLowerCase())) {
+            state.sources.paperBlocklist.push(term);
+            added += 1;
+          }
+        });
+        inp.value = '';
+        if (!added) { showToast('该屏蔽词已在列表中', 'error'); return; }
+        renderAll();
+        if (!state.cloudAuth) showToast('已添加论文屏蔽词：' + parts.join('、'), 'success');
+        syncSourcesToCloud('add paper blocklist');
+      });
 
       document.querySelectorAll('.quick-add-btn').forEach(btn => btn.addEventListener('click', () => addSource(btn.getAttribute('data-quick-cat'), btn.getAttribute('data-quick-name'), btn.getAttribute('data-quick-url') || btn.getAttribute('data-quick-note') || '')));
 
       document.getElementById('view-sources').addEventListener('click', e => {
+        const rmBlock = e.target.closest('button[data-block-remove]');
+        if (rmBlock) {
+          const term = rmBlock.getAttribute('data-block-remove') || '';
+          state.sources.paperBlocklist = (state.sources.paperBlocklist || []).filter(x => x !== term);
+          renderAll();
+          if (!state.cloudAuth) showToast('已移除屏蔽词：' + term);
+          syncSourcesToCloud('remove paper blocklist');
+          return;
+        }
         const btn = e.target.closest('button[data-src-action]'); if (!btn) return;
         const action = btn.getAttribute('data-src-action'), cat = btn.getAttribute('data-src-cat'), id = btn.getAttribute('data-src-id');
         if (action === 'toggle') { const t = state.sources[cat].find(s => s.id === id); if (t) { t.enabled = !t.enabled; renderAll(); syncSourcesToCloud('toggle ' + t.name); } }

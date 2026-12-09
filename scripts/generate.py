@@ -636,6 +636,21 @@ def read_meta_research_sitemap(today) -> list:
     return results
 
 
+DEFAULT_PAPER_BLOCKLIST = [
+    "马尔可夫决策",
+    "马尔可夫",
+    "MDP",
+    "Markov",
+    "Markov Decision Process",
+    "survey",
+    "comprehensive review",
+    "literature review",
+    "position paper",
+    "bibliometric",
+]
+
+MIN_EVAL_SCORE = 36.0
+
 EVAL_TITLE_RE = re.compile(
     r"\b(bench\w*|eval\w*|audit\w*|verif\w*|judge\w*|leaderboard\w*|harness\w*|measur\w*|taxonom\w*|failure\w*|simulat\w*|critic\w*|reward\s+model\w*|rubric\w*|scoring)\b",
     re.I,
@@ -645,9 +660,45 @@ EVAL_BODY_RE = re.compile(
     re.I,
 )
 TOP_ORG_RE = re.compile(
-    r"\b(openai|anthropic|google|deepmind|meta|microsoft|arena|lmsys|stanford|cmu|carnegie mellon|berkeley|mit|tsinghua|peking|alibaba|qwen|bytedance|deepseek|mila|eth zurich|oxford|cambridge|nvidia|apple|aws|amazon|princeton|harvard|nyu|hugging\s*face)\b",
+    r"\b(openai|anthropic|google|deepmind|meta|microsoft|arena|lmsys|metr|epoch\s*ai|scale\s*ai|seal|allenai|ai2|stanford|cmu|carnegie mellon|berkeley|mit|tsinghua|peking|alibaba|qwen|bytedance|deepseek|mila|eth zurich|oxford|cambridge|nvidia|apple|aws|amazon|princeton|harvard|nyu|hugging\s*face)\b",
     re.I,
 )
+PEER_VENUE_RE = re.compile(
+    r"\b(?:(?:accepted\s+(?:at|to|by|for)|published\s+(?:at|in)|to\s+appear\s+(?:at|in)|oral\s+at|spotlight\s+at)[^.;]{0,40}\b(?:neurips|nips|icml|iclr|acl|emnlp|naacl|colm|aaai|cvpr|iccv|eccv|sosp|osdi|sigmod|vldb|icse|fse|ase|ccs|ndss|usenix|nature|science)\b|\b(?:neurips|icml|iclr|acl|emnlp|naacl|colm|aaai|cvpr|sosp|osdi|icse|fse)\s*20\d{2}\s*(?:oral|spotlight|best\s+paper|main|findings|accepted)?\b)",
+    re.I,
+)
+COMING_SOON_CODE_RE = re.compile(
+    r"\b(?:code|benchmark|dataset|repo\w*|implementation)\s+(?:will\s+be|to\s+be)\s+(?:released|available|open[- ]?sourced|published|made\s+available)\b|\bcoming\s+soon\b|\bupon\s+acceptance\b",
+    re.I,
+)
+
+
+def matches_paper_blocklist(text: str, blocklist: list) -> str:
+    """Return the matched blocklist term if text contains any blocked term, else empty string."""
+    if not text or not blocklist:
+        return ""
+    for raw_term in blocklist:
+        term = str(raw_term or "").strip()
+        if not term:
+            continue
+        # ASCII/latin terms use word boundaries so 'MDP' doesn't match inside unrelated words
+        if re.match(r"^[A-Za-z0-9][A-Za-z0-9\s\-_]*[A-Za-z0-9]$", term) or re.match(r"^[A-Za-z0-9]+$", term):
+            pat = r"\b" + re.escape(term).replace(r"\ ", r"\s+") + r"\b"
+            if re.search(pat, text, re.I):
+                return term
+        else:
+            if term.lower() in text.lower():
+                return term
+    return ""
+
+
+def extract_peer_venue(comment: str) -> str:
+    if not comment:
+        return ""
+    m = PEER_VENUE_RE.search(comment)
+    if not m:
+        return ""
+    return plain(m.group(0))[:48]
 
 
 def decode_js_str(raw: str) -> str:
@@ -847,6 +898,7 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
     for entry in root.findall(".//entry"):
         title = plain(entry.findtext("title") or "")
         summary = plain(entry.findtext("summary") or "")
+        comment = plain(entry.findtext("comment") or "")
         entry_id = (entry.findtext("id") or "").strip()
         dt = parse_dt(entry.findtext("published") or entry.findtext("updated") or "")
         if not title or not entry_id or not dt:
@@ -858,32 +910,158 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
         if not -1 <= age <= 7:
             continue
         is_skill = bool(re.search(r"\bskill\w*\b", f"{title} {summary}", re.I))
-        items.append(
-            dict(
-                category="papers",
-                source=skill_topic if is_skill else agent_topic,
-                date=(today if age < 0 else date).isoformat(),
-                age=max(0, age),
-                title=title,
-                summary=summary[:900],
-                url=f"https://arxiv.org/abs/{aid}" if aid else arxiv_url,
-                arxiv_id=aid,
-            )
+        row = dict(
+            category="papers",
+            source=skill_topic if is_skill else agent_topic,
+            date=(today if age < 0 else date).isoformat(),
+            age=max(0, age),
+            title=title,
+            summary=summary[:900],
+            url=f"https://arxiv.org/abs/{aid}" if aid else arxiv_url,
+            arxiv_id=aid,
         )
+        if comment:
+            row["arxiv_comment"] = comment[:220]
+        items.append(row)
     return items
+
+
+def fetch_arxiv_metadata_batch(arxiv_ids: list) -> dict:
+    """Batch-fetch arXiv title, summary, published date, and comment (peer venue) in 1 API call."""
+    clean_ids = list(dict.fromkeys(aid for aid in arxiv_ids if re.match(r"^\d{4}\.\d{4,5}$", str(aid or ""))))[:20]
+    if not clean_ids:
+        return {}
+    try:
+        raw = fetch_bytes("https://export.arxiv.org/api/query?id_list=" + ",".join(clean_ids), timeout=20)
+        root = ET.fromstring(raw)
+        for node in root.iter():
+            node.tag = node.tag.rsplit("}", 1)[-1]
+        out = {}
+        for entry in root.findall(".//entry"):
+            eid = (entry.findtext("id") or "").strip()
+            aid = extract_arxiv_id(eid)
+            if not aid:
+                continue
+            out[aid] = {
+                "title": plain(entry.findtext("title") or ""),
+                "summary": plain(entry.findtext("summary") or ""),
+                "comment": plain(entry.findtext("comment") or ""),
+                "published": (entry.findtext("published") or entry.findtext("updated") or "").strip(),
+            }
+        return out
+    except Exception:
+        return {}
+
+
+def parse_hn_arxiv_hits(hits: list) -> dict:
+    """Return {arxiv_id: (points, num_comments, hn_title, hn_url)} from HN Algolia story hits."""
+    by_aid = {}
+    for h in hits or []:
+        if not isinstance(h, dict):
+            continue
+        url = str(h.get("url") or "").strip()
+        aid = extract_arxiv_id(url)
+        if not aid:
+            continue
+        pts = int(h.get("points") or 0)
+        cm = int(h.get("num_comments") or 0)
+        oid = str(h.get("objectID") or "").strip()
+        hn_url = f"https://news.ycombinator.com/item?id={oid}" if oid else ""
+        title = plain(h.get("title") or "")
+        prev = by_aid.get(aid)
+        if not prev or pts > prev[0]:
+            by_aid[aid] = (pts, cm, title, hn_url)
+    return by_aid
+
+
+def read_hn_arxiv_eval_papers(today, enabled_paper_topics: list) -> list:
+    """Discover recent (<=7d) arXiv eval papers with strong Hacker News engineering engagement."""
+    if not enabled_paper_topics:
+        return []
+    url = "https://hn.algolia.com/api/v1/search_by_date?query=arxiv.org&tags=story&numericFilters=points%3E%3D20&hitsPerPage=35"
+    raw = fetch_bytes(url, timeout=20)
+    data = json.loads(raw.decode("utf-8", errors="ignore"))
+    by_aid = parse_hn_arxiv_hits(data.get("hits") or [])
+    if not by_aid:
+        return []
+    # Only query arXiv for recent-year IDs (e.g. YYMM within current/prev month)
+    yymm_prefix = today.strftime("%y")
+    recent_aids = [aid for aid in by_aid if aid.startswith(yymm_prefix)]
+    if not recent_aids:
+        return []
+    meta_map = fetch_arxiv_metadata_batch(recent_aids)
+    default_topic = enabled_paper_topics[0]
+    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
+    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
+    items = []
+    for aid, meta in meta_map.items():
+        pts, cm, hn_title, hn_url = by_aid[aid]
+        title = meta.get("title") or hn_title
+        summary = meta.get("summary") or ""
+        comment = meta.get("comment") or ""
+        dt = parse_dt(meta.get("published") or "")
+        date = dt.astimezone(ZONE).date() if dt else today
+        age = (today - date).days
+        if not -1 <= age <= 7:
+            continue
+        hay = f"{title} {summary}"
+        if not (EVAL_TITLE_RE.search(title) or EVAL_BODY_RE.search(hay)):
+            continue
+        is_skill = bool(re.search(r"\bskill\w*\b", hay, re.I))
+        row = dict(
+            category="papers",
+            source=skill_topic if is_skill else agent_topic,
+            date=(today if age < 0 else date).isoformat(),
+            age=max(0, age),
+            title=title,
+            summary=summary[:900],
+            url=f"https://arxiv.org/abs/{aid}",
+            arxiv_id=aid,
+            from_hn=True,
+            hn_points=pts,
+            hn_comments=cm,
+            hn_url=hn_url,
+        )
+        if comment:
+            row["arxiv_comment"] = comment[:220]
+        items.append(row)
+    return items
+
+
+def fetch_hn_paper_metrics(arxiv_id: str) -> tuple:
+    """Return (hn_points, hn_comments) for a specific arXiv ID via HN Algolia."""
+    if not arxiv_id:
+        return 0, 0
+    try:
+        raw = fetch_bytes(
+            f"https://hn.algolia.com/api/v1/search?query={quote(arxiv_id)}&tags=story&hitsPerPage=5",
+            timeout=8,
+        )
+        data = json.loads(raw.decode("utf-8", errors="ignore"))
+        best_pts, best_cm = 0, 0
+        for h in data.get("hits") or []:
+            if extract_arxiv_id(str(h.get("url") or "")) == arxiv_id:
+                pts = int(h.get("points") or 0)
+                cm = int(h.get("num_comments") or 0)
+                if pts > best_pts:
+                    best_pts, best_cm = pts, cm
+        return best_pts, best_cm
+    except Exception:
+        return 0, 0
 
 
 def score_eval_record(rec: dict, want_agent: bool, want_skill: bool) -> float:
     title = rec.get("title", "")
     summary = rec.get("summary", "")
+    comment = rec.get("arxiv_comment", "")
     hay = f"{title} {summary}"
     score = 0.0
 
     # 1. Pure Evaluation Focus (Title match >> Abstract mention)
     if EVAL_TITLE_RE.search(title):
-        score += 32.0
+        score += 30.0
     elif EVAL_BODY_RE.search(summary):
-        score += 10.0
+        score += 8.0
 
     # 2. Target Domain Alignment (Agent / Skill / Tool / Coding eval)
     if want_agent and re.search(r"\b(agent|agents|agentic|tool-use|tool use|coding|swe-bench|terminal-bench)\b", title, re.I):
@@ -893,48 +1071,76 @@ def score_eval_record(rec: dict, want_agent: bool, want_skill: bool) -> float:
     if want_skill and re.search(r"\bskill\w*\b", hay, re.I):
         score += 12.0
 
-    # 3. Hugging Face Daily Papers Community Heat
+    # 3. Hacker News Engineering Signal (high anti-fluff trust)
+    hn_pts = int(rec.get("hn_points") or 0)
+    hn_cm = int(rec.get("hn_comments") or 0)
+    has_hn = hn_pts >= 20 or hn_cm >= 10
+    if has_hn:
+        score += 10.0 + min(16.0, hn_pts * 0.15) + min(8.0, hn_cm * 0.25)
+
+    # 4. Peer-Reviewed Top Venue from arXiv <comment>
+    venue = extract_peer_venue(comment)
+    if venue:
+        score += 18.0
+        if re.search(r"\b(oral|spotlight|best\s+paper)\b", comment, re.I):
+            score += 4.0
+
+    # 5. Hugging Face Daily Papers (capped lower to prevent upvote-farming domination)
     if rec.get("from_hf"):
         up = int(rec.get("hf_upvotes") or 0)
         cm = int(rec.get("hf_comments") or 0)
-        score += 12.0 + min(32.0, up * 1.5) + min(6.0, cm * 1.5)
+        score += 6.0 + min(14.0, up * 0.4) + min(4.0, cm * 0.8)
 
-    # 4. AlphaXiv Researcher Discussion & Readership Heat
+    # 6. AlphaXiv Inline Discussion (inline comments weighted higher than raw votes/views)
     ax_cm = int(rec.get("alphaxiv_comments") or 0)
     ax_v = int(rec.get("alphaxiv_votes") or 0)
     ax_views = int(rec.get("alphaxiv_views_7d") or 0)
-    if rec.get("from_alphaxiv") or ax_cm > 0 or ax_v > 0 or ax_views >= 50:
+    if rec.get("from_alphaxiv") or ax_cm > 0 or ax_v > 0 or ax_views >= 80:
         if rec.get("from_alphaxiv"):
-            score += 8.0
-        score += min(24.0, ax_cm * 6.0) + min(20.0, ax_v * 0.4) + min(12.0, ax_views / 120.0)
+            score += 4.0
+        score += min(16.0, ax_cm * 4.0) + min(10.0, ax_v * 0.25) + min(6.0, ax_views / 200.0)
 
-    # 5. Open-Source Eval Code / Dataset Reproducibility
-    has_code = bool(rec.get("github_repo")) or bool(
-        re.search(r"github\.com/|huggingface\.co/datasets/", summary, re.I)
-    )
+    # 7. Real Open-Source Eval Code / Public Dataset (guard against 'coming soon' vaporware)
+    has_hf_dataset = bool(re.search(r"huggingface\.co/datasets/", summary, re.I))
+    has_code_url = bool(rec.get("github_repo")) or bool(re.search(r"github\.com/", summary, re.I))
+    is_coming_soon = bool(COMING_SOON_CODE_RE.search(summary)) and not (rec.get("github_repo") or has_hf_dataset)
     stars = int(rec.get("github_stars") or 0)
-    if has_code:
+    has_verified_code = (has_code_url or has_hf_dataset) and not is_coming_soon
+    if has_verified_code:
         score += 12.0
+    elif is_coming_soon:
+        score -= 4.0
+    if has_hf_dataset:
+        score += 6.0
     if stars >= 200:
         score += 12.0
     elif stars >= 20:
         score += 6.0
 
-    # 6. Top Lab / University Signal + Freshness
+    # 8. Authoritative Eval Org / Lab Signal + Freshness
     org = rec.get("organization") or ""
-    if TOP_ORG_RE.search(f"{org} {summary[:220]}"):
-        score += 8.0
+    has_top_org = bool(TOP_ORG_RE.search(f"{org} {summary[:260]}"))
+    if has_top_org:
+        score += 14.0
     age = int(rec.get("age") or 0)
     if age <= 2:
-        score += 8.0
+        score += 6.0
     elif age <= 5:
-        score += 4.0
+        score += 3.0
+
+    # 9. Anti-Fluff Penalty: HF-only hype paper with no real code, no top org, no venue, and no HN signal
+    if rec.get("from_hf") and not (has_verified_code or has_top_org or venue or has_hn):
+        score -= 12.0
 
     rec["eval_score"] = round(score, 1)
     signals = []
+    if has_hn:
+        signals.append(f"Hacker News ({hn_pts} pts, {hn_cm} comments)")
+    if venue:
+        signals.append(f"Peer-reviewed: {venue}")
     if rec.get("from_hf"):
         signals.append(f"HF Daily Papers ({rec.get('hf_upvotes', 0)} upvotes)")
-    if rec.get("from_alphaxiv") or ax_cm > 0 or ax_v > 0 or ax_views >= 50:
+    if rec.get("from_alphaxiv") or ax_cm > 0 or ax_v > 0 or ax_views >= 80:
         ax_parts = []
         if ax_cm:
             ax_parts.append(f"{ax_cm} inline comments")
@@ -945,8 +1151,8 @@ def score_eval_record(rec: dict, want_agent: bool, want_skill: bool) -> float:
         signals.append("AlphaXiv (" + (", ".join(ax_parts) if ax_parts else "trending") + ")")
     if org:
         signals.append(org)
-    if has_code:
-        signals.append(f"open-source code ({stars} stars)" if stars else "open-source code")
+    if has_verified_code:
+        signals.append(f"open-source code ({stars} stars)" if stars else "open-source code/dataset")
     if signals:
         rec["signals"] = " | ".join(signals)
     return rec["eval_score"]
@@ -956,11 +1162,18 @@ def rank_eval_papers(
     paper_candidates: list,
     enabled_paper_topics: list,
     exclude_arxiv_ids: set,
+    paper_blocklist: list = None,
     enrich_alphaxiv: bool = True,
 ) -> list:
-    """Merge HF Daily Papers + AlphaXiv + arXiv RSS + arXiv API by arXiv ID and score objectively for eval relevance."""
+    """Merge HN + HF Daily Papers + AlphaXiv + arXiv RSS + arXiv API by arXiv ID, drop blocked/fluff papers, and rank."""
+    blocklist = paper_blocklist if paper_blocklist is not None else DEFAULT_PAPER_BLOCKLIST
     merged = {}
+    blocked_count = 0
     for c in paper_candidates:
+        hay_block = f"{c.get('title', '')} {c.get('summary', '')}"
+        if matches_paper_blocklist(hay_block, blocklist):
+            blocked_count += 1
+            continue
         aid = c.get("arxiv_id") or extract_arxiv_id(c.get("url", ""))
         key = aid or norm_url(c.get("url", ""))
         if not key:
@@ -971,6 +1184,12 @@ def rank_eval_papers(
             merged[key] = dict(c, arxiv_id=aid)
         else:
             cur = merged[key]
+            if c.get("from_hn"):
+                cur["from_hn"] = True
+                cur["hn_points"] = max(cur.get("hn_points", 0), c.get("hn_points", 0))
+                cur["hn_comments"] = max(cur.get("hn_comments", 0), c.get("hn_comments", 0))
+                if c.get("hn_url") and not cur.get("hn_url"):
+                    cur["hn_url"] = c["hn_url"]
             if c.get("from_hf"):
                 cur["from_hf"] = True
                 cur["hf_upvotes"] = max(cur.get("hf_upvotes", 0), c.get("hf_upvotes", 0))
@@ -980,6 +1199,8 @@ def rank_eval_papers(
                 cur["alphaxiv_comments"] = max(cur.get("alphaxiv_comments", 0), c.get("alphaxiv_comments", 0))
                 cur["alphaxiv_votes"] = max(cur.get("alphaxiv_votes", 0), c.get("alphaxiv_votes", 0))
                 cur["alphaxiv_views_7d"] = max(cur.get("alphaxiv_views_7d", 0), c.get("alphaxiv_views_7d", 0))
+            if c.get("arxiv_comment") and not cur.get("arxiv_comment"):
+                cur["arxiv_comment"] = c["arxiv_comment"]
             if c.get("github_repo") and not cur.get("github_repo"):
                 cur["github_repo"] = c["github_repo"]
             cur["github_stars"] = max(cur.get("github_stars", 0), c.get("github_stars", 0))
@@ -995,30 +1216,48 @@ def rank_eval_papers(
     scored = list(merged.values())
     for rec in scored:
         score_eval_record(rec, want_agent, want_skill)
-    scored.sort(key=lambda x: (x.get("eval_score", 0), x.get("hf_upvotes", 0), -x.get("age", 99)), reverse=True)
+    scored.sort(key=lambda x: (x.get("eval_score", 0), x.get("hn_points", 0), -x.get("age", 99)), reverse=True)
 
-    # Enrich top 12 candidates with live AlphaXiv inline discussion & 7d readership metrics
-    if enrich_alphaxiv:
-        for rec in scored[:12]:
+    # Enrich top 12 candidates with arXiv peer-review comments, live AlphaXiv discussion, and Hacker News scores
+    if enrich_alphaxiv and scored:
+        top_slice = scored[:12]
+        missing_comment_ids = [r["arxiv_id"] for r in top_slice if r.get("arxiv_id") and not r.get("arxiv_comment")]
+        arxiv_meta_batch = fetch_arxiv_metadata_batch(missing_comment_ids) if missing_comment_ids else {}
+        for rec in top_slice:
             aid = rec.get("arxiv_id")
             if not aid:
                 continue
+            changed = False
+            if aid in arxiv_meta_batch and arxiv_meta_batch[aid].get("comment"):
+                rec["arxiv_comment"] = arxiv_meta_batch[aid]["comment"][:220]
+                changed = True
             cc, pv, v7 = fetch_alphaxiv_paper_metrics(aid)
             if cc or pv or v7:
                 rec["alphaxiv_comments"] = max(int(rec.get("alphaxiv_comments") or 0), cc)
                 rec["alphaxiv_votes"] = max(int(rec.get("alphaxiv_votes") or 0), pv)
                 rec["alphaxiv_views_7d"] = max(int(rec.get("alphaxiv_views_7d") or 0), v7)
+                changed = True
+            if not rec.get("from_hn"):
+                hn_pts, hn_cm = fetch_hn_paper_metrics(aid)
+                if hn_pts or hn_cm:
+                    rec["hn_points"] = max(int(rec.get("hn_points") or 0), hn_pts)
+                    rec["hn_comments"] = max(int(rec.get("hn_comments") or 0), hn_cm)
+                    changed = True
+            if changed:
                 score_eval_record(rec, want_agent, want_skill)
         scored.sort(
             key=lambda x: (
                 x.get("eval_score", 0),
-                x.get("alphaxiv_comments", 0) + x.get("hf_upvotes", 0),
+                x.get("hn_points", 0) + x.get("alphaxiv_comments", 0) * 5,
                 -x.get("age", 99),
             ),
             reverse=True,
         )
 
-    return scored[:25]
+    qualified = [r for r in scored if r.get("eval_score", 0) >= MIN_EVAL_SCORE]
+    if blocked_count:
+        print(f"Paper blocklist filtered out {blocked_count} candidates; {len(qualified)}/{len(scored)} met MIN_EVAL_SCORE={MIN_EVAL_SCORE}", flush=True)
+    return qualified[:25]
 
 
 def extract_json_object(raw_text: str):
@@ -1395,6 +1634,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     candidate_images = {norm_url(c["url"]): c["image"] for c in candidates if c.get("url") and c.get("image")}
     unmatched_companies = enabled_summary.get("search_companies", [])
     unmatched_x = enabled_summary.get("enabled_x", [])
+    paper_blocklist = enabled_summary.get("paper_blocklist", DEFAULT_PAPER_BLOCKLIST)
 
     prompt = f"""你是「AI 资讯早报」资深主编，读者是一位深度关注前沿模型、产品形态与落地实践的 AI 产品经理。
 今天日期是 {today_str}。请根据下方用户启用的订阅源清单与官方一手候选池整理今日中文早报 JSON。
@@ -1418,8 +1658,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
    - 优先整合下方候选池中已抓到的 `category="x"` 原帖；若启用了搜索工具，也可定向核查已启用 X 博主近 48~72 小时（最多 7 天内）确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
    - 每位有实质技术/产品价值的 X 博主最多整合为 1 条动态（多帖合并进同一条 summary 并附多个 links）；严禁猜测或编造任何链接，无确凿原帖则不输出。
 4. 论文精选（category="papers"）：
-   - 若论文方向已启用，严格挑选近 7 天内与「评测 / Benchmark / 验证」最相关、价值最高的论文，最多 3 篇（Top 1~3；若近 7 天候选池不足 3 篇或高质量评测论文较少，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
-   - 优先参考候选池中的 `eval_score`、`signals`（Hugging Face Daily Papers 点赞热度、AlphaXiv 划词讨论数/投票/7日阅读量、开源评测代码/数据集、机构背书）以及标题纯度：优先选真正提出新评测基准、评测方法、失败归因审计或可复现 Harness 的论文，淘汰只是“发新模型顺便跑个分”的论文。
+   - 若论文方向已启用，像严格的顶会审稿人一样挑选近 7 天内与「评测 / Benchmark / 验证」最相关、含金量最高的论文，最多 3 篇（Top 1~3；若高质量评测论文不足 3 篇，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
+   - 严禁收录任何命中用户屏蔽词的论文（当前屏蔽词：{", ".join(paper_blocklist) or "无"}）。
+   - 严格防“水论文”：优先采信 `eval_score` 与 `signals` 中的硬信号（Hacker News 热议、顶会同行评审录用 `Peer-reviewed`、真实可复现开源代码/数据集、权威评测机构背书、AlphaXiv 深度划词讨论）；主动淘汰以下水论文：① 只用 LLM 批量合成几百道题再用 LLM-as-a-judge 自夸、缺乏真实环境验证的套壳 Benchmark；② 只有 HF 刷赞但无代码/空壳仓库（coming soon）的论文；③ 综述/观点文或“发新模型顺便跑个分”的论文。
    - source 必须使用上方已启用的论文方向名称（如 "Agent 评测" 或 "Skill 评测"）；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
 5. 头版头条评选（is_lead）：
    - 综合评估本次所有非论文条目（优先公司新鲜事、其次重磅工程博客，仅在当日无公司/工程进展时考虑 X 动态）的行业影响力、技术突破性与读者实用价值，严格只选出 1 条当天最重磅的新闻标记 `"is_lead": true`（其余条目均为 `false`）。
@@ -1544,6 +1785,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                     item_date_str = raw_item.get("date") or today_str
                     if cat == "papers":
                         if papers_count >= 3:
+                            continue
+                        paper_text_check = f"{raw_item.get('title', '')} {raw_item.get('summary', '')} {raw_item.get('takeaway', '')}"
+                        if matches_paper_blocklist(paper_text_check, paper_blocklist):
                             continue
                         try:
                             item_dt = datetime.fromisoformat(item_date_str).date()
@@ -1802,7 +2046,19 @@ def main():
             print(f"Company search candidates failed: {exc}", flush=True)
 
     raw_paper_candidates = []
+    raw_blocklist = sources_cfg.get("paperBlocklist")
+    paper_blocklist = (
+        [str(x).strip() for x in raw_blocklist if str(x).strip()]
+        if isinstance(raw_blocklist, list)
+        else list(DEFAULT_PAPER_BLOCKLIST)
+    )
     if enabled_papers:
+        try:
+            hn_rows = read_hn_arxiv_eval_papers(today, enabled_papers)
+            print(f"Hacker News arXiv eval candidates: {len(hn_rows)}", flush=True)
+            raw_paper_candidates.extend(hn_rows)
+        except Exception as exc:
+            print(f"Hacker News arXiv fetch failed: {exc}", flush=True)
         try:
             hf_rows = read_hf_daily_papers(today, enabled_papers)
             print(f"HF Daily Papers eval candidates: {len(hf_rows)}", flush=True)
@@ -1844,7 +2100,7 @@ def main():
                 if aid:
                     exclude_arxiv_ids.add(aid)
 
-    ranked_papers = rank_eval_papers(raw_paper_candidates, enabled_papers, exclude_arxiv_ids)
+    ranked_papers = rank_eval_papers(raw_paper_candidates, enabled_papers, exclude_arxiv_ids, paper_blocklist=paper_blocklist)
 
     x_candidates = []
     search_x_handles = []
@@ -1906,6 +2162,7 @@ def main():
         "enabled_x": enabled_x,
         "search_x": search_x_handles,
         "papers": enabled_papers,
+        "paper_blocklist": paper_blocklist,
         "search_companies": search_companies,
     }
 

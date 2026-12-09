@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T03:25:10.933Z",
+  "updatedAt": "2026-12-09T08:35:00.000Z",
   "companies": [
     {
       "id": "c-deepseek",
@@ -92,5 +92,17 @@
       "enabled": true,
       "builtIn": true
     }
+  ],
+  "paperBlocklist": [
+    "马尔可夫决策",
+    "马尔可夫",
+    "MDP",
+    "Markov",
+    "Markov Decision Process",
+    "survey",
+    "comprehensive review",
+    "literature review",
+    "position paper",
+    "bibliometric"
   ]
 }
