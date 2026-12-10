@@ -25,16 +25,18 @@ jobs:
       - name: Install official Gemini SDK
         run: pip install --quiet google-genai
       - name: Detect sources.json change and build daily brief
+        id: build_brief
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qx 'sources.json'; then
             export SOURCES_CHANGED=1
+            echo "sources_changed=true" >> "$GITHUB_OUTPUT"
           fi
           python3 scripts/generate.py
       - name: Commit updated latest.json when regenerated
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, 'sources.json')
+        if: github.event_name != 'push' || steps.build_brief.outputs.sources_changed == 'true'
         run: |
           if ! git diff --quiet latest.json; then
             git config user.name "github-actions[bot]"

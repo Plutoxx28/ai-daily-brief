@@ -77,6 +77,80 @@ def norm_url(url: str) -> str:
     return (url or "").strip().rstrip("/")
 
 
+def canonical_article_key(url: str) -> str:
+    """Normalize article URLs for cross-day dedup (strips query/fragment, unifies twitter/x and claude.com aliases)."""
+    u = norm_url(url)
+    if not u:
+        return ""
+    sp = urlsplit(u)
+    host = (sp.netloc or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if host in ("twitter.com", "mobile.twitter.com", "mobile.x.com"):
+        host = "x.com"
+    path = (sp.path or "").rstrip("/")
+    # Unify Anthropic/Claude blog alias routes (/blog/<slug> <-> /resources/articles/<slug>)
+    if host == "claude.com":
+        m = re.match(r"^/(?:blog|resources/articles)/([^/]+)$", path, re.I)
+        if m:
+            path = f"/article/{m.group(1).lower()}"
+    return f"{host}{path.lower()}"
+
+
+def extract_publish_date_from_html(page_html: str):
+    """Extract a real publication date (date object) from an article page's JSON-LD, meta tags, <time>, or English date."""
+    if not page_html:
+        return None
+    head_chunk = page_html[:220000]
+    # 1. JSON-LD datePublished (used by developers.googleblog.com and most modern blogs)
+    for m in re.finditer(r'"datePublished"\s*:\s*"([^"]{8,40})"', head_chunk, re.I):
+        raw_d = m.group(1).strip()
+        dt = parse_dt(raw_d)
+        if dt:
+            return dt.astimezone(ZONE).date()
+        try:
+            return datetime.fromisoformat(raw_d[:10]).date()
+        except ValueError:
+            continue
+    # 2. OpenGraph / article:published_time / publish-date meta tags
+    for meta_m in re.finditer(r"<meta\b[^>]*>", head_chunk, re.I):
+        tag = meta_m.group(0)
+        if not re.search(r'\b(?:property|name)\s*=\s*["\'](?:article:published_time|og:published_time|publish[_-]?date|date|dc\.date(?:\.issued)?)["\']', tag, re.I):
+            continue
+        cm = re.search(r'\bcontent\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+        if not cm:
+            continue
+        raw_d = cm.group(1).strip()
+        dt = parse_dt(raw_d)
+        if dt:
+            return dt.astimezone(ZONE).date()
+        try:
+            return datetime.fromisoformat(raw_d[:10]).date()
+        except ValueError:
+            continue
+    # 3. <time datetime="...">
+    for tm in re.finditer(r'<time\b[^>]*\bdatetime\s*=\s*["\']([^"\']+)["\']', head_chunk[:80000], re.I):
+        raw_d = tm.group(1).strip()
+        dt = parse_dt(raw_d)
+        if dt:
+            return dt.astimezone(ZONE).date()
+        try:
+            return datetime.fromisoformat(raw_d[:10]).date()
+        except ValueError:
+            continue
+    # 4. Visible English month date near top of article (e.g. DEC. 9, 2026)
+    return parse_en_month_date(plain(head_chunk[:40000]))
+
+
+def fetch_article_date_and_og(url: str) -> tuple:
+    """Fetch an article page to obtain its real publish date and og:image when RSS omits item pubDate."""
+    try:
+        page_html = fetch_bytes(url, timeout=12).decode("utf-8", errors="ignore")
+        return extract_publish_date_from_html(page_html), extract_og_image_from_html(page_html, url)
+    except Exception:
+        return None, ""
+
+
 def fetch_bytes(url: str, timeout: int = 25) -> bytes:
     return subprocess.check_output(
         [
@@ -312,7 +386,7 @@ def parse_dt(stamp: str):
             return None
 
 
-def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
+def read_feed(category: str, source: str, url: str, today, paper_keywords=None, skip_keys=None):
     raw = fetch_bytes(url)
     root = ET.fromstring(raw)
     for node in root.iter():
@@ -320,7 +394,9 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
     entries = root.findall(".//item") + root.findall(".//entry")
     if not entries:
         raise ValueError("empty feed")
+    skip_set = skip_keys or set()
     items = []
+    undated_probes = 0
     for entry in entries:
         title = plain(entry.findtext("title") or "")
         summary = plain(entry.findtext("description") or entry.findtext("summary") or "")
@@ -353,15 +429,23 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
             or entry.findtext("published")
             or entry.findtext("updated")
             or entry.findtext("date")
-            or root.findtext(".//lastBuildDate")
             or ""
         )
+        page_og = ""
         dt = parse_dt(stamp)
-        if not dt:
-            continue
-        date = dt.astimezone(ZONE).date()
+        if dt:
+            date = dt.astimezone(ZONE).date()
+        else:
+            # Never fall back to channel <lastBuildDate>, which falsely stamps old posts as today.
+            if category == "papers" or canonical_article_key(link) in skip_set or undated_probes >= 10:
+                continue
+            undated_probes += 1
+            date, page_og = fetch_article_date_and_og(link)
+            if not date:
+                continue
         age = (today - date).days
-        if not -1 <= age <= 7:
+        max_age = 7 if category == "papers" else 2
+        if not -1 <= age <= max_age:
             continue
         img_url = ""
         for media_tag in ("content", "thumbnail", "enclosure"):
@@ -375,6 +459,8 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
                     break
             if img_url:
                 break
+        if not img_url and page_og:
+            img_url = page_og
         row = dict(
             category=category,
             source=source,
@@ -390,7 +476,7 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None):
     return items
 
 
-def try_custom_blog_feed(category: str, name: str, raw_url: str, today):
+def try_custom_blog_feed(category: str, name: str, raw_url: str, today, skip_keys=None):
     base = (raw_url or "").strip().rstrip("/")
     if not base.startswith("http"):
         return []
@@ -399,7 +485,7 @@ def try_custom_blog_feed(category: str, name: str, raw_url: str, today):
         candidates.extend([f"{base}/rss.xml", f"{base}/feed.xml", f"{base}/feed", f"{base}/atom.xml"])
     for feed_url in candidates:
         try:
-            rows = read_feed(category, name, feed_url, today)
+            rows = read_feed(category, name, feed_url, today, skip_keys=skip_keys)
             if rows:
                 return rows
         except Exception:
@@ -430,7 +516,7 @@ def read_anthropic_sitemap(today, want_company: bool, want_blog: bool):
             continue
         date = dt.astimezone(ZONE).date()
         age = (today - date).days
-        if not -1 <= age <= 4:
+        if not -1 <= age <= 2:
             continue
         candidates.append((max(0, age), (today if age < 0 else date).isoformat(), loc))
 
@@ -488,7 +574,7 @@ CLAUDE_ENG_HINT_RE = re.compile(
 
 def parse_en_month_date(text: str):
     m = re.search(
-        r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),\s+(20\d{2})\b",
+        r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2}),\s+(20\d{2})\b",
         text or "",
         re.I,
     )
@@ -515,7 +601,7 @@ def parse_claude_blog_listing(page_html: str, today) -> list:
         if not d:
             continue
         age = (today - d).days
-        if not -1 <= age <= 3:
+        if not -1 <= age <= 2:
             continue
         seen.add(full_url)
         found.append((max(0, age), (today if age < 0 else d).isoformat(), full_url, card_txt[:220]))
@@ -594,7 +680,7 @@ def parse_meta_research_sitemap_xml(raw_xml: bytes, today) -> list:
         else:
             d = dt.astimezone(ZONE).date()
         age = (today - d).days
-        if not -1 <= age <= 4:
+        if not -1 <= age <= 2:
             continue
         candidates.append((max(0, age), (today if age < 0 else d).isoformat(), loc))
     candidates.sort(key=lambda x: x[0])
@@ -1391,7 +1477,7 @@ def parse_x_rss_xml(raw_xml: bytes, source_name: str, today) -> list:
         if dt:
             date = dt.astimezone(ZONE).date()
             age = (today - date).days
-            if age > 7:
+            if age > 2:
                 continue
             date_str = (today if age < 0 else date).isoformat()
             age = max(0, age)
@@ -1503,7 +1589,7 @@ def fetch_x_candidates_with_gemini(today, enabled_x: list) -> list:
                 try:
                     dt_d = datetime.fromisoformat(date_str[:10]).date()
                     age = (today - dt_d).days
-                    if age > 7:
+                    if age > 2:
                         continue
                     date_str = (today if age < 0 else dt_d).isoformat()
                 except ValueError:
@@ -1596,7 +1682,7 @@ def fetch_company_search_candidates_with_gemini(today, search_companies: list) -
                 try:
                     dt_d = datetime.fromisoformat(date_str[:10]).date()
                     age = (today - dt_d).days
-                    if age > 3:
+                    if age > 1:
                         continue
                     date_str = (today if age < 0 else dt_d).isoformat()
                 except ValueError:
@@ -1635,6 +1721,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
     unmatched_companies = enabled_summary.get("search_companies", [])
     unmatched_x = enabled_summary.get("enabled_x", [])
     paper_blocklist = enabled_summary.get("paper_blocklist", DEFAULT_PAPER_BLOCKLIST)
+    prior_published_keys = set(enabled_summary.get("prior_published_keys") or [])
 
     prompt = f"""你是「AI 资讯早报」资深主编，读者是一位深度关注前沿模型、产品形态与落地实践的 AI 产品经理。
 今天日期是 {today_str}。请根据下方用户启用的订阅源清单与官方一手候选池整理今日中文早报 JSON。
@@ -1648,15 +1735,17 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
 严格遵循以下 4 板块规则：
 1. 公司新鲜事（category="companies"）：
    - source 必须严格使用上方已启用公司列表中的原名。
+   - **严格时效**：只收录发布日期为今天或昨天（近 48 小时内）的最新官方动态，严禁收录 2 天前及更早的旧闻；若某公司近两天无新公告则不输出。
    - 每家公司最多整合为 1 条完整动态！如果同一家公司有多篇相关官方文章，合并进同一条 summary，并在 links 数组中附上对应的多个官方链接（每个链接配简短中文 label，不超过 16 字）。
-   - 忽略纯客户营销软文；若安装了搜索工具，也可核查未提供 RSS 的已启用公司（{", ".join(unmatched_companies) or "无"}）近 24 小时内是否有官方网站一手重磅公告（严禁引用第三方聚合站）。
+   - 忽略纯客户营销软文；若安装了搜索工具，也可核查未提供 RSS 的已启用公司（{", ".join(unmatched_companies) or "无"}）近 24~48 小时内是否有官方网站一手重磅公告（严禁引用第三方聚合站）。
 2. 工程博客进展（category="blogs"）：
    - source 必须严格属于上方已启用的工程博客团队列表。
+   - **严格时效**：只收录发布日期为今天或昨天（近 48 小时内）的新工程技术文章，严禁收录 2 天前及更早的旧博客（宁缺毋滥，无新文则不输出）。
    - 每个有实质技术更新的团队最多整理为 1 条精华（同日多篇重要文章可合并为 1 条并附多个 links），过滤琐碎小改动。
 3. X 最新动态（category="x"）：
    - source 必须严格使用上方已启用 X 博主列表中的原名（带 `@`，如 `@GoogleCloudTech`、`@karpathy`）。
-   - 优先整合下方候选池中已抓到的 `category="x"` 原帖；若启用了搜索工具，也可定向核查已启用 X 博主近 48~72 小时（最多 7 天内）确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
-   - 每位有实质技术/产品价值的 X 博主最多整合为 1 条动态（多帖合并进同一条 summary 并附多个 links）；严禁猜测或编造任何链接，无确凿原帖则不输出。
+   - **严格时效**：只收录近 48 小时内最新发布的原帖，严禁收录超过 2 天的旧帖；优先整合下方候选池中已抓到的 `category="x"` 原帖，若启用搜索工具也只收录近 48 小时确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
+   - 每位有实质技术/产品价值的 X 博主最多整合为 1 条动态（多帖合并进同一条 summary 并附多个 links）；严禁猜测或编造任何链接，无新帖则不输出。
 4. 论文精选（category="papers"）：
    - 若论文方向已启用，像严格的顶会审稿人一样挑选近 7 天内与「评测 / Benchmark / 验证」最相关、含金量最高的论文，最多 3 篇（Top 1~3；若高质量评测论文不足 3 篇，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
    - 严禁收录任何命中用户屏蔽词的论文（当前屏蔽词：{", ".join(paper_blocklist) or "无"}）。
@@ -1770,6 +1859,9 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                             u = allowed_url_map[nu]
                         elif nu in allowed_url_map:
                             u = allowed_url_map[nu]
+                        # Drop links already published in prior days' briefs across companies / blogs / x
+                        if cat != "papers" and canonical_article_key(u) in prior_published_keys:
+                            continue
                         valid_links.append({"label": str(lk.get("label") or "阅读原文")[:24], "url": u})
                     if not valid_links or not raw_item.get("title") or not raw_item.get("summary"):
                         continue
@@ -1783,18 +1875,20 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                             if first_handle in x_source_map:
                                 src_name = x_source_map[first_handle]
                     item_date_str = raw_item.get("date") or today_str
+                    # Enforce strict recency cutoffs across ALL categories (companies/blogs <= 1d, x <= 2d, papers <= 7d)
+                    max_days_allowed = 7 if cat == "papers" else (2 if cat == "x" else 1)
+                    try:
+                        item_dt = datetime.fromisoformat(item_date_str[:10]).date()
+                        if (today_date - item_dt).days > max_days_allowed:
+                            continue
+                    except ValueError:
+                        pass
                     if cat == "papers":
                         if papers_count >= 3:
                             continue
                         paper_text_check = f"{raw_item.get('title', '')} {raw_item.get('summary', '')} {raw_item.get('takeaway', '')}"
                         if matches_paper_blocklist(paper_text_check, paper_blocklist):
                             continue
-                        try:
-                            item_dt = datetime.fromisoformat(item_date_str).date()
-                            if (today_date - item_dt).days > 7:
-                                continue
-                        except ValueError:
-                            pass
                         papers_count += 1
                     item_id = hashlib.sha256(
                         (cat + "|" + src_name + "|" + norm_url(valid_links[0]["url"])).encode()
@@ -1953,6 +2047,19 @@ def main():
             return
         raise RuntimeError("GEMINI_API_KEY is not set and no existing latest.json found.")
 
+    # Build cross-day deduplication set of all non-paper URLs already published in prior days' briefs.
+    prior_published_keys = set()
+    for old_it in existing_items:
+        if old_it.get("category") not in ("companies", "blogs", "x"):
+            continue
+        # On same-day manual re-runs, keep today's latest bucket eligible while still blocking prior days' recent items.
+        if existing_date == today_str and old_it.get("bucket") == "latest":
+            continue
+        for lk in old_it.get("links") or []:
+            ck = canonical_article_key(lk.get("url", ""))
+            if ck:
+                prior_published_keys.add(ck)
+
     raw_candidates, failed, search_companies = [], [], []
     seen_urls = set()
 
@@ -1970,7 +2077,7 @@ def main():
             search_companies.append(comp)
         for url in feed_urls:
             try:
-                for r in read_feed("companies", comp, url, today):
+                for r in read_feed("companies", comp, url, today, skip_keys=prior_published_keys):
                     k = ("companies", r["url"])
                     if k not in seen_urls:
                         seen_urls.add(k)
@@ -1987,7 +2094,7 @@ def main():
         if feed_urls:
             for url in feed_urls:
                 try:
-                    for r in read_feed("blogs", bname, url, today):
+                    for r in read_feed("blogs", bname, url, today, skip_keys=prior_published_keys):
                         k = ("blogs", r["url"])
                         if k not in seen_urls:
                             seen_urls.add(k)
@@ -1995,7 +2102,7 @@ def main():
                 except Exception as exc:
                     print(f"{bname} ({url}) failed: {exc}", flush=True)
         elif blog.get("url"):
-            rows = try_custom_blog_feed("blogs", bname, blog["url"], today)
+            rows = try_custom_blog_feed("blogs", bname, blog["url"], today, skip_keys=prior_published_keys)
             for r in rows:
                 k = ("blogs", r["url"])
                 if k not in seen_urls:
@@ -2125,29 +2232,24 @@ def main():
         except Exception as exc:
             print(f"X candidates fetch failed: {exc}", flush=True)
 
-    prior_news_urls = set()
-    for old_it in existing_items:
-        if old_it.get("category") in ("companies", "blogs"):
-            if existing_date == today_str and old_it.get("bucket") == "latest":
-                continue
-            for lk in old_it.get("links") or []:
-                if lk.get("url"):
-                    prior_news_urls.add(norm_url(lk["url"]))
-
-    fresh_pool = (
-        [
-            c
-            for c in raw_candidates
-            if c["category"] in ("companies", "blogs")
-            and (c["age"] <= 1 or (c["age"] == 2 and norm_url(c.get("url", "")) not in prior_news_urls))
-        ][:32]
-        + x_candidates
-        + ranked_papers
-    )
+    fresh_news = [
+        c
+        for c in raw_candidates
+        if c["category"] in ("companies", "blogs")
+        and c["age"] <= 1
+        and canonical_article_key(c.get("url", "")) not in prior_published_keys
+    ][:32]
+    fresh_x = [
+        c
+        for c in x_candidates
+        if c["age"] <= 2 and canonical_article_key(c.get("url", "")) not in prior_published_keys
+    ]
+    fresh_pool = fresh_news + fresh_x + ranked_papers
     print(
-        f"Collected {len(raw_candidates)} news candidates + {len(x_candidates)} X candidates + {len(raw_paper_candidates)} raw papers -> "
+        f"Collected {len(raw_candidates)} news candidates ({len(fresh_news)} fresh/unseen) + "
+        f"{len(x_candidates)} X candidates ({len(fresh_x)} fresh/unseen) + {len(raw_paper_candidates)} raw papers -> "
         f"{len(fresh_pool)} in fresh_pool ({len(ranked_papers)} ranked eval papers, "
-        f"search_companies={search_companies}, enabled_x={enabled_x}, search_x={search_x_handles})",
+        f"prior_published_keys={len(prior_published_keys)}, search_companies={search_companies}, enabled_x={enabled_x}, search_x={search_x_handles})",
         flush=True,
     )
 
@@ -2164,6 +2266,7 @@ def main():
         "papers": enabled_papers,
         "paper_blocklist": paper_blocklist,
         "search_companies": search_companies,
+        "prior_published_keys": sorted(prior_published_keys),
     }
 
     try:
@@ -2177,11 +2280,11 @@ def main():
             return
         raise
 
-    new_urls = {norm_url(lk["url"]) for item in today_curated for lk in item.get("links", [])}
+    new_keys = {canonical_article_key(lk["url"]) for item in today_curated for lk in item.get("links", []) if lk.get("url")}
     merged = list(today_curated)
     for old_item in existing_items:
-        old_urls = {norm_url(lk["url"]) for lk in old_item.get("links", [])}
-        if old_urls & new_urls:
+        old_keys = {canonical_article_key(lk["url"]) for lk in old_item.get("links", []) if lk.get("url")}
+        if old_keys & new_keys:
             continue
         if old_item.get("bucket") == "latest":
             old_item = dict(old_item, bucket="recent")
