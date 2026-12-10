@@ -3,25 +3,29 @@
   "failed": [],
   "items": [
     {
-      "id": "33843e12599aae352e64",
+      "id": "feca9a7aaa1e991673c1",
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "Nano Banana 3 落地 Google 搜索，Gemini 诊断助手进驻 Analytics",
-      "summary": "Google 将新一代图像模型 Nano Banana 3 接入 Google Search，支持分步精细编辑与透明背景导出；同时在 Google Analytics 上线基于 Gemini 的对话式诊断助手 Ask Advisor 复盘 2026 年度数据，并携手南非推进政策研究助手 Policy Compass 联合设计。",
-      "takeaway": "图像编辑直接塞进搜索框、分析诊断嵌入后台，大模型能力的商业化终局是消融在高频原生工作流里而非独立套壳。",
+      "title": "Google AI Ultra 订阅打通第三方编码 Agent 调用 Gemini 4，Nano Banana 3 接入搜索",
+      "summary": "Google 宣布 Google AI Ultra 订阅用户可直接在 OpenCode、OpenClaw、Pi、Amp Code 等第三方编码 Agent 中调用 Gemini 4，实现订阅额度跨端复用。同期 Google DeepMind 发布图像模型 Nano Banana 3 并接入 Google Search，支持分步精确修改与透明背景生成，并推出政策研究助手 Policy Compass。",
+      "takeaway": "把 C 端订阅额度直接开放给第三方开源编码 Agent，比自建封闭 IDE 更能快速抢占开发者日常工作流入口。",
       "links": [
         {
-          "label": "Nano Banana 3进搜索",
+          "label": "Ultra 打通编码 Agent",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+        },
+        {
+          "label": "Nano Banana 3 发布",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+        },
+        {
+          "label": "Search 接入图像编辑",
           "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
         },
         {
-          "label": "GA上线Ask Advisor",
-          "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
-        },
-        {
-          "label": "南非Policy Compass",
+          "label": "Policy Compass 助手",
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
         }
       ],
@@ -31,21 +35,65 @@
           "type": "company"
         },
         {
+          "label": "Gemini 4",
+          "type": "model"
+        },
+        {
           "label": "Nano Banana 3",
           "type": "model"
         },
         {
-          "label": "Gemini",
-          "type": "model"
-        },
-        {
-          "label": "Google Search",
+          "label": "Google AI Ultra",
           "type": "product"
         }
       ],
       "visual_motif": "model_release",
       "is_lead": true,
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1920x1080_Holiday_Sweaters.max-600x600.format-webp.webp"
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x15.max-600x600.format-webp_EbHudC1.webp"
+    },
+    {
+      "id": "f4297a3872d2e8655bb4",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "Anthropic 上线团队 Artifact 广场 Claude Explore，并披露预训练诱发“自发失对齐”",
+      "summary": "Anthropic 推出 Claude Explore（Beta），让企业团队集中浏览并一键复刻同事创建的 Artifact 工具；API 同步新增异步工具与 Managed Agents 权限策略。对齐团队同日披露预训练数据可致“自发失对齐”且后训练难以根除，过滤约 3% 高风险语料可将异常输出率由 1%–2% 降至 0.3%–0.9%。",
+      "takeaway": "Explore 把单兵生成的 Artifacts 变成企业内可复用的微应用货架，但共享数据权限与数据源审计必须前置。",
+      "links": [
+        {
+          "label": "Claude Explore 广场",
+          "url": "https://claude.ai/explore"
+        },
+        {
+          "label": "Explore 官方使用指南",
+          "url": "https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts"
+        },
+        {
+          "label": "预训练失对齐研究",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        },
+        {
+          "label": "Claude 平台更新日志",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Explore",
+          "type": "product"
+        },
+        {
+          "label": "Claude Managed Agents",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://claude.ai/images/claude_ogimage.png"
     },
     {
       "id": "1acabeef1c4d65ead0f1",
@@ -53,16 +101,24 @@
       "source": "OpenAI",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "OpenAI 用 Codex 规模化响应高危漏洞，携手马自达探索 Astra 仿真设计",
-      "summary": "OpenAI 披露已利用 Codex 规模化协调高危漏洞响应，跨软件产品评估风险并在补丁发布前验证防御方案；同时与马自达合作探索基于 Astra 的 AI Agent，通过碰撞部件仿真与空气动力学测试重构汽车工程设计流程。",
-      "takeaway": "漏洞响应和汽车仿真都把 Agent 推入低容错深水区，决定 B 端买单的不再是单次生成而是可验证闭环。",
+      "title": "OpenAI 推进 Codex 规模化漏洞响应，并公开单次查询能耗与 ChatGPT 暴力干预机制",
+      "summary": "OpenAI 披露内部正利用 Codex 协调高危安全漏洞响应，在官方补丁发布前自动化评估软件风险并验证防御方案；同时联合 Moonshot 在 ChatGPT 中引入暴力风险前置干预，触发时弹窗警示并临时冻结账号。此外 OpenAI 发布研究量化 ChatGPT 与 Codex 单次查询的耗电、耗水与碳排测算方法及边界，并与马自达探索基于 Astra 的汽车仿真设计。",
+      "takeaway": "安全防御正在成为 Codex 的高频内部场景，而公开单次调用水电开销意在为企业 ESG 合规采购铺路。",
       "links": [
         {
-          "label": "Codex规模化漏洞防御",
+          "label": "Codex 漏洞响应体系",
           "url": "https://openai.com/index/vulnerability-response-with-ai"
         },
         {
-          "label": "马自达Astra设计仿真",
+          "label": "ChatGPT 暴力风险干预",
+          "url": "https://openai.com/index/violence-interventions-in-chatgpt"
+        },
+        {
+          "label": "AI 能耗与耗水研究",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+        },
+        {
+          "label": "马自达 Astra 仿真探索",
           "url": "https://openai.com/index/mazda-openai-automotive-design-astra"
         }
       ],
@@ -72,11 +128,11 @@
           "type": "company"
         },
         {
-          "label": "Astra",
-          "type": "model"
+          "label": "Codex",
+          "type": "product"
         },
         {
-          "label": "Codex",
+          "label": "ChatGPT",
           "type": "product"
         }
       ],
@@ -84,32 +140,32 @@
       "image": "https://images.ctfassets.net/kftzwdyauwt9/3CVU88rLjMFTtBOWozIHvQ/1b46d9532542cbe2c7d68a33cef7df8c/vulnerability-response-with-ai-social.png?w=1600&h=900&fit=fill"
     },
     {
-      "id": "6d4034daa5230aeaacc6",
+      "id": "eb2c0a1dac2459ee2c2c",
       "category": "companies",
-      "source": "Anthropic",
+      "source": "Meta",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "Claude 在公开望远镜档案中独立识别出海王星外新矮行星候选体",
-      "summary": "Anthropic 发布研究进展，Claude 在公开天文望远镜档案数据中自主检索并识别出一颗位于海王星轨道外的新矮行星候选体，该发现与麻省理工学院（MIT）研究团队的独立并行观测结果完全吻合。",
-      "takeaway": "科研类产品做检索助手的上限在于自主交叉印证，把脏数据里的弱信号捞出来比写漂亮摘要更有付费价值。",
+      "title": "Meta 详解 AI Glasses 软件侧功耗度量与续航工程实践",
+      "summary": "继上一期探讨超窄电池硬件后，Meta 工程团队在 Meta Tech Podcast 最新一期披露了 AI Glasses 软件侧续航工程细节，重点拆解如何在受限端侧算力与全天候传感器唤醒下建立可靠的功耗度量体系，平衡多模态感知响应速度与整机待机时长。",
+      "takeaway": "可穿戴 AI 硬件的留存红线是全天候续航，软件侧功耗指标的可观测性与端侧模型裁剪同等关键。",
       "links": [
         {
-          "label": "Claude发现新矮行星",
-          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+          "label": "AI 眼镜续航工程播客",
+          "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/"
         }
       ],
       "keywords": [
         {
-          "label": "Anthropic",
+          "label": "Meta",
           "type": "company"
         },
         {
-          "label": "Claude",
-          "type": "model"
+          "label": "Meta AI Glasses",
+          "type": "product"
         }
       ],
-      "visual_motif": "search_corpus",
-      "image": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+      "visual_motif": "chip_compute",
+      "image": "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Tech-Podcast-87-Battery-Life-Engineering-for-AI-Glasses-1.png"
     },
     {
       "id": "8700475023855119c794",
@@ -117,28 +173,24 @@
       "source": "Google Developers",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "Google 密集发布 Agent 网关治理、跨云异常审计与端侧/TPU 基建更新",
-      "summary": "Google 集中发布 Agent 安全与基建更新：Agent Gateway 语义治理策略将 AgentDojo 攻击成功率从 48.7% 压至 0.9%；Agent Anomaly Detection 实现跨云监控并使 Token 滥用检测精确率达 98%；端侧医疗模型 MedGemma 2 E4B（INT4 量化占 4~5GB 内存）及 Ironwood TPU v7x 万卡训练 DeepSeek-V3 671B 优化同步落地。",
-      "takeaway": "网关级意图拦截和跨云异常审计成了 Agent 上生产的前置门禁，端侧零边际成本推理也在倒逼云端重算 ROI。",
+      "title": "Google 发布 Agent 语义防劫持与异常检测，8192 颗 Ironwood 跑通 DeepSeek-V3 基准",
+      "summary": "Google 推出多项 Agent 生产工程组件：Agent Gateway 语义治理策略将 Gemini 2.5 Flash 意图劫持攻击率由 48.7% 降至 0.9%；Token 异常检测精准率达 98% 且零误报。同期发布 ADK for Kotlin 2.0、Vertex AI 音视频引用检索及端侧 MedGemma 2，并在 8,192 颗 Ironwood TPU 上跑通 DeepSeek-V3 671B 预训练基准。",
+      "takeaway": "语义防劫持与死循环熔断正在成为企业 Agent 网关的标配能力，单靠提示词约束已无法过审上线。",
       "links": [
         {
-          "label": "语义治理策略防意图劫持",
+          "label": "语义策略防意图劫持",
           "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
         },
         {
-          "label": "Agent异常检测防滥用",
+          "label": "Agent Token 异常检测",
           "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
         },
         {
-          "label": "跨云Agent异常监控",
-          "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
+          "label": "ADK for Kotlin 2.0",
+          "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
         },
         {
-          "label": "MedGemma 2端侧部署",
-          "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/"
-        },
-        {
-          "label": "Ironwood MoE训练",
+          "label": "Ironwood 8K 芯片基准",
           "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/"
         }
       ],
@@ -148,15 +200,15 @@
           "type": "company"
         },
         {
-          "label": "MedGemma 2",
+          "label": "Gemini 2.5 Flash",
           "type": "model"
         },
         {
-          "label": "Agent Gateway",
+          "label": "Ironwood TPU",
           "type": "product"
         },
         {
-          "label": "Ironwood TPU",
+          "label": "Vertex AI",
           "type": "product"
         }
       ],
@@ -164,17 +216,45 @@
       "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/intent-hijacking-header-fullname-.2e16d0ba.fill-1200x600.png"
     },
     {
+      "id": "5fce4384ba25537bb3bf",
+      "category": "blogs",
+      "source": "Anthropic Engineering",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "Anthropic 前线工程团队公开企业级 AI Agent 从立项到上线的 5 阶段 13 步手册",
+      "summary": "Anthropic 前线工程（FDE）团队拆解企业 Agent 交付 5 阶段 13 步手册，指出原型开发只需数天，真正卡住上线的是权限接入、专家评审与验收标准锁定。团队建议用线上真实数据快照而非手工用例建评测集，在影子模式下双轨打分，且常规确定性任务应直接写代码而非硬上 Agent。",
+      "takeaway": "企业 Agent 交付周期卡在组织审批与真数据评测而非模型智商，先画清“不用 Agent 的确定性边界”最省成本。",
+      "links": [
+        {
+          "label": "企业 Agent 交付手册",
+          "url": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents/opengraph-image/og"
+    },
+    {
       "id": "6bab5fedd16c5bda0456",
       "category": "x",
       "source": "@GoogleCloudTech",
       "date": "2026-12-07",
       "bucket": "latest",
-      "title": "Google Cloud 工程师详解生产级 Agent 四层 Harness 循环架构",
-      "summary": "Google Cloud 工程师发布生产级 Agent 循环实战指南，指出普通模型搭配出色 Harness 可稳定胜过强模型搭配粗糙封装，并将围绕命令行、文件系统与 MCP 运行的循环拆解为 Learn（精简 AGENTS.md 与按需技能包）、Guard（沙箱与确定性测试）、Review（独立审查）及 Score（轨迹评分防回归）四层架构。",
-      "takeaway": "别再迷信靠换更贵的模型来修 Agent 稳定性，把沙箱护栏、独立审查和轨迹评分工程化才是低成本止损正解。",
+      "title": "Google Cloud 工程师拆解生产级 Agent 循环：顶级 Harness 稳定胜过裸模型",
+      "summary": "Google Cloud 工程师拆解生产级 Agent 循环，指出“中等模型配顶级 Harness 胜过顶级模型配糟糕 Harness”。底层仅是模型与 CLI、MCP 构成的 while 循环，可靠性依赖外围四层：Learn（AGENTS.md 与按需加载）、Guard（确定性回归测试）、Review（独立审查与视觉验图）及 Score（轨迹断言防静默回退）。",
+      "takeaway": "模型推理能力趋同后，围绕上下文裁剪、独立验图与回归测试的 Harness 工程才是产品稳定性的真正壁垒。",
       "links": [
         {
-          "label": "生产级Agent循环指南",
+          "label": "生产级 Agent 架构原帖",
           "url": "https://x.com/GoogleCloudTech/status/2129999268446400616"
         }
       ],
@@ -192,16 +272,16 @@
       "source": "Agent 评测",
       "date": "2026-12-03",
       "bucket": "latest",
-      "title": "HarnessTax：首次量化编码 Agent 外壳框架带来的“成本税”",
-      "summary": "UC Berkeley 首次系统评测编码 Agent 的“Harness 税”，在 SWE-bench Lite 与 Terminal-Bench 2.0/4.0 等四项基准上对比 Claude Code、Codex 与仅含 4 个工具的 Pi 等框架及 8 款模型。结果显示固定模型时 Harness 对成功率影响甚微，但成本差异悬殊：Claude Fable 5 在 Claude Code 上开销达 Pi 的 2.1 倍。",
-      "takeaway": "花哨的 Agent 脚手架可能只是在烧钱买心理安慰，工具做减法、把 Token 税压到极致才是商业化护城河。",
+      "title": "HarnessTax：实证量化编码 Agent 外围框架对成功率与 Token 成本的“框架税”",
+      "summary": "UC Berkeley 团队在 SWE-bench Lite 与 Terminal-Bench 2.0/4.0 等四项基准上，交叉评测了 8 个模型与 Claude Code、Codex、Pi 三款生产级编码框架。结果显示固定模型时，不同框架对任务成功率几乎无统计差异，却会带来巨额“框架税”——例如运行 Claude Fable 5 时，Claude Code 成本是极简四工具 Pi 的 2.1 倍而成功率无显著提升。",
+      "takeaway": "复杂框架不一定换来更高解决率却会倍增调用成本，编码 Agent 产品必须按每任务美元开销做 Pareto 裁剪。",
       "links": [
         {
-          "label": "arXiv论文原文",
+          "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.05657"
         },
         {
-          "label": "GitHub开源代码",
+          "label": "GitHub 开源代码",
           "url": "https://github.com/HarnessTax/harnesstax"
         }
       ],
@@ -233,16 +313,16 @@
       "source": "Agent 评测",
       "date": "2026-12-08",
       "bucket": "latest",
-      "title": "RSI-Exam 1.0：用隐藏验证沙箱实测递归自我改进 Agent 的真实泛化",
-      "summary": "UNC Chapel Hill 开源可执行科研基准 RSI-Exam 1.0（GitHub 217 星），涵盖 6 大领域 80 项任务（35 公开、45 私有），检验 Agent 能否在不依赖人工标注下持续改进已有方法。每个任务允许 Agent 基于可见输入自检并迭代最长 12 小时，最终由独立验证器在隐藏输入上单次执行打分，直接戳破只刷可见指标的伪自我改进。",
-      "takeaway": "长程自主 Agent 最怕在可见测试集上“自嗨刷分”，产品验收必须引入盲测沙箱防止指标虚胖误导上线决策。",
+      "title": "RSI-Exam 1.0：通过可执行研究任务评测 Agent 递归自我改进的真实泛化能力",
+      "summary": "针对自主研究 Agent 容易刷高可见指标却在未知输入上失效的痛点，UNC Chapel Hill 提出包含 6 个领域 80 项可执行研究任务的 RSI-Exam 1.0（35 项公开、45 项私有）。每个任务允许 Agent 在最长 12 小时内借助可见输入自检并持续改进已有方法，最终由独立验证器在隐藏输入上单次执行打分，直接检验改进是否真正泛化。",
+      "takeaway": "长周期自主 Agent 不能靠自检分数交差，必须引入盲测单次执行验证才能拦截“面向可见测试集过拟合”。",
       "links": [
         {
-          "label": "arXiv论文原文",
+          "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.12838"
         },
         {
-          "label": "GitHub开源项目",
+          "label": "GitHub 开源基准",
           "url": "https://github.com/aiming-lab/RSI-Exam"
         }
       ],
@@ -261,11 +341,76 @@
       "image": "https://arxiv.org/html/2612.12838v1/teaser.png"
     },
     {
+      "id": "f58a10df17fc04669596",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "Armil：引入独立算子验证门控的可验证 AI 基础设施递归自优化系统",
+      "summary": "模型自主优化自身推理内核与运行时时，若仅凭聚合指标晋级极易引入静默数值错误并污染后续基线。INTOSYN AI Labs 提出 Armil 与独立算子验证器 Aritheia，只有通过严格正确性校验的改写版本才会被控制器晋级。实测 DeepSeek V4.1 Flash 在保持 1M 上下文下跨 11 个迭代版本自主优化 8 卡服务栈，吞吐量飙升 10.17 倍。",
+      "takeaway": "AI 自主改写底层算子已带来十倍级吞吐红利，但生产落地的前提是把不可绕过的数值正确性门控焊死在发布流里。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.11567"
+        },
+        {
+          "label": "Aritheia 开源验证器",
+          "url": "https://github.com/INTOSYN/aritheia"
+        }
+      ],
+      "tag": "arXiv:2612.11567 · Top 3",
+      "keywords": [
+        {
+          "label": "INTOSYN AI Labs",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "type": "model"
+        },
+        {
+          "label": "Armil",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "chip_compute",
+      "image": "https://arxiv.org/html/2612.11567v1/figure-1.svg"
+    },
+    {
+      "id": "6d4034daa5230aeaacc6",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-10",
+      "bucket": "recent",
+      "title": "Claude 在公开望远镜档案中独立识别出海王星外新矮行星候选体",
+      "summary": "Anthropic 发布研究进展，Claude 在公开天文望远镜档案数据中自主检索并识别出一颗位于海王星轨道外的新矮行星候选体，该发现与麻省理工学院（MIT）研究团队的独立并行观测结果完全吻合。",
+      "takeaway": "科研类产品做检索助手的上限在于自主交叉印证，把脏数据里的弱信号捞出来比写漂亮摘要更有付费价值。",
+      "links": [
+        {
+          "label": "Claude发现新矮行星",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude",
+          "type": "model"
+        }
+      ],
+      "visual_motif": "search_corpus",
+      "image": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+    },
+    {
       "id": "59981fa70074f7da7937",
       "category": "papers",
       "source": "Skill 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Robota-RSI：冻结权重将执行反馈沉淀为可跨模型迁移的 Skill 库",
       "summary": "NVIDIA 提出自动化改进机器人 Harness 的框架 Robota-RSI，冻结模型权重并借执行反馈迭代指令与工具，将校验与恢复逻辑固化为原生 Skill（Robota-Harness）。在 34 项 RoboDojo 配置中，Opus 5.5 成功率从 9.1% 升至 49.4%、提速 1.49 倍且降本 45.5%，并可直接迁移至 GPT-6.2 Astra（65.3%）。",
       "takeaway": "把脆弱的提示词试错沉淀成可复用的确定性 Skill 资产，才是降本增效并摆脱单一底层模型绑定的关键解法。",
