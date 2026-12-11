@@ -3,22 +3,75 @@
   "failed": [],
   "items": [
     {
-      "id": "3abfed56cf1e8570e504",
+      "id": "291bc82568592fb59da8",
       "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-10",
+      "source": "Anthropic",
+      "date": "2026-12-11",
       "bucket": "latest",
-      "title": "Google DeepMind 发布 AlphaFold Kinome，开源超 1.5 亿条细胞信号预测",
-      "summary": "Google DeepMind 发布基于 AlphaFold 3 的分子生物学模型 AlphaFold Kinome，联合建模激酶、全长靶蛋白与辅因子以预测细胞信号开关。在 372 种人类激酶评测中，模型将真实激酶平均排入前 12 位（湿实验筛选为前 33 位），高置信档中位排名达第 5，并在活体酵母中完成零样本验证；同时联合 EMBL-EBI 免费开放 6 物种超 1.5 亿条预测，并在 Google Antigravity 上线对应 Skill。",
-      "takeaway": "置信度分级与低信度拒答机制决定了高价值科学产品能否落地，而 Skill 化封装则直接把前沿模型接进日常科研工作流。",
+      "title": "Anthropic 开放主动型 Agent Claude Duet，同时上调自动化研发风险评级",
+      "summary": "Anthropic 宣布主动式工作智能体 Claude Duet 取消候补名单，向 150 余国的 Pro、Max、Ultra 及 Team 套餐开放。Duet 默认由 Claude Opus 5.5 驱动并在独立云端环境持续运行，授权打扰率降低约 1/3。同日公司发布风险报告更新与能力加速研究：因内部“Model 7”能力跃迁，自动化 AI 研发风险由“低”调至“不确定”，模型推演显示 69% 情景下 AECI 指数将在 2028 年底破 300。",
+      "takeaway": "后台自主执行把交互重心从多轮对话推向结果审计，减少低风险授权打扰比堆高单步智商更能决定留存。",
       "links": [
         {
-          "label": "DeepMind 官方博客",
+          "label": "Claude Duet 全面开放",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        },
+        {
+          "label": "风险报告评估更新",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        },
+        {
+          "label": "AI 能力加速研究",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        },
+        {
+          "label": "递归自改进经济模型",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "type": "model"
+        },
+        {
+          "label": "Claude Duet",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "is_lead": true,
+      "image": "https://claude.com/resources/articles/claude-duet-waitlist-lifted/opengraph-image/og"
+    },
+    {
+      "id": "5c9adc510b20e3ab6394",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "Google 推出 Gemini Transcribe 1 系列语音模型并升级 Search Live 视觉交互",
+      "summary": "Google 推出语音识别模型 Gemini Transcribe 1（93 语种、支持 8 小时音频）与流式版 Live 1（88 语种，词错率 2.58%、错误率降约 35% 且成本降 29%）。产品侧，基于 Gemini 4 Live 的 Search Live 全球上线语音实时视觉卡片；SynthID Detector 新增 C2PA 凭证核验并正式开放 Verify AI API；科研侧发布 AlphaFold Kinome 及 1.5 亿条激酶信号预测。",
+      "takeaway": "语音交互不再局限于纯音频往返，把声学低延迟与屏幕可视化卡片绑定才是高频搜索场景的终局形态。",
+      "links": [
+        {
+          "label": "Gemini 语音转录发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "label": "Search Live 视觉响应",
+          "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
+        },
+        {
+          "label": "AlphaFold 激酶组模型",
           "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
         },
         {
-          "label": "AlphaFold Kinome 论文",
-          "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf"
+          "label": "SynthID 整合 C2PA",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
         }
       ],
       "keywords": [
@@ -27,23 +80,218 @@
           "type": "company"
         },
         {
-          "label": "AlphaFold Kinome",
+          "label": "Gemini Transcribe 1",
           "type": "model"
         },
         {
-          "label": "Google Antigravity",
+          "label": "Gemini 4 Live",
+          "type": "model"
+        },
+        {
+          "label": "Search Live",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "e87dd050202da4e9cc7f",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "OpenAI 推出 CryoAnalysisBench，GPT-6.2 Astra 自主完成冷冻电镜三维重建",
+      "summary": "OpenAI 联合 Ligo Biosciences 推出冷冻电镜基准 CryoAnalysisBench（100 项密度图重建与原子建模任务）。在断网且无专业电镜软件的 Codex 沙盒中，GPT-6.2 Astra 自行编写 GPU 代码处理原始数据，三组标准样本分辨率与专家结果误差在 0.1 Å 内，逾 80% 复合物主链 lDDT 达 0.85 以上且耗时缩半，但高难度结构仍受限于早期步决策失误。",
+      "takeaway": "科学智能体正绕过传统封闭 GUI 工具链，直接用代码沙盒把通用推理能力封装成领域工作流替代方案。",
+      "links": [
+        {
+          "label": "冷冻电镜分子重建报告",
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "type": "model"
+        },
+        {
+          "label": "Codex",
+          "type": "product"
+        },
+        {
+          "label": "CryoAnalysisBench",
           "type": "product"
         }
       ],
       "visual_motif": "bio_science",
-      "is_lead": true
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/5cpdDuGFAF9RnbxGAmqKTr/daaa9e353a4e501bd6f036d2f6834bab/reconstructing-molecular-structures-with-ai-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "bf56cf495aae1922cafd",
+      "category": "companies",
+      "source": "Meta",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "Meta 在澳上线中小企业代理 Muse，并在通讯产品落地 OHTTP 隐私架构",
+      "summary": "Meta 在澳上线小微企业代理 Muse for Small Business，新增 Xero、Adobe、HubSpot、Zendesk 等六大 SaaS 连接器并打通 Meta 商业账号，支持关闭应用后后台推进分析，在支出或发布前强制人工审批。同日 Meta 披露在 WhatsApp 与 Messenger 部分特性中落地 OHTTP（不经意 HTTP）协议，将用户身份与请求内容分离，确保包括 Meta 在内的单一方无法同时关联两者。",
+      "takeaway": "把后台异步代理直接嵌进 SMB 刚需的广告与 SaaS 账务链路，比单独售卖对话席位更容易跑通 ROI 闭环。",
+      "links": [
+        {
+          "label": "Muse 澳洲商用上线",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/"
+        },
+        {
+          "label": "WhatsApp OHTTP 架构",
+          "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Meta",
+          "type": "company"
+        },
+        {
+          "label": "Muse for Small Busines",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse_Connectors_16_9_Blog-Image.jpg?w=1200"
+    },
+    {
+      "id": "93ecd61f9530f18d3df0",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "Google Developers 详解 AX 声明式规范：让 AI Agent 从本地一键迁至 Kubernetes",
+      "summary": "针对编程 Agent 从本地笔记本迁移到生产集群时面临的沙盒、文件系统、网络策略、密钥及算力规格分裂问题，Google 开发者博客演示了通过 AX 声明式清单实现环境统一。开发者只需编写 Workspace、Gateway 和 Task 三份配置即可定义完整 Agent 会话，先在本地 Kubernetes 验证沙盒隔离边界，再将完全相同的清单直接部署至 GKE 集群，承接“Agent 即会话而非单次请求”的架构范式。",
+      "takeaway": "Agent 规模化落地的瓶颈往往不在模型而在沙盒环境迁移，声明式会话基建正在取代一次性脚本部署。",
+      "links": [
+        {
+          "label": "AX 部署 K8s Agent",
+          "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "AX",
+          "type": "product"
+        },
+        {
+          "label": "GKE",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/05-social-share.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "107292ffd8e42b63d021",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "Robot Daily Exam：评测具身智能体在跨日连续工作中的自我改进能力",
+      "summary": "现有具身智能评测多局限于孤立单步任务，忽视了持续人机交互与长程物理状态演进。该论文提出开源基准 Robot Daily Exam（RDE），构建了家庭、办公室、医院、图书馆、餐厅和超市六大有状态仿真工作场所及日常习惯用户模拟器。智能体需在同一环境中连续工作 10 个工作日，并在 Codex 统一框架下将交互反馈沉淀为可复用的工作区笔记与控制代码，以此定量检验多模态大模型在真实物理环境中的跨日记忆与自我迭代能力。",
+      "takeaway": "单轮任务通关已成过去式，跨日记忆沉淀与工具代码自我演化能力才是衡量通用 Agent 生产力的真正标尺。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.15352"
+        },
+        {
+          "label": "GitHub 开源基准",
+          "url": "https://github.com/tapeo-ai/robot-daily-exam"
+        }
+      ],
+      "tag": "arXiv:2612.15352 · Top 1",
+      "keywords": [
+        {
+          "label": "Robot Daily Exam",
+          "type": "product"
+        },
+        {
+          "label": "Codex",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.15352v1/fig1_overview_teaser.png"
+    },
+    {
+      "id": "c9ac5215f64a3e4f2f83",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "RoboExam：面向 VLM、世界模型与技能策略的共享任务机器人评测基准",
+      "summary": "针对具身系统中 VLM、动作条件世界模型（ACWM）与底层技能策略长期割裂评测、难以追溯组件贡献的痛点，北京大学等机构推出开源共享基准 RoboExam。该基准在双臂平台设置 24 项操作任务与 2400 条演示，提供三大共享仿真轨道（600 个覆盖分布内、视觉/语义/行为扰动及故障恢复的用例）与真机部署轨道，并用混合智能体揭示：视觉变化对各组件杀伤最大，且失败后的局部修复极难达成。",
+      "takeaway": "把大脑规划、世界预测与技能执行拉齐到同一组故障恢复用例下，才能暴露多组件拼接后真实掉链子的环节。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.15228"
+        }
+      ],
+      "tag": "arXiv:2612.15228 · Top 2",
+      "keywords": [
+        {
+          "label": "Peking University",
+          "type": "company"
+        },
+        {
+          "label": "RoboExam",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.15228v1/roboexam_overview.png"
+    },
+    {
+      "id": "0688bf351e6f00e8c8c2",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-07",
+      "bucket": "latest",
+      "title": "Mind the Floor：揭示时序视频理解基准中“盲猜”拿高分的统计漏洞",
+      "summary": "研究者开源审计工具 Mind the Floor，对 15 个时序视频定位基准展开“盲基线”验证。结果显示，完全不看任何视频帧、仅靠标注时长与边界分布规律的盲预测器，在 9 个核心基准中能拿下最高分中位数的 79%，并在 6 个基准上反超多数开源视频大模型；前沿模型在 ActivityNet Captions 上也仅比“返回整段视频”高 3~4 分，直接戳破多模态榜单的先验水分。",
+      "takeaway": "选型或自建多模态 Agent 评测集前必须先跑“零输入盲基线”，否则高分榜单测出的只是标注分布惯性。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.11940"
+        },
+        {
+          "label": "GitHub 审计代码",
+          "url": "https://github.com/MonishSoundarRaj/mind-the-floor"
+        }
+      ],
+      "tag": "arXiv:2612.11940 · Top 3",
+      "keywords": [
+        {
+          "label": "ActivityNet Captions",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.11940v1/fig1_teaser.svg"
     },
     {
       "id": "20b6340d8cc2c21cd1ce",
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 发布两份 AI 经济影响工作论文，实证评估再培训效用与 2030 情景",
       "summary": "Anthropic 经济研究团队连续发布两份工作论文，聚焦 AI 带来的劳动力与宏观经济影响。第一份系统回顾 1973 年以来美国 56 项随机对照实验，检验职业再培训在帮助被 AI 替代群体再就业方面的真实证据与边界；第二份提出到 2030 年变革性 AI 对 GDP 增速、工资水平与失业率影响的评估框架，并推演温和、显著与极端三种经济情景。",
       "takeaway": "头部实验室正把劳动力替代风险纳入长期政策与商业叙事，企业级产品设计需提前为人机协同留出迁移接口。",
@@ -67,40 +315,11 @@
       "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
     },
     {
-      "id": "107292ffd8e42b63d021",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-09",
-      "bucket": "latest",
-      "title": "Robot Daily Exam：评测物理世界中连续多日自我改进的机器人 Agent",
-      "summary": "现有具身智能基准多测试孤立任务，忽略连续人机交互与跨日记忆积累。该研究提出 Robot Daily Exam（RDE），要求 Agent 在家庭、办公室、医院、图书馆、餐厅和超市六类有状态仿真职场中连续工作 10 天，结合日常用户模拟器把交互反馈沉淀为可复用工作区笔记与控制代码，并在统一 Codex 架构下对多模态大模型展开连续改进能力评测。",
-      "takeaway": "把单次通关改成连续十天上岗考勤，证明能稳定沉淀工作笔记与控制代码的记忆机制才是 Agent 落地分水岭。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.15352"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/tapeo-ai/robot-daily-exam"
-        }
-      ],
-      "tag": "arXiv:2612.15352 · Top 1",
-      "keywords": [
-        {
-          "label": "Robot Daily Exam",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.15352v1/fig1_overview_teaser.png"
-    },
-    {
       "id": "d1ff5ade9d1a7f8cbd90",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "MariBench：基于真实原始 AIS 船舶流数据的海事 Agent 运维研判基准",
       "summary": "该论文已被 AAAI-27 接收，针对运维监控场景提出首个基于原始船舶自动识别系统（AIS）数据流的交互式 Agent 基准。数据集从一整年真实航运流量中提取 380 个案例，重点考察 Agent 能否在未清洗的噪声流中区分良性上报伪影（如停泊间隙）与真实异常事件，避免高频误报掩盖真正风险，而非仅在干净数据上回答问题。",
       "takeaway": "真实 B 端运维的痛点从不是答对标准题，而是如何在脏数据噪声里压低误报率，避免警报疲劳拖垮人工复核。",
@@ -129,7 +348,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "PsyPhys-Bench：检验多模态模型从面部视频感知心理与生理状态的能力边界",
       "summary": "PsyPhys-Bench 整合 21 个公开数据集共 10,110 条测试样本，覆盖 6 类面部及接触式传感器标注的生理信号与 3 类衍生状态，对 31 个视觉语言模型（VLM）展开系统评测。结果显示，模型对情绪和眼部状态识别显著优于随机水平，但无论参数规模或是否开启思考模式，其心率、呼吸等生理估计均与真实传感器几乎不相关（r ≤ 0.17）。",
       "takeaway": "堆大参数与思考链解决不了细粒度信号感知短板，健康与车载交互产品仍须依赖专用传感器硬件输入。",
