@@ -1,13 +1,265 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "failed": [],
   "items": [
+    {
+      "id": "87af89f99ef15bd2e018",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "DeepMind 发布毫秒级电网调度模型 CANOS 及新一代语音转写模型",
+      "summary": "Google DeepMind 发布物理约束模型 CANOS-PST 与 CANOS-Switch，将图神经网络与交流潮流求解器结合，在千座变电站仿真网中将线路过载降 31% 与 21%，提速 100 至 1000 倍。同期推出 Gemini Transcribe 1 与 Live 1，支持 93 语种及千词自定义词表，覆盖 8 小时音频批处理与嘈杂通话语音 Agent。",
+      "takeaway": "语音模型补齐专业词表与噪音容错，通话 Agent 才跨过可用门槛；物理电网模型短期仍受限于控制室离线合规。",
+      "links": [
+        {
+          "label": "电网模型 CANOS 博客",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+        },
+        {
+          "label": "语音转写模型官方博客",
+          "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "CANOS-PST",
+          "type": "model"
+        },
+        {
+          "label": "CANOS-Switch",
+          "type": "model"
+        },
+        {
+          "label": "Gemini Transcribe 1",
+          "type": "model"
+        }
+      ],
+      "visual_motif": "model_release",
+      "is_lead": true,
+      "image": "https://lh3.googleusercontent.com/l4xAyNdFqTvf7Gq0-vFFb9rOxZsT83EKtwMwrEHPJZ6lWW6tN64FrGiY75EouIScIGGzc34TLs6oUc65zE5BBb4uKSbocqsRCK16hE8mypUIeQlK2w=w528-h297-n-nu-rw-lo"
+    },
+    {
+      "id": "d7f92404d1865841699e",
+      "category": "companies",
+      "source": "DeepSeek",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "DeepSeek Harness 发布 v0.3.0-alpha.1：重构多智能体调度与 MCP 生态互通",
+      "summary": "DeepSeek Harness 隔 6 天迭代至 dsh-v0.3.0-alpha.1。新版废除声明式 agents 配置，统一由 ctx.agents 管理主从 Agent 创建及 spawn/fork 派生；新增 Linux 桌面端打包与自动更新；支持直接导入 Codex 与 Claude Code 的 MCP 服务，并在 Computer Use 中加入持久化单次授权与操作浮窗预览。",
+      "takeaway": "直接导入竞品 MCP 配置是在抢存量开发者工作流，统一运行时与锁定预设比堆砌新功能更解决多 Agent 失控痛点。",
+      "links": [
+        {
+          "label": "dsh-v0.3.0-alpha.1 发布页",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "DeepSeek",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek Harness",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://opengraph.githubassets.com/0fafcfaeac0492447531386c4923c072ea3e9c3f1be7cc8d4d6f8d9c31f518b2/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1"
+    },
+    {
+      "id": "8c2ff0ee42307726736a",
+      "category": "companies",
+      "source": "Meta",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "Meta 发布长周期个人智能体基准 PSIVal，现有顶尖模型最高通过率仅 27.6%",
+      "summary": "Meta 发布个人智能体评测基准 PSIVal，在 256K 上下文限制下以 37 个跨数周至数月的真实生活场景测试 5 款 Muse 模型（每场景 5 次试验）。评测引入共享推进时钟、非暂停环境与多方信息差，迫使模型经历平均 1 至 4 次（最高 38 次）上下文压缩。结果显示最强配置 Muse Spark 1.3 通过率仅 27.6%，暴露出长程记忆检索与主动隐私边界的短板。",
+      "takeaway": "单轮对话跑分已失效，异步时钟与记忆压缩后仅剩 27.6% 的通过率，说明长周期个人助理的核心瓶颈在状态维护。",
+      "links": [
+        {
+          "label": "PSIVal 官方博客",
+          "url": "https://research.meta.ai/blog/psival"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Meta",
+          "type": "company"
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "type": "model"
+        },
+        {
+          "label": "PSIVal",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://research.meta.ai/articles/psival/hero/blog-header-light-v1.webp"
+    },
+    {
+      "id": "676d9c318250b060c029",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "Anthropic 发布 AI 时代网络防御指南：警惕日志投毒与过度写权限",
+      "summary": "Anthropic 网络安全负责人 Michael Moore 发文给出企业应对 AI 自动化攻击的落地清单。文章强调必须将 Agent 读取的日志和邮件视为不可信输入以防提示注入，严格以只读权限启动 Agent 排查并保留人类核验环节，同时建议针对公网高危漏洞建立 24 小时补丁机制，并提前部署如 Claude Defense Access 等战前防护通道。",
+      "takeaway": "给安全排查 Agent 开写权限前先按“日志即恶意输入”设防，防守方真正缺的不是模型智商，而是权限隔离与响应节奏。",
+      "links": [
+        {
+          "label": "AI 防御安全指南",
+          "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Mythos Preview",
+          "type": "model"
+        },
+        {
+          "label": "Claude Enterprise",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition/opengraph-image/og"
+    },
+    {
+      "id": "df0d2bd8ca03fa8823cf",
+      "category": "blogs",
+      "source": "OpenAI Engineering",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "Mozilla 联合 OpenAI 用 GPT-6 Cyber 在三周内检出 146 个 Firefox 漏洞",
+      "summary": "OpenAI 披露 Mozilla 安全工程团队在约三周测试期内，利用专用安全模型 GPT-6 Cyber（Daybreak 计划）在 Firefox 浏览器代码库中定位 146 个漏洞。与纯自动化扫描不同，Mozilla 工程师全程介入评估模型产出并人工审核修复补丁，在漏洞触达终端用户前完成闭环验证，展示了高风险代码库中人机协同挖掘与修复的实际工作流。",
+      "takeaway": "安全模型把漏洞发现周期压缩到周级后，产品瓶颈立刻转移到人工 Patch 审核吞吐量，盲目全自动合并只会制造新故障。",
+      "links": [
+        {
+          "label": "Mozilla 安全测试实践",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "GPT-6 Cyber",
+          "type": "model"
+        },
+        {
+          "label": "Daybreak",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/5OH75rfTFeORS6gHNTNelA/4082d4baf7c39f79525de0e9857f0970/Mozilla_SEO.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "b801c1a130f76d582e5f",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "GoodCodeBench：基于真实代码评审的仓库级可维护性 Agent 基准",
+      "summary": "针对现有代码基准只测功能通过率、忽视长期可维护性的盲区，北京大学团队从 91 个 GitHub 仓库与 13 种语言中提取 100 个真实 PR 评审任务，构建离线 Docker 沙盒基准 GoodCodeBench。该基准覆盖模块化、API 设计、去重与复杂度等维度，要求 Agent 在屏蔽后续 Git 历史的条件下改写已过测代码，并结合静态分析与跨模型家族裁判综合打分。",
+      "takeaway": "代码 Agent 产品已过“能跑通单测”的初级阶段，把 PR Review 标准量化进评测才是切入企业存量仓库的入场券。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.07307"
+        },
+        {
+          "label": "GitHub 开源基准仓库",
+          "url": "https://github.com/PeiYangLiu/GoodCodeBench"
+        }
+      ],
+      "tag": "arXiv:2612.07307 · Top 1",
+      "keywords": [
+        {
+          "label": "Peking University",
+          "type": "company"
+        },
+        {
+          "label": "GoodCodeBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.07307v4/leaderboard.png"
+    },
+    {
+      "id": "6d3c432843323c3d211c",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "MSK-CRAFT：面向结构化骨骼肌肉影像诊断的工具调用 Agent 基准",
+      "summary": "已被 AAAI 2027 录用的 MSK-CRAFT 含 18,351 个上肢 X 光片问答对，首次系统评测医疗 Agent 编排非完美视觉分析工具并生成可审计结构化诊断报告的能力。不同于孤立病灶分类，任务涵盖关节损伤评分、骨龄估算、多影像对比以及不确定性条件下的主动拒答，逼近临床真实多工具协作场景。",
+      "takeaway": "垂直行业 Agent 评测不能假设下游工具 100% 精准，能否识别工具误差并在低置信度时拒答才决定医疗场景能否上线。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16092"
+        }
+      ],
+      "tag": "arXiv:2612.16092 · Top 2",
+      "keywords": [
+        {
+          "label": "MSK-CRAFT",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "bio_science",
+      "image": "https://arxiv.org/html/2612.16092v1/figure_background.png"
+    },
+    {
+      "id": "ea29c5b6dc453afaf9fb",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "从氛围编程走向可验证编程：nano-vLLM 中 MoE 推理的形式化验证案例",
+      "summary": "这篇入选 NeurIPS 2026 可验证编程研讨会的论文提出“人类架构定规约、AI 起草 Verus 证明、人类审计定理、Agent 端到端组装”的新分工，并在 nano-vLLM 中落地 Qwen3-30B-A3B 的 MoE 并行推理（含 GQA、TP/EP/DP 与 Triton 融合算子）。作者同步开源包含 9 个核心子组件与 Verus 契约的可验证微基准。",
+      "takeaway": "面对并行算子等高危底层代码，单靠单测兜底的 Vibe Coding 已不可持续，AI 写证明+人审规约是更务实的交付形态。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16993"
+        }
+      ],
+      "tag": "arXiv:2612.16993 · Top 3",
+      "keywords": [
+        {
+          "label": "Qwen3-30B-A3B",
+          "type": "model"
+        },
+        {
+          "label": "nano-vLLM",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://arxiv.org/html/2612.16993v1/moe_arch.svg"
+    },
     {
       "id": "291bc82568592fb59da8",
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 开放主动型 Agent Claude Duet，同时上调自动化研发风险评级",
       "summary": "Anthropic 宣布主动式工作智能体 Claude Duet 取消候补名单，向 150 余国的 Pro、Max、Ultra 及 Team 套餐开放。Duet 默认由 Claude Opus 5.5 驱动并在独立云端环境持续运行，授权打扰率降低约 1/3。同日公司发布风险报告更新与能力加速研究：因内部“Model 7”能力跃迁，自动化 AI 研发风险由“低”调至“不确定”，模型推演显示 69% 情景下 AECI 指数将在 2028 年底破 300。",
       "takeaway": "后台自主执行把交互重心从多轮对话推向结果审计，减少低风险授权打扰比堆高单步智商更能决定留存。",
@@ -52,7 +304,7 @@
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google 推出 Gemini Transcribe 1 系列语音模型并升级 Search Live 视觉交互",
       "summary": "Google 推出语音识别模型 Gemini Transcribe 1（93 语种、支持 8 小时音频）与流式版 Live 1（88 语种，词错率 2.58%、错误率降约 35% 且成本降 29%）。产品侧，基于 Gemini 4 Live 的 Search Live 全球上线语音实时视觉卡片；SynthID Detector 新增 C2PA 凭证核验并正式开放 Verify AI API；科研侧发布 AlphaFold Kinome 及 1.5 亿条激酶信号预测。",
       "takeaway": "语音交互不再局限于纯音频往返，把声学低延迟与屏幕可视化卡片绑定才是高频搜索场景的终局形态。",
@@ -100,7 +352,7 @@
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 推出 CryoAnalysisBench，GPT-6.2 Astra 自主完成冷冻电镜三维重建",
       "summary": "OpenAI 联合 Ligo Biosciences 推出冷冻电镜基准 CryoAnalysisBench（100 项密度图重建与原子建模任务）。在断网且无专业电镜软件的 Codex 沙盒中，GPT-6.2 Astra 自行编写 GPU 代码处理原始数据，三组标准样本分辨率与专家结果误差在 0.1 Å 内，逾 80% 复合物主链 lDDT 达 0.85 以上且耗时缩半，但高难度结构仍受限于早期步决策失误。",
       "takeaway": "科学智能体正绕过传统封闭 GUI 工具链，直接用代码沙盒把通用推理能力封装成领域工作流替代方案。",
@@ -136,7 +388,7 @@
       "category": "companies",
       "source": "Meta",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Meta 在澳上线中小企业代理 Muse，并在通讯产品落地 OHTTP 隐私架构",
       "summary": "Meta 在澳上线小微企业代理 Muse for Small Business，新增 Xero、Adobe、HubSpot、Zendesk 等六大 SaaS 连接器并打通 Meta 商业账号，支持关闭应用后后台推进分析，在支出或发布前强制人工审批。同日 Meta 披露在 WhatsApp 与 Messenger 部分特性中落地 OHTTP（不经意 HTTP）协议，将用户身份与请求内容分离，确保包括 Meta 在内的单一方无法同时关联两者。",
       "takeaway": "把后台异步代理直接嵌进 SMB 刚需的广告与 SaaS 账务链路，比单独售卖对话席位更容易跑通 ROI 闭环。",
@@ -168,7 +420,7 @@
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google Developers 详解 AX 声明式规范：让 AI Agent 从本地一键迁至 Kubernetes",
       "summary": "针对编程 Agent 从本地笔记本迁移到生产集群时面临的沙盒、文件系统、网络策略、密钥及算力规格分裂问题，Google 开发者博客演示了通过 AX 声明式清单实现环境统一。开发者只需编写 Workspace、Gateway 和 Task 三份配置即可定义完整 Agent 会话，先在本地 Kubernetes 验证沙盒隔离边界，再将完全相同的清单直接部署至 GKE 集群，承接“Agent 即会话而非单次请求”的架构范式。",
       "takeaway": "Agent 规模化落地的瓶颈往往不在模型而在沙盒环境迁移，声明式会话基建正在取代一次性脚本部署。",
@@ -200,7 +452,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-09",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Robot Daily Exam：评测具身智能体在跨日连续工作中的自我改进能力",
       "summary": "现有具身智能评测多局限于孤立单步任务，忽视了持续人机交互与长程物理状态演进。该论文提出开源基准 Robot Daily Exam（RDE），构建了家庭、办公室、医院、图书馆、餐厅和超市六大有状态仿真工作场所及日常习惯用户模拟器。智能体需在同一环境中连续工作 10 个工作日，并在 Codex 统一框架下将交互反馈沉淀为可复用的工作区笔记与控制代码，以此定量检验多模态大模型在真实物理环境中的跨日记忆与自我迭代能力。",
       "takeaway": "单轮任务通关已成过去式，跨日记忆沉淀与工具代码自我演化能力才是衡量通用 Agent 生产力的真正标尺。",
@@ -233,7 +485,7 @@
       "category": "papers",
       "source": "Skill 评测",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "RoboExam：面向 VLM、世界模型与技能策略的共享任务机器人评测基准",
       "summary": "针对具身系统中 VLM、动作条件世界模型（ACWM）与底层技能策略长期割裂评测、难以追溯组件贡献的痛点，北京大学等机构推出开源共享基准 RoboExam。该基准在双臂平台设置 24 项操作任务与 2400 条演示，提供三大共享仿真轨道（600 个覆盖分布内、视觉/语义/行为扰动及故障恢复的用例）与真机部署轨道，并用混合智能体揭示：视觉变化对各组件杀伤最大，且失败后的局部修复极难达成。",
       "takeaway": "把大脑规划、世界预测与技能执行拉齐到同一组故障恢复用例下，才能暴露多组件拼接后真实掉链子的环节。",
@@ -262,7 +514,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-07",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Mind the Floor：揭示时序视频理解基准中“盲猜”拿高分的统计漏洞",
       "summary": "研究者开源审计工具 Mind the Floor，对 15 个时序视频定位基准展开“盲基线”验证。结果显示，完全不看任何视频帧、仅靠标注时长与边界分布规律的盲预测器，在 9 个核心基准中能拿下最高分中位数的 79%，并在 6 个基准上反超多数开源视频大模型；前沿模型在 ActivityNet Captions 上也仅比“返回整段视频”高 3~4 分，直接戳破多模态榜单的先验水分。",
       "takeaway": "选型或自建多模态 Agent 评测集前必须先跑“零输入盲基线”，否则高分榜单测出的只是标注分布惯性。",
@@ -1246,35 +1498,6 @@
       "image": "https://interoperable-context.org/opengraph-image.png?40c4b5e1e0a11caf"
     },
     {
-      "id": "1df5f9c6308bfbe4921d",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-04",
-      "bucket": "recent",
-      "title": "MobileWorld-Safety：移动端 GUI Agent 安全与合规交互基准",
-      "summary": "通义团队推出交互式基准 MobileWorld-Safety，覆盖 10 类安全维度共 180 项手机操作任务。除提示注入与隐私泄露外，该基准重点考察模型能否遵守「用户授权亦不可越权」的细粒度应用合规规则，以及在敏感操作前是否恰当寻求澄清或二次确认，代码与基准均已开源。",
-      "takeaway": "手机端 Agent 商业化最怕越权转账与误删，评测指标正从单次任务成功率转向自主边界感与强合规拒答率。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.07271"
-        }
-      ],
-      "tag": "arXiv:2612.07271 · Top 1",
-      "keywords": [
-        {
-          "label": "Qwen",
-          "type": "company"
-        },
-        {
-          "label": "MobileWorld-Safety",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://arxiv.org/html/2612.07271v1/MobileWorld_Safety_teaser_v25.png"
-    },
-    {
       "id": "a58ee3ad7fc943a709cb",
       "category": "companies",
       "source": "Anthropic",
@@ -1336,31 +1559,6 @@
       "image": "https://assets.claude.com/c8b5af0023e406e9fb7799cef1d0662606879353.png"
     },
     {
-      "id": "8754de006cea46906291",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-04",
-      "bucket": "recent",
-      "title": "HSA：面向 Agent 基准测试的脚手架敏感度审计协议",
-      "summary": "同一模型在不同外围脚手架（Harness）下任务成功率差异巨大，传统单一跑分难以归因。论文提出脚手架敏感度审计协议 HSA，通过 7 大类共 19 项单变量微调，结合工具路由、数据依据、失败复核与缺失恢复四维行为指标进行剥离评测。在 SOP-Bench 对 5 大模型家族共 11 个模型的审计显示，仅在真实工具后追加 30 个相似干扰工具，即可令任务成功率暴跌最高 9 至 24 个百分点。",
-      "takeaway": "把 30 个相似工具塞进上下文就能打崩 Agent 成功率，产品侧精简工具路由与做好脚手架消融测试往往比换底座更有效。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.06911"
-        }
-      ],
-      "tag": "arXiv:2612.06911 · Top 3",
-      "keywords": [
-        {
-          "label": "SOP-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.06911v1/fig1.svg"
-    },
-    {
       "id": "fb13feb7380dfa7efb0b",
       "category": "companies",
       "source": "OpenAI",
@@ -1395,90 +1593,6 @@
       ],
       "visual_motif": "security_audit",
       "image": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill"
-    },
-    {
-      "id": "090cd8f09c3859ded24a",
-      "category": "companies",
-      "source": "DeepSeek",
-      "date": "2026-12-04",
-      "bucket": "recent",
-      "title": "DeepSeek 发布系统性风险管理政策：设 L1–L3 开源红线",
-      "summary": "DeepSeek 公布《DeepSeek AI 系统性风险管理政策摘要》，针对网络攻击、化生风险、有害操纵与失控四类风险，建立开源权重与网页/API 双轨评估框架。各领域按基准对标划入 L1–L3 档位：达开源最强但低于前沿的 L2 须经 7 人以上伦理委员会批准并做无护栏评测；触及全球前沿的 L3 若无充分安全裕度则禁止开源权重。",
-      "takeaway": "把“前沿闭源控风险、中坚开源拓生态”写成明文规则，重度依赖其免费权重的私有化团队必须预留 API 备选。",
-      "links": [
-        {
-          "label": "政策摘要英文版 PDF",
-          "url": "https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf"
-        },
-        {
-          "label": "政策摘要中文版 PDF",
-          "url": "https://static.deepseek.com/chat/transparency/a683d4a380e91fbd5582f08ac33b1afc314e51b3d335c5bdf1827cf536498e18.pdf"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "DeepSeek",
-          "type": "company"
-        }
-      ],
-      "visual_motif": "security_audit"
-    },
-    {
-      "id": "35145615afb4e249c05c",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-04",
-      "bucket": "recent",
-      "title": "Gemini API 预览支持会话中段动态修改指令与工具",
-      "summary": "Google DeepMind 宣布在 Gemini API 中开启会话中段指令（Mid-conversation Instructions）与工具动态变更的预览支持。开发者无需重启会话或重构上下文，即可在多轮交互进行中实时调整系统指令与可用工具集，提升复杂长程交互流程的控制灵活性。",
-      "takeaway": "多轮 Agent 执行中用户常中途改口，API 原生支持热更新指令与工具集，省去了重建上下文状态机的胶水代码。",
-      "links": [
-        {
-          "label": "Gemini API 动态指令预览",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini API",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp"
-    },
-    {
-      "id": "704f1a0652a33764b687",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-04",
-      "bucket": "recent",
-      "title": "基于验证器诊断与可复用 Skill 修复的 TLA+ 形式化规约评测",
-      "summary": "本文在 NASA 需求 DDMR-26 的 100 次配对实验中，评测基于 TLC 模型检查器诊断与可复用修复 Skill 的受限 Agent 闭环。GPT-4o 初始可执行通过率仅 20/100，经 Skill 修复后升至 88/100；但审计发现 87/88 轮次生成的 TLC 配置遗漏了编码不变量检查，重测 TypeOK 与 DDMR26 后真实通过率为 75/100。",
-      "takeaway": "88 次通过里有 87 次漏检了核心约束，验证 Skill 闭环价值的同时，也给评测敲响防空转警钟。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.04376"
-        }
-      ],
-      "tag": "arXiv:2612.04376 · Top 3",
-      "keywords": [
-        {
-          "label": "GPT-4o",
-          "type": "model"
-        },
-        {
-          "label": "TLC",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.04376v1/images/nominal-sequence.png"
     }
   ]
 }
