@@ -1,13 +1,100 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "failed": [],
   "items": [
+    {
+      "id": "2d6dfbe953fe233e1ead",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "Concordia Island：评估多智能体长期心理与社会一致性的开放沙盒",
+      "summary": "Google DeepMind 开源多智能体开放沙盒 Concordia Island，支持数百个生成式 Agent 在模拟城镇中长期工作、社交并应对重大生活事件。研究团队构建了合成心理学评估套件，将标准化情绪、人格与生活满意度心理测量量表与开放式自我反思结合，从纵向基线稳定性、外生事件响应等三类指标审计 Agent 内在体验一致性，代码已合入官方 Concordia 仓库。",
+      "takeaway": "多智能体产品常在长周期运行后人设漂移，将心理量表引入沙盒做纵向基线审计，比单轮问卷更能暴露隐性记忆退化。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16981"
+        }
+      ],
+      "tag": "arXiv:2612.16981 · Top 1",
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "Concordia Island",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.16981v1/figures/gemini25_esa_behaviors_baseline_hierarchy.png"
+    },
+    {
+      "id": "13ac91021080103cc7e1",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-12",
+      "bucket": "latest",
+      "title": "EvidenceQuest：剔除 LLM 裁判与搜索漂移的确定性网页 Agent 评测集",
+      "summary": "针对网页 Agent 评测易受模型背题、LLM 裁判宽松和实时搜索波动干扰的问题，论文提出含 120 道巴西葡语任务的 EvidenceQuest。基准基于长效公开信源构建多跳证据链，经闭卷探针过滤后无工具模型仅解出 2.7%；全部数值答案采用确定性类型评分器（与人工复核一致率 99.0%），并冻结离线工具快照实现零漂移复现。26 个模型实测得分从 0% 跨越至 99.2%。",
+      "takeaway": "离线快照锁死环境波动、闭卷过滤剔除记忆作弊、类型规则替代大模型打分，为工具型 Agent 回归测试给出可落地标准。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16826"
+        }
+      ],
+      "tag": "arXiv:2612.16826 · Top 2",
+      "keywords": [
+        {
+          "label": "EvidenceQuest",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.16826v1/evidencequest_overview.svg"
+    },
+    {
+      "id": "2f27e557b8a1f5a590d2",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-12",
+      "bucket": "latest",
+      "title": "GUI Agent 该存截图还是文本？审计 14 个基准揭示像素记忆盲区",
+      "summary": "论文审计了 14 个主流 GUI Agent 基准共 5,152 个任务，发现除 MemU-Bench 外几乎所有视觉元素都可重新打开，未能真正检验“离屏像素记忆”；即便是 MemU-Bench 中 5 个不可恢复视觉任务，截图记忆也未显著胜过前沿文本摘要，而 DualMem 在 AndroTMem 上的增益主要源于轨迹上下文而非像素本身。为此作者构建了不可恢复手绘与实拍视觉配对测试集。",
+      "takeaway": "盲目保留历史截图会推高 Token 与存储成本，多数 GUI 场景文本摘要足矣，只有不可逆视觉状态才需触发像素记忆。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16433"
+        }
+      ],
+      "tag": "arXiv:2612.16433 · Top 3",
+      "keywords": [
+        {
+          "label": "MemU-Bench",
+          "type": "product"
+        },
+        {
+          "label": "AndroTMem",
+          "type": "product"
+        },
+        {
+          "label": "DualMem",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.16433v1/fig_reversal.svg"
+    },
     {
       "id": "c1540765cefe793b0ad8",
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-12-12",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 发布新旗舰 GPT-6.3 Astra：原生音视频理解与 24 小时持久模式",
       "summary": "OpenAI 推出新旗舰 GPT-6.3 Astra，主打通用能力回归并原生理解音视频。Codex 与 API 新增最长 24 小时「持久模式」，支持长程自主测试与迭代。其在 Terminal-Bench 4.1 获 67.3%，单任务成本 4.4 美元（约 Claude Fable 5.2 的十分之一），API 维持 $8/$40 定价且推理提速 25%，付费用户额度升至 3 倍。",
       "takeaway": "高单价前沿模型已卷向单位任务成本与交互质感，24 小时持久模式正把编程助手变成异步数字外包。",
@@ -44,7 +131,7 @@
       "category": "companies",
       "source": "Meta",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Meta 发布长周期个人 Agent 基准 PSIVal，最强模型通过率仅 27.6%",
       "summary": "Meta Superintelligence Labs 发布长周期个人 Agent 基准 PSIVal，包含买房、照护等 37 个跨月模拟场景。环境时钟随模型推理同步推进，256K 窗口最多触发 38 次上下文压缩。结果显示最强模型 Muse Wonder Full 平均通过率仅 27.6%（Pass@5 仅 5.4%），主要败于规则遗忘与越权判断等长程决策短板。",
       "takeaway": "真实个人助理的瓶颈不在单轮智商而在跨月记忆与边界感，当前不足三成的可靠性根本没法托管生活。",
@@ -76,7 +163,7 @@
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 发布 AI 攻防转型安全指南，提出 24 小时漏洞修补等六项举措",
       "summary": "Anthropic 网络安全负责人 Michael Moore 发布防御者转型指南，针对 AI 加速漏洞挖掘的现状提出六项可落地措施：缩减公网暴露面、24 小时内修复公网高危漏洞、强制抗钓鱼认证、削减长期权限、全量部署 EDR，以及让安全 Agent 读取日志但将其视为不可信输入以防提示词注入，并建议提前接入 Claude Defense Access 备战应急响应。",
       "takeaway": "漏洞发现速度超过人类修补周期后，企业安全产品必须把「默认防注入的自动止血」做成标配。",
@@ -108,7 +195,7 @@
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google DeepMind 推出电网调度模型 CANOS 及实时语音转录模型 Gemini Transcribe",
       "summary": "Google DeepMind 发布两项垂直落地模型：电网调度模型 CANOS-PST 与 CANOS-Switch 可在仿真中毫秒级重路由电力、缓解输电拥堵；语音识别模型 Gemini Transcribe 1 与 Live 1 支持 93 种语言及千词级专有词表，Live 1 专为 8kHz 嘈杂电话与语音 Agent 优化，批量版支持 8 小时转录与词级时间戳。",
       "takeaway": "Voice Agent 真正卡脖子的不是拟人音色而是 8kHz 烂音质与行话识别，千词级热词偏置直击客服痛点。",
@@ -148,7 +235,7 @@
       "category": "blogs",
       "source": "OpenAI Engineering",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Mozilla 披露与 OpenAI 协作细节：GPT-6 Cyber 三周挖出 146 个 Firefox 漏洞",
       "summary": "Mozilla 联合 OpenAI 工程团队用 GPT-6 Cyber 审计 Firefox 源码，三周内检出 146 个漏洞（含 17 个高危），使漏洞发现与修复量同比翻 8 倍。系统采用双 Agent 分工：探索 Agent 结合模糊测试生成可复现崩溃用例，复核 Agent 负责定级，再经两位人类工程师终审合入，并在 Pwn2Own 2026 前抢先堵死多项参赛攻击链。",
       "takeaway": "「AI 找洞+复现门禁+人工终审」跑通了高危软件的协同范式，只靠漏洞数量卷不出产品壁垒，复现率与低误报才是。",
@@ -184,7 +271,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "GoodCodeBench：基于真实 Code Review 的仓库级代码可维护性评测基准",
       "summary": "针对编码基准只测功能通过率的盲区，北大与微软研究者基于 91 个 GitHub 仓库构建 100 个离线 Docker 代码评审任务，考察模块化、API 设计与复杂度控制。13 个模型实测表明，90.2% 的补丁能通过现有测试，但 51.5% 无法通过可维护性评审，仅 43.8% 获三模型与静态检查一致通过。",
       "takeaway": "单测全绿不代表能进生产分支，Code Review 级的可维护性门禁才是 AI 编程工具下一阶段的付费分水岭。",
@@ -221,7 +308,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "MSK-CRAFT（AAAI 2027）：面向结构化骨肌影像诊断的工具调用 Agent 基准",
       "summary": "这篇 AAAI 2027 录用论文提出首个结构化骨肌 X 光片评估基准 MSK-CRAFT，包含 18,351 道跨 5 大任务、23 个子任务的问答，并配套 48 个带可靠性元数据的 MCP 工具，考察 Agent 在纵向对比、工具路由、置信度校准与超纲拒答上的全链路表现。实测 10 个工具调用 Agent 准确率仅 0.47–0.58，暴露多证据整合仍是短板。",
       "takeaway": "医疗 Agent 不能假设上游工具永远准确，在 MCP 返回带噪信号时敢拒答、会校准才是临床落地的底线。",
@@ -250,7 +337,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-11",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "从直觉编程到可验证编程（NeurIPS Workshop）：nano-vLLM MoE 形式化验证实证",
       "summary": "芝加哥大学与 IBM 研究者在 NeurIPS 2026 研讨会论文中，以给 nano-vLLM 接入 Qwen3-30B-A3B MoE 推理为例，提出「人定架构与规范、AI 起草 Verus 证明、人审组合定理、AI 端到端组装」的协作流，并构建 9 个子组件验证微基准。实验发现 GSM8K 等端到端评测会漏掉多数注入 Bug，而形式化契约能拦截隐蔽并发与分片错误。",
       "takeaway": "推理引擎等基础设施不能靠 Vibe Coding 赌运气，让人做架构审计、让 Agent 写形式化证明才有工程可行性。",
@@ -1330,35 +1417,6 @@
       "image": "https://arxiv.org/html/2612.10884v1/cross-task-and-cross-attempt-transfer-v2.png"
     },
     {
-      "id": "94e430b8e12e91b7bb8c",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-05",
-      "bucket": "recent",
-      "title": "DemoShift-Bench：脱离精标演示视频后，具身上下文学习策略成功率骤降 12–14%",
-      "summary": "约翰霍普金斯大学提出 DemoShift-Bench 并开源代码，专门检验具身上下文学习（ICL）与前沿 Agent VLM 策略在非精标日常人类视频下的泛化能力。基准围绕视角变化（俯视/第三人称/手持）、执行速度（2x/0.5x）、干扰物、规范约束及视频与文本跨模态冲突五大偏移轴展开评测，实测揭示现有策略在条件偏移下平均成功率下降 12–14 个百分点。",
-      "takeaway": "做视频演示驱动的交互 Agent 必须针对手持视角和图文指令冲突做回归测试，否则真实用户随手拍一上传就掉链子。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.08887"
-        }
-      ],
-      "tag": "arXiv:2612.08887 · Top 2",
-      "keywords": [
-        {
-          "label": "Johns Hopkins Universi",
-          "type": "company"
-        },
-        {
-          "label": "DemoShift-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.08887v1/fig_teaser_img.png"
-    },
-    {
       "id": "ee55a59e0c46f498382b",
       "category": "papers",
       "source": "Agent 评测",
@@ -1613,42 +1671,6 @@
       ],
       "visual_motif": "benchmark",
       "image": "https://assets.claude.com/c8b5af0023e406e9fb7799cef1d0662606879353.png"
-    },
-    {
-      "id": "fb13feb7380dfa7efb0b",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-05",
-      "bucket": "recent",
-      "title": "OpenAI 联合预警网络加密缺陷，并向加州公职人员免除 ChatGPT Enterprise 席位费",
-      "summary": "OpenAI 与 Anthropic 联合披露在未公开模型测试中发现互联网部分加密机制的底层数学弱点，支持加速普及 NIST 后量子密码标准。商业落地方面，OpenAI 宣布面向加州州及地方政府机构推出专项接入方案：免除 ChatGPT Enterprise 按用户收取的月度平台席位费，并对实际用量提供 50% 折扣，以降低公共部门规模化采购门槛。",
-      "takeaway": "G 端市场正从按人头收 SaaS 席位费转向免基础费加用量半价，先用低门槛锁定政府工作流入口再图后效。",
-      "links": [
-        {
-          "label": "联合声明：加密研究进展",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
-        },
-        {
-          "label": "加州公职人员 AI 接入方案",
-          "url": "https://openai.com/index/expanding-ai-access-california-government"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "ChatGPT Enterprise",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill"
     }
   ]
 }
