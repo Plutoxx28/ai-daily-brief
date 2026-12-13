@@ -8,13 +8,17 @@
       "source": "Agent 评测",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "Concordia Island：评估多智能体长期心理与社会一致性的开放沙盒",
-      "summary": "Google DeepMind 开源多智能体开放沙盒 Concordia Island，支持数百个生成式 Agent 在模拟城镇中长期工作、社交并应对重大生活事件。研究团队构建了合成心理学评估套件，将标准化情绪、人格与生活满意度心理测量量表与开放式自我反思结合，从纵向基线稳定性、外生事件响应等三类指标审计 Agent 内在体验一致性，代码已合入官方 Concordia 仓库。",
-      "takeaway": "多智能体产品常在长周期运行后人设漂移，将心理量表引入沙盒做纵向基线审计，比单轮问卷更能暴露隐性记忆退化。",
+      "title": "Google DeepMind 开源 Concordia Island：在开放沙盒小镇中长周期评测 Agent 心理与行为一致性",
+      "summary": "Google DeepMind 推出开放沙盒 Concordia Island，让数百个 Agent 在拟真城镇中自主工作、社交并应对生活事件。团队结合情绪、人格与满意度等标准心理测量量表及开放式自我反思，通过三类纵向指标审计 Agent 长周期行为与内在状态的一致性，并已随 Concordia 框架开源示例实现。",
+      "takeaway": "单轮任务跑分已无法区分高阶 Agent，长周期状态一致性与突发扰动下的角色稳定性才是社交和陪伴产品真正的验收门槛。",
       "links": [
         {
           "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.16981"
+        },
+        {
+          "label": "GitHub 开源示例",
+          "url": "https://github.com/google-deepmind/concordia/tree/main/examples/concordia_island"
         }
       ],
       "tag": "arXiv:2612.16981 · Top 1",
@@ -32,46 +36,21 @@
       "image": "https://arxiv.org/html/2612.16981v1/figures/gemini25_esa_behaviors_baseline_hierarchy.png"
     },
     {
-      "id": "13ac91021080103cc7e1",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-12",
-      "bucket": "latest",
-      "title": "EvidenceQuest：剔除 LLM 裁判与搜索漂移的确定性网页 Agent 评测集",
-      "summary": "针对网页 Agent 评测易受模型背题、LLM 裁判宽松和实时搜索波动干扰的问题，论文提出含 120 道巴西葡语任务的 EvidenceQuest。基准基于长效公开信源构建多跳证据链，经闭卷探针过滤后无工具模型仅解出 2.7%；全部数值答案采用确定性类型评分器（与人工复核一致率 99.0%），并冻结离线工具快照实现零漂移复现。26 个模型实测得分从 0% 跨越至 99.2%。",
-      "takeaway": "离线快照锁死环境波动、闭卷过滤剔除记忆作弊、类型规则替代大模型打分，为工具型 Agent 回归测试给出可落地标准。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.16826"
-        }
-      ],
-      "tag": "arXiv:2612.16826 · Top 2",
-      "keywords": [
-        {
-          "label": "EvidenceQuest",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.16826v1/evidencequest_overview.svg"
-    },
-    {
       "id": "2f27e557b8a1f5a590d2",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-12",
       "bucket": "latest",
-      "title": "GUI Agent 该存截图还是文本？审计 14 个基准揭示像素记忆盲区",
-      "summary": "论文审计了 14 个主流 GUI Agent 基准共 5,152 个任务，发现除 MemU-Bench 外几乎所有视觉元素都可重新打开，未能真正检验“离屏像素记忆”；即便是 MemU-Bench 中 5 个不可恢复视觉任务，截图记忆也未显著胜过前沿文本摘要，而 DualMem 在 AndroTMem 上的增益主要源于轨迹上下文而非像素本身。为此作者构建了不可恢复手绘与实拍视觉配对测试集。",
-      "takeaway": "盲目保留历史截图会推高 Token 与存储成本，多数 GUI 场景文本摘要足矣，只有不可逆视觉状态才需触发像素记忆。",
+      "title": "GUI Agent 真的需要截图记忆吗？审计 14 个主流基准揭示视觉评测盲区",
+      "summary": "该研究审计 14 个公开 GUI Agent 基准的 5,152 项任务，发现除 MemU-Bench 外所有视觉元素均可回退重开，根本未测到像素记忆；即便在 MemU-Bench 的 5 个不可恢复任务上，截图也未胜过纯文本摘要。论文证实 DualMem 在 AndroTMem 的优势实则来自轨迹上下文，并构建配对不可恢复视觉测试集，划清了截图与文本记忆的适用边界。",
+      "takeaway": "盲目给 GUI Agent 存全量截图纯属烧钱加延迟，除非页面不可回退且细节无法文字化，否则结构化文本记忆性价比碾压像素。",
       "links": [
         {
           "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.16433"
         }
       ],
-      "tag": "arXiv:2612.16433 · Top 3",
+      "tag": "arXiv:2612.16433 · Top 2",
       "keywords": [
         {
           "label": "MemU-Bench",
@@ -86,8 +65,33 @@
           "type": "product"
         }
       ],
-      "visual_motif": "benchmark",
+      "visual_motif": "memory_graph",
       "image": "https://arxiv.org/html/2612.16433v1/fig_reversal.svg"
+    },
+    {
+      "id": "13ac91021080103cc7e1",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-12",
+      "bucket": "latest",
+      "title": "EvidenceQuest：剔除 LLM 裁判与联网波动，用冻结快照和确定性评分重测 26 个 Web Agent",
+      "summary": "为消除记忆泄露、LLM 裁判偏差与联网抖动，EvidenceQuest 构建了 120 个需多跳取证的网页 Agent 任务，经闭卷探针过滤并用确定性脚本评分（300 份人工审计一致率 99.0%），同时提供全量离线快照实现精确复现（与在线测试相关性 r=0.99）。实测 26 个模型得分分布 0%~99.2%，而无工具闭卷仅 2.7%。",
+      "takeaway": "脱离离线快照和确定性校验的 Web Agent 评测都在测搜索接口运气，商用前必须先剥离外部环境噪声与裁判模型幻觉。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.16826"
+        }
+      ],
+      "tag": "arXiv:2612.16826 · Top 3",
+      "keywords": [
+        {
+          "label": "EvidenceQuest",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.16826v1/evidencequest_overview.svg"
     },
     {
       "id": "c1540765cefe793b0ad8",
