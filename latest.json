@@ -3,11 +3,48 @@
   "failed": [],
   "items": [
     {
+      "id": "54eafbcff74eefacd67f",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "SearchEvo 推出七层脚手架自演化框架：解耦评测与执行，27B 模型搜索表现反超超大模型",
+      "summary": "快手 KlingAI 团队针对开放网页搜索 Agent 提出测试时脚手架递归自改进（Harness RSI）框架 SearchEvo。该框架将沙盒与裁判等 3 层“锁定评测层”与工具、记忆等 4 层“可演化执行层”因果解耦，利用无裁判执行信号实施自底向上归因诊断与单层账本更新。在 DRACO、ResearchRubrics 与 BrowseComp 等基准评测中，冻结权重的 27B 模型表现超越 552B 大模型基线，DRACO 提升 10.1 分，工具调用减少 6.9 倍，端到端成本降低 57%。",
+      "takeaway": "深搜场景的产品护城河不在卷基座参数，而在动态脚手架调度；解耦固定评测与可演化执行层，可用 27B 小模型实现低成本高精确度闭环。",
+      "links": [
+        {
+          "label": "arXiv 论文详情",
+          "url": "https://arxiv.org/abs/2612.15230"
+        }
+      ],
+      "tag": "arXiv:2612.15230 · Top 1",
+      "keywords": [
+        {
+          "label": "KlingAI",
+          "type": "company"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "type": "model"
+        },
+        {
+          "label": "SearchEvo",
+          "type": "product"
+        },
+        {
+          "label": "DRACO",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.15230v1/fig1_teaser_toolspace_2x2.png"
+    },
+    {
       "id": "77d87192bbb47d1be71c",
       "category": "papers",
       "source": "Skill 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "AAAI 2027 录用：自进化 Agent 中的“验证平台期”现象与溯源蒸馏",
       "summary": "针对自主改写 Skill 与工作流的自进化 Agent，该文在 AppWorld 环境中发现“验证平台期”：演化十轮后候选轨迹的 Oracle 覆盖率持续上升，但实际准确率明显滞后，差距从 8.7 扩至 23.8 分。论文提出回溯验证器蒸馏（RVD），利用执行与测试结果构建池内排序监督信号，在保持生成器冻结的前提下校准轻量验证器。",
       "takeaway": "自进化产品光堆 Skill 迭代不够，选优裁判跟不上会让新增能力全卡在候选池里无法变现。",
@@ -32,7 +69,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "跨厂商 8520 组实验实证：评估编码 Agent 成本的六大测量陷阱",
       "summary": "针对仅凭 Token 数估算 Agent 成本的行业盲区，本研究在五家厂商六款模型及四个开源框架上开展 8520 单元预注册实证，并经网关精确记录缓存账目。数据显示，程序化工具调用在第二套任务中为 DeepSeek 和 gpt-6-luna 分别降本 21.8% 与 16.6%，而在首套任务无显著差异；忽略缓存核算甚至会直接反转成本结论。",
       "takeaway": "别只看榜单单价给 Agent 算账，忽略 Prompt Cache 命中率与任务结构会让成本评估彻底失真。",
@@ -64,7 +101,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-08",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Cekura Bench：真实声学扰动下的实时语音 Agent 端到端评测基准",
       "summary": "针对实时语音 Agent 缺乏端到端工具校验与真实噪声测试的短板，Cekura Bench 构建了涵盖诊所预约与医保合规登记两类流程的 82 个多轮实时通话场景。基准直接对齐模拟后端接口，对 Agent 写入的工具参数进行精确评分，并将打断、静默与咳嗽等声学扰动锚定在对话脚本节点上以确保跨系统可比性，同时开源了测试用例、录音与逐通评分。",
       "takeaway": "语音客服的商用门槛不是听清话，而是在频繁打断下依然能把后端工具参数一字不差地写对。",
