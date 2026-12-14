@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:33:44.820Z",
+  "updatedAt": "2026-12-14T07:50:57.921Z",
   "companies": [
     {
       "id": "c-deepseek",
@@ -78,6 +78,12 @@
     }
   ],
   "papers": [
+    {
+      "id": "papers-1797234657919-247",
+      "name": "Prompt 优化",
+      "enabled": true,
+      "builtIn": false
+    },
     {
       "id": "p-agent-eval",
       "name": "Agent 评测",
