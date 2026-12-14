@@ -3,34 +3,26 @@
   "failed": [],
   "items": [
     {
-      "id": "6830ee931047cdfe4c50",
+      "id": "7c2157cb740103381172",
       "category": "papers",
-      "source": "Agent 评测",
+      "source": "Prompt 优化",
       "date": "2026-12-14",
       "bucket": "latest",
-      "title": "Beyond Recall：跨会话多模态智能体记忆细粒度基准（AAAI-27）",
-      "summary": "中科院自动化所与微软亚洲研究院推出被 AAAI-27 接收的长程智能体记忆基准 Beyond Recall。数据集由人类专家基于真实材料构建，含 1,865 张图像、85 份多页 PDF 与 314 段视频，组成 1,163 条跨时间会话轨迹及 1,269 组问答，覆盖检索、推理与管理 11 项任务。评测显示，现有记忆与检索系统虽能达到 70.0% 的完整证据召回率，但在证据齐全下的平均作答准确率仅 40.7%。",
-      "takeaway": "完整取回证据却仅答对 40.7%，说明长程记忆瓶颈在跨会话信息融合而非检索，别再只盯着 RAG 召回指标。",
+      "title": "Beyond Recall：AAAI-27 主会录用的跨会话多模态智能体长程记忆评测基准",
+      "summary": "针对现有记忆评测偏重纯文本或单轮短上下文的局限，AAAI-27 主会论文提出长程多模态记忆基准 Beyond Recall。数据集包含 1,865 张图像、85 份多页 PDF 与 314 段视频，由人类专家协同构造跨会话真实证据与干扰项，覆盖检索、推理、管理三维度共 11 项任务，强制模型跨时间整合图文音证据，避免纯文本捷径。",
+      "takeaway": "长期记忆产品若只测文本召回会严重高估上线表现，跨会话的图文视频混合索引与遗忘管理才是下一代 Agent 胜负手。",
       "links": [
         {
-          "label": "arXiv 原文",
+          "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.18117"
         },
         {
-          "label": "Beyond Recall 主页",
+          "label": "Beyond Recall 项目主页",
           "url": "https://beyond-recall.github.io/"
         }
       ],
       "tag": "arXiv:2612.18117 · Top 1",
       "keywords": [
-        {
-          "label": "中科院自动化所",
-          "type": "company"
-        },
-        {
-          "label": "微软亚洲研究院",
-          "type": "company"
-        },
         {
           "label": "Beyond Recall",
           "type": "product"
@@ -40,33 +32,62 @@
       "image": "https://arxiv.org/html/2612.18117v1/framework_correct_failure_overlap_compact.png"
     },
     {
+      "id": "9c1cc50363c2278be69e",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "SwingState：基于 2026 美国中期选举实战检验 AI 预测智能体的搜索与决策基准",
+      "summary": "CMU 推出动态预测智能体基准 SwingState，在 2026 美国中期选举前五周让 7 个大模型预测 506 场选情，以 Polymarket 赔率的 Brier 损失为锚点，并存档检索词与决策轨迹支持反事实回放。实验发现所有智能体平均误差均逊于市场价格，即便直接看到盘口报价也难跑赢，暴露出复杂搜索规划的短板。",
+      "takeaway": "面对动态信息流，研究型 Agent 常盲目调用搜索工具，把检索计划与信念修正做成可回放轨迹才是可控交付前提。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.17741"
+        },
+        {
+          "label": "SwingState 开源仓库",
+          "url": "https://github.com/nextBillyonair/SwingState"
+        }
+      ],
+      "tag": "arXiv:2612.17741 · Top 2",
+      "keywords": [
+        {
+          "label": "Carnegie Mellon Univer",
+          "type": "company"
+        },
+        {
+          "label": "SwingState",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.17741v1/teaser.png"
+    },
+    {
       "id": "bbcdf1393a9c9af563ec",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-10",
       "bucket": "latest",
-      "title": "CollaParte：非受控协作者时序偏移下的机器人策略评测基准",
-      "summary": "maum-ai 开源机器人双臂协作评测基准 CollaParte 及对应数据集，检验策略模型在人类或外部搭档节奏变化时的鲁棒性。基准固定搭档轨迹与分工，仅引入停顿、加速或减速等时序偏移。实验发现，当搭档在交接节点长停顿时，π0.5 策略成功率从 46% 骤降至 10%；若加入等待保持机制，成功率可恢复至 46%，暴露出当前具身模型对时间步绑定的脆弱性。",
-      "takeaway": "搭档一停顿成功率就从 46% 跌到 10%，具身与人机协作产品若只测理想同步轨迹，上线遇到节奏卡顿必翻车。",
+      "title": "CollaParte：揭露具身智能策略在搭档节奏突变时成功率暴跌的协同评测基准",
+      "summary": "针对人机协作中搭档节奏不可控的痛点，研究者基于双臂演示构建基准 CollaParte，让左臂执行策略、右臂模拟独立搭档随机停顿或变速。测试发现，若右臂在交接关键点长时间停顿，π0.5 成功率会从 46% 暴跌至 10%；而只要在等待期保持左臂静止即可恢复至 46%，暴露出当前具身策略对时序偏移极其脆弱。",
+      "takeaway": "多 Agent 与物理协作落地不能只看理想同步状态下的跑分，对外部等待和节奏偏移的容错机制往往决定真实可用性。",
       "links": [
         {
-          "label": "arXiv 原文",
+          "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.17541"
         },
         {
-          "label": "GitHub 代码与数据",
+          "label": "CollaParte 开源代码",
           "url": "https://github.com/worv-ai/collaparte"
         }
       ],
-      "tag": "arXiv:2612.17541 · Top 2",
+      "tag": "arXiv:2612.17541 · Top 3",
       "keywords": [
         {
           "label": "maum-ai",
           "type": "company"
-        },
-        {
-          "label": "π0.5",
-          "type": "model"
         },
         {
           "label": "CollaParte",
