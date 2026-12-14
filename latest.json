@@ -3,11 +3,85 @@
   "failed": [],
   "items": [
     {
+      "id": "6830ee931047cdfe4c50",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-14",
+      "bucket": "latest",
+      "title": "Beyond Recall：跨会话多模态智能体记忆细粒度基准（AAAI-27）",
+      "summary": "中科院自动化所与微软亚洲研究院推出被 AAAI-27 接收的长程智能体记忆基准 Beyond Recall。数据集由人类专家基于真实材料构建，含 1,865 张图像、85 份多页 PDF 与 314 段视频，组成 1,163 条跨时间会话轨迹及 1,269 组问答，覆盖检索、推理与管理 11 项任务。评测显示，现有记忆与检索系统虽能达到 70.0% 的完整证据召回率，但在证据齐全下的平均作答准确率仅 40.7%。",
+      "takeaway": "完整取回证据却仅答对 40.7%，说明长程记忆瓶颈在跨会话信息融合而非检索，别再只盯着 RAG 召回指标。",
+      "links": [
+        {
+          "label": "arXiv 原文",
+          "url": "https://arxiv.org/abs/2612.18117"
+        },
+        {
+          "label": "Beyond Recall 主页",
+          "url": "https://beyond-recall.github.io/"
+        }
+      ],
+      "tag": "arXiv:2612.18117 · Top 1",
+      "keywords": [
+        {
+          "label": "中科院自动化所",
+          "type": "company"
+        },
+        {
+          "label": "微软亚洲研究院",
+          "type": "company"
+        },
+        {
+          "label": "Beyond Recall",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "memory_graph",
+      "image": "https://arxiv.org/html/2612.18117v1/framework_correct_failure_overlap_compact.png"
+    },
+    {
+      "id": "bbcdf1393a9c9af563ec",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-10",
+      "bucket": "latest",
+      "title": "CollaParte：非受控协作者时序偏移下的机器人策略评测基准",
+      "summary": "maum-ai 开源机器人双臂协作评测基准 CollaParte 及对应数据集，检验策略模型在人类或外部搭档节奏变化时的鲁棒性。基准固定搭档轨迹与分工，仅引入停顿、加速或减速等时序偏移。实验发现，当搭档在交接节点长停顿时，π0.5 策略成功率从 46% 骤降至 10%；若加入等待保持机制，成功率可恢复至 46%，暴露出当前具身模型对时间步绑定的脆弱性。",
+      "takeaway": "搭档一停顿成功率就从 46% 跌到 10%，具身与人机协作产品若只测理想同步轨迹，上线遇到节奏卡顿必翻车。",
+      "links": [
+        {
+          "label": "arXiv 原文",
+          "url": "https://arxiv.org/abs/2612.17541"
+        },
+        {
+          "label": "GitHub 代码与数据",
+          "url": "https://github.com/worv-ai/collaparte"
+        }
+      ],
+      "tag": "arXiv:2612.17541 · Top 2",
+      "keywords": [
+        {
+          "label": "maum-ai",
+          "type": "company"
+        },
+        {
+          "label": "π0.5",
+          "type": "model"
+        },
+        {
+          "label": "CollaParte",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.17541v1/partner_conditions.svg"
+    },
+    {
       "id": "54eafbcff74eefacd67f",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-09",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "SearchEvo 推出七层脚手架自演化框架：解耦评测与执行，27B 模型搜索表现反超超大模型",
       "summary": "快手 KlingAI 团队针对开放网页搜索 Agent 提出测试时脚手架递归自改进（Harness RSI）框架 SearchEvo。该框架将沙盒与裁判等 3 层“锁定评测层”与工具、记忆等 4 层“可演化执行层”因果解耦，利用无裁判执行信号实施自底向上归因诊断与单层账本更新。在 DRACO、ResearchRubrics 与 BrowseComp 等基准评测中，冻结权重的 27B 模型表现超越 552B 大模型基线，DRACO 提升 10.1 分，工具调用减少 6.9 倍，端到端成本降低 57%。",
       "takeaway": "深搜场景的产品护城河不在卷基座参数，而在动态脚手架调度；解耦固定评测与可演化执行层，可用 27B 小模型实现低成本高精确度闭环。",
