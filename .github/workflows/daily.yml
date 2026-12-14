@@ -1,11 +1,7 @@
 name: Daily AI brief
 on:
+  # Scheduled daily at 10:00 Asia/Shanghai via Cloudflare Worker (ai-daily-brief-cron -> workflow_dispatch)
   workflow_dispatch:
-  schedule:
-    # 02:17 UTC = 每天北京时间 10:17 兜底（Cloudflare 10:00 主跑已生成则幂等跳过，不重复调用）
-    - cron: '17 2 * * *'
-    # 03:23 UTC = 每天北京时间 11:23 二级兜底
-    - cron: '23 3 * * *'
   push:
     branches: [main]
     paths: [index.html, latest.json, sources.json, scripts/generate.py, .github/workflows/daily.yml]
