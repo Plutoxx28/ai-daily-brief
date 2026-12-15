@@ -1,13 +1,321 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "failed": [],
   "items": [
+    {
+      "id": "60a661c22134f2dafd63",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-15",
+      "bucket": "latest",
+      "title": "OpenAI 推出 Mac 实时桌面操控工具 Skydive，并明确不追求完全递归自我改进",
+      "summary": "OpenAI 为 macOS 版 ChatGPT 推出实时桌面操控功能 Skydive，基于 GPT-6 以连续视频流替代间歇截图，支持语音或文字实时指挥，基准任务速度较旧版快 5 倍以上，配双层实时风控并率先向 Business Premium 及部分 Pro 用户开放。同日 OpenAI 声明不追求完全递归自我改进，将 RSI 团队更名为 Research Intelligence，要求大规模训练与部署前必须通过人工安全评估。",
+      "takeaway": "桌面 Agent 终于摆脱慢吞吞的截图轮询，靠流式视觉与语音抢占操作系统入口，但高危动作确认与按周计费仍是商业化卡点。",
+      "links": [
+        {
+          "label": "Meet Skydive 发布",
+          "url": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "拒走完全递归自我改进",
+          "url": "https://openai.com/index/preserving-human-understanding"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "GPT-6",
+          "type": "model"
+        },
+        {
+          "label": "Skydive",
+          "type": "product"
+        },
+        {
+          "label": "ChatGPT",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "is_lead": true,
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "83ee1061d14cb17c684a",
+      "category": "companies",
+      "source": "DeepSeek",
+      "date": "2026-12-14",
+      "bucket": "latest",
+      "title": "DeepSeek 发布 V4.1-Flash-1214：并行工具调用提速，OSWorld V2.1 达 83.3",
+      "summary": "DeepSeek 开源发布基于 NVIDIA GPU 与昇腾 950DT 联合训练的 DeepSeek-V4.1-Flash-1214，API 沿用 deepseek-flash 且价格不变。新版以并行工具调用大幅压低端到端耗时，强化长程桌面操控（兼容 Codex、Claude Code 等）、3D 动态视频重建及内核开发能力；Terminal-Bench 4.1 达 61.1，OSWorld V2.1 离线子集达 83.3，THU-ResearchMath 达 65.7。",
+      "takeaway": "小模型靠并行工具调用直接把端到端等待砍半，且原生兼容主流 Agent 脚手架，低价高并发场景会倒逼闭源旗舰降价。",
+      "links": [
+        {
+          "label": "官方更新公告",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "DeepSeek",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-12",
+          "type": "model"
+        },
+        {
+          "label": "DeepSeek Harness",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"
+    },
+    {
+      "id": "49d77041ad6be12cbb90",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-14",
+      "bucket": "latest",
+      "title": "Anthropic 为 Claude 企业版上线自动模型路由，并开放手机端自定义微件测试",
+      "summary": "Anthropic 为 Claude Enterprise 上线 Auto 模型路由（Beta），打通 Chat 与 Cowork，按任务自动调度 Haiku 5.5、Sonnet 5.5 或 Opus 5.5，零额外路由费且锁定单会话模型以保住 Prompt Cache。同日面向 Pro/Max/Ultra 开放手机桌面微件测试，用户对话即可生成自动刷新的 iOS 与 Android 小组件，支持接入已授权应用数据。",
+      "takeaway": "企业端用自动路由替管理员兜底预算与缓存命中，C 端用可刷新微件把对话变成桌面常驻入口，产品分层打法很清晰。",
+      "links": [
+        {
+          "label": "企业版自动模型路由",
+          "url": "https://claude.com/resources/articles/auto-model-router"
+        },
+        {
+          "label": "手机自定义微件 Beta",
+          "url": "https://claude.com/resources/articles/make-widgets"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "type": "model"
+        },
+        {
+          "label": "Claude Enterprise",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://claude.com/resources/articles/auto-model-router/opengraph-image/og"
+    },
+    {
+      "id": "f47611f37a5822744128",
+      "category": "companies",
+      "source": "Meta",
+      "date": "2026-12-15",
+      "bucket": "latest",
+      "title": "Meta 开源形式化代码证明工具链 code-proof，并推进 AI 隐私漏洞自动审计",
+      "summary": "Meta 开源 AI 形式化代码验证工具链，含 Leanified Hoare Logic（LHL）、C 验证器 ProofCert、Agent 技能包 code-proof 及语义测试工具 muta-assist，使 Agent 能证明代码安全属性对所有输入成立而非仅靠单测。同时 Meta 工程团队公开 AI 隐私漏洞审计管线实验，将海量隐私合规条文自动转化为可执行用例并持续扫描代码库。",
+      "takeaway": "把形式化验证封装成 Agent 可调用的 Skill，是用数学确定性对冲 AI 写代码概率风险的务实路线，安全团队可直接接入 CI。",
+      "links": [
+        {
+          "label": "Code Proof 开源工具链",
+          "url": "https://research.meta.ai/blog/code-proof-for-everybody"
+        },
+        {
+          "label": "AI 隐私漏洞发现管线",
+          "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Meta",
+          "type": "company"
+        },
+        {
+          "label": "ProofCert",
+          "type": "product"
+        },
+        {
+          "label": "code-proof",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://research.meta.ai/articles/code-proof-for-everybody/social/code-proof-social-v1.webp"
+    },
+    {
+      "id": "aa672e04a7cba1876e95",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-14",
+      "bucket": "latest",
+      "title": "Google 详解领域定制 Agent 评测调优，并联合 MIT、Cisco 发布 ARD 智能体发现架构",
+      "summary": "Google 开发者博客公布两项工程实践：一是演示如何超越通用 AutoRaters，用编码 Agent 技能排查失败轨迹，在 Gemini 评测服务中编排确定性检查与多步裁判并校准人工标签；二是联合 MIT Media Lab 与 Cisco 发布互联架构，通过 Agentic Resource Discovery（ARD）与可验证治理，打通企业 AI Catalog 与外部智能体发现。",
+      "takeaway": "通用自动评分救不了线上效果，评测必须下沉到业务规则与轨迹校准；ARD 则在替跨组织 Agent 铺设发现与治理标准。",
+      "links": [
+        {
+          "label": "定制 Agent 评测指标",
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+        },
+        {
+          "label": "ARD 与 AI Catalog 架构",
+          "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "Gemini",
+          "type": "model"
+        },
+        {
+          "label": "Evaluation Service",
+          "type": "product"
+        },
+        {
+          "label": "AI Catalog",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/hero_y1_w2_cards_calm_icons_1600x.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "f01c47bec9469f5a570f",
+      "category": "blogs",
+      "source": "Anthropic Engineering",
+      "date": "2026-12-14",
+      "bucket": "latest",
+      "title": "Anthropic 一线部署复盘：15 个企业 Agent 项目中 14 个卡在基础设施而非模型",
+      "summary": "Anthropic 前线部署工程师复盘指出，15 个企业 Agent 项目中 14 个受阻于基建而非模型构建，曾有项目仅等数据权限与 MCP 服务就延误 2 至 5 个月。文章给出上线前必齐的七层底座：后端 API 与限流配额、测试库与业务专家工时、受控 MCP 网关、Agent 运行时、全链路可观测性，以及由 20~50 条真实故障构建的起始评测集。",
+      "takeaway": "企业 Agent 交付周期的大头根本不在调 Prompt，立项第一天就该把权限、测试集和 MCP 网关当成硬性前置条件来卡。",
+      "links": [
+        {
+          "label": "企业 Agent 基建七层清单",
+          "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Platform",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build/opengraph-image/og"
+    },
+    {
+      "id": "d0aa2afe8ab8c8d75e44",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "RSI-Compass：面向自主科研与递归自我改进（RSI）的可扩展评测框架",
+      "summary": "针对现有自主科研基准冻结模型且只评单次任务结果、难以检验能力迁移与复利增长的盲区，Hypervolve AI 提出开源可扩展评测框架 RSI-Compass。该套件面向长程机器学习与科学工作流，系统性度量智能体在跨任务经验积累、自我改进（SI）及递归自我改进（RSI）闭环中的真实增益是否可复用、可叠加，已获 HF Daily Papers 16 赞并开源框架代码。",
+      "takeaway": "从测单次任务准确率转向测智能体能否把经验复利化，这是评估长程自主科研 Agent 商业潜力的分水岭。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.18769"
+        },
+        {
+          "label": "GitHub 开源框架",
+          "url": "https://github.com/hypervolve-ai/rsi-compass"
+        }
+      ],
+      "tag": "arXiv:2612.18769 · Top 1",
+      "keywords": [
+        {
+          "label": "Hypervolve AI",
+          "type": "company"
+        },
+        {
+          "label": "RSI-Compass",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.18769v1/fig1_teaser.png"
+    },
+    {
+      "id": "fbde3626d54530617f41",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-08",
+      "bucket": "latest",
+      "title": "Vibrics：基于冻结评分细则的视频生成管线过程级评测与诊断框架",
+      "summary": "现有视频生成评测多盯最终成片，忽略指令细节与中间管线故障。Vibrics 根据原始用户需求与参考素材动态构建并在审视候选视频前冻结专属评分细则（Rubric），再由 Judge Agent 跨改写后提示词、流程轨迹与生成视频收集音画证据，输出需求满足度（Fulfillment）、画面工艺（Craft）与综合效用分，并与人类审美偏好对齐，代码已开源。",
+      "takeaway": "先冻结需求细则再取证打分、把改写 Prompt 也纳入归因，为多阶段生成产品提供了可落地的坏例诊断闭环。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.12662"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/Siaaaaaa1/vibrics-project"
+        }
+      ],
+      "tag": "arXiv:2612.12662 · Top 2",
+      "keywords": [
+        {
+          "label": "Vibrics",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.12662v1/fig1_overview.png"
+    },
+    {
+      "id": "17000929fda63d775f5e",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-09",
+      "bucket": "latest",
+      "title": "DecisionScore：用低成本决策模型替代自回归 LLM-as-a-Judge 评测摘要",
+      "summary": "针对 PLM 裁判泛化弱而 LLM-as-a-Judge 推理昂贵的痛点，北卡罗来纳大学夏洛特分校提出 Decision-as-a-Judge 范式及开源框架 DecisionScore，利用后训练决策模型直接输出答案概率而非自回归生成。实验表明零样本 DecisionScore-ZS 在忠实度评测上击败所有基线且 API 成本低至 G-Eval 的 1/70，微调版 DecisionScore-FT 仅 2B 参数即可本地统一评测。",
+      "takeaway": "用输出概率的 2B 决策模型把裁判成本打到 G-Eval 的 1/70，线上全量质检与高频回归测试终于算得过账来。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.15773"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/HaohanYuan01/DecisionScore"
+        }
+      ],
+      "tag": "arXiv:2612.15773 · Top 3",
+      "keywords": [
+        {
+          "label": "UNC Charlotte",
+          "type": "company"
+        },
+        {
+          "label": "DecisionScore",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.15773v1/DS-Fig2-3layer.drawio.png"
+    },
     {
       "id": "7c2157cb740103381172",
       "category": "papers",
       "source": "Prompt 优化",
       "date": "2026-12-14",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Beyond Recall：AAAI-27 主会录用的跨会话多模态智能体长程记忆评测基准",
       "summary": "针对现有记忆评测偏重纯文本或单轮短上下文的局限，AAAI-27 主会论文提出长程多模态记忆基准 Beyond Recall。数据集包含 1,865 张图像、85 份多页 PDF 与 314 段视频，由人类专家协同构造跨会话真实证据与干扰项，覆盖检索、推理、管理三维度共 11 项任务，强制模型跨时间整合图文音证据，避免纯文本捷径。",
       "takeaway": "长期记忆产品若只测文本召回会严重高估上线表现，跨会话的图文视频混合索引与遗忘管理才是下一代 Agent 胜负手。",
@@ -36,7 +344,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "SwingState：基于 2026 美国中期选举实战检验 AI 预测智能体的搜索与决策基准",
       "summary": "CMU 推出动态预测智能体基准 SwingState，在 2026 美国中期选举前五周让 7 个大模型预测 506 场选情，以 Polymarket 赔率的 Brier 损失为锚点，并存档检索词与决策轨迹支持反事实回放。实验发现所有智能体平均误差均逊于市场价格，即便直接看到盘口报价也难跑赢，暴露出复杂搜索规划的短板。",
       "takeaway": "面对动态信息流，研究型 Agent 常盲目调用搜索工具，把检索计划与信念修正做成可回放轨迹才是可控交付前提。",
@@ -69,7 +377,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-10",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "CollaParte：揭露具身智能策略在搭档节奏突变时成功率暴跌的协同评测基准",
       "summary": "针对人机协作中搭档节奏不可控的痛点，研究者基于双臂演示构建基准 CollaParte，让左臂执行策略、右臂模拟独立搭档随机停顿或变速。测试发现，若右臂在交接关键点长时间停顿，π0.5 成功率会从 46% 暴跌至 10%；而只要在等待期保持左臂静止即可恢复至 46%，暴露出当前具身策略对时序偏移极其脆弱。",
       "takeaway": "多 Agent 与物理协作落地不能只看理想同步状态下的跑分，对外部等待和节奏偏移的容错机制往往决定真实可用性。",
@@ -875,35 +1183,6 @@
       "image": "https://arxiv.org/html/2612.15228v1/roboexam_overview.png"
     },
     {
-      "id": "0688bf351e6f00e8c8c2",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Mind the Floor：揭示时序视频理解基准中“盲猜”拿高分的统计漏洞",
-      "summary": "研究者开源审计工具 Mind the Floor，对 15 个时序视频定位基准展开“盲基线”验证。结果显示，完全不看任何视频帧、仅靠标注时长与边界分布规律的盲预测器，在 9 个核心基准中能拿下最高分中位数的 79%，并在 6 个基准上反超多数开源视频大模型；前沿模型在 ActivityNet Captions 上也仅比“返回整段视频”高 3~4 分，直接戳破多模态榜单的先验水分。",
-      "takeaway": "选型或自建多模态 Agent 评测集前必须先跑“零输入盲基线”，否则高分榜单测出的只是标注分布惯性。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.11940"
-        },
-        {
-          "label": "GitHub 审计代码",
-          "url": "https://github.com/MonishSoundarRaj/mind-the-floor"
-        }
-      ],
-      "tag": "arXiv:2612.11940 · Top 3",
-      "keywords": [
-        {
-          "label": "ActivityNet Captions",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.11940v1/fig1_teaser.svg"
-    },
-    {
       "id": "20b6340d8cc2c21cd1ce",
       "category": "companies",
       "source": "Anthropic",
@@ -1409,94 +1688,6 @@
       "image": "https://claude.ai/images/claude_ogimage.png"
     },
     {
-      "id": "5fce4384ba25537bb3bf",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Anthropic 前线工程团队公开企业级 AI Agent 从立项到上线的 5 阶段 13 步手册",
-      "summary": "Anthropic 前线工程（FDE）团队拆解企业 Agent 交付 5 阶段 13 步手册，指出原型开发只需数天，真正卡住上线的是权限接入、专家评审与验收标准锁定。团队建议用线上真实数据快照而非手工用例建评测集，在影子模式下双轨打分，且常规确定性任务应直接写代码而非硬上 Agent。",
-      "takeaway": "企业 Agent 交付周期卡在组织审批与真数据评测而非模型智商，先画清“不用 Agent 的确定性边界”最省成本。",
-      "links": [
-        {
-          "label": "企业 Agent 交付手册",
-          "url": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents/opengraph-image/og"
-    },
-    {
-      "id": "6bab5fedd16c5bda0456",
-      "category": "x",
-      "source": "@GoogleCloudTech",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Google Cloud 工程师拆解生产级 Agent 循环：顶级 Harness 稳定胜过裸模型",
-      "summary": "Google Cloud 工程师拆解生产级 Agent 循环，指出“中等模型配顶级 Harness 胜过顶级模型配糟糕 Harness”。底层仅是模型与 CLI、MCP 构成的 while 循环，可靠性依赖外围四层：Learn（AGENTS.md 与按需加载）、Guard（确定性回归测试）、Review（独立审查与视觉验图）及 Score（轨迹断言防静默回退）。",
-      "takeaway": "模型推理能力趋同后，围绕上下文裁剪、独立验图与回归测试的 Harness 工程才是产品稳定性的真正壁垒。",
-      "links": [
-        {
-          "label": "生产级 Agent 架构原帖",
-          "url": "https://x.com/GoogleCloudTech/status/2129999268446400616"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google Cloud",
-          "type": "company"
-        }
-      ],
-      "visual_motif": "cloud_agent"
-    },
-    {
-      "id": "f58a10df17fc04669596",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Armil：引入独立算子验证门控的可验证 AI 基础设施递归自优化系统",
-      "summary": "模型自主优化自身推理内核与运行时时，若仅凭聚合指标晋级极易引入静默数值错误并污染后续基线。INTOSYN AI Labs 提出 Armil 与独立算子验证器 Aritheia，只有通过严格正确性校验的改写版本才会被控制器晋级。实测 DeepSeek V4.1 Flash 在保持 1M 上下文下跨 11 个迭代版本自主优化 8 卡服务栈，吞吐量飙升 10.17 倍。",
-      "takeaway": "AI 自主改写底层算子已带来十倍级吞吐红利，但生产落地的前提是把不可绕过的数值正确性门控焊死在发布流里。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.11567"
-        },
-        {
-          "label": "Aritheia 开源验证器",
-          "url": "https://github.com/INTOSYN/aritheia"
-        }
-      ],
-      "tag": "arXiv:2612.11567 · Top 3",
-      "keywords": [
-        {
-          "label": "INTOSYN AI Labs",
-          "type": "company"
-        },
-        {
-          "label": "DeepSeek V4.1 Flash",
-          "type": "model"
-        },
-        {
-          "label": "Armil",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "chip_compute",
-      "image": "https://arxiv.org/html/2612.11567v1/figure-1.svg"
-    },
-    {
       "id": "59981fa70074f7da7937",
       "category": "papers",
       "source": "Skill 评测",
@@ -1578,67 +1769,6 @@
       "image": "https://research.meta.ai/articles/muse-ember-1-1/social/muse-ember-1-1-social-v1.jpg"
     },
     {
-      "id": "9b05e66de4abcc1a439a",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Anthropic 工程师拆解企业级 AI Agent 落地五阶段：原型只需几天，卡点全在模型之外",
-      "summary": "Anthropic 前线部署工程师（FDE）公开将企业想法推进至生产级 Agent 的五阶段 13 步方法论：筛选（过滤仅需规则代码即可解决的伪需求）、摸底与锁定验收标准、基于真实生产数据建评测集并在生产环境「影子运行」、明确拍板人与回滚预案的上线门禁，以及持续质检与 SOP 双向同步。团队指出原型常在数天内完成，真正耗时的是系统权限、专家标注与合规签字。",
-      "takeaway": "做 B 端 Agent 产品别把全部资源砸在提词和模型，先锁死验收标准、打通影子运行和回滚机制，才能跨过上线死亡谷。",
-      "links": [
-        {
-          "label": "FDE Agent 落地指南",
-          "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Platform",
-          "type": "product"
-        },
-        {
-          "label": "MCP",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents/opengraph-image/og"
-    },
-    {
-      "id": "e284c829a932d65af25e",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "DejaVuBench：超长周期任务流下，Agent 的经验记忆系统依然不可靠",
-      "summary": "NVIDIA 推出超长周期经验迁移基准 DejaVuBench，覆盖数据科学、金融 API、工单运维、算法优化与软件工程 6 大套件，单次运行处理 600 万至 3500 万新 token（远超 1M 上下文窗口）并植入中途策略变更与无关干扰。对 9 款前沿及开源模型对比发现，现有上下文学习与外部记忆系统在长任务流中极不稳定，不同随机种子因留存经验差异导致成功率持续分化。",
-      "takeaway": "长周期记忆产品不能只靠自动摘要和检索召回，经验污染与种子级方差会直接击穿跨周任务流的稳定性。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.10884"
-        }
-      ],
-      "tag": "arXiv:2612.10884 · Top 1",
-      "keywords": [
-        {
-          "label": "NVIDIA",
-          "type": "company"
-        },
-        {
-          "label": "DejaVuBench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "memory_graph",
-      "image": "https://arxiv.org/html/2612.10884v1/cross-task-and-cross-attempt-transfer-v2.png"
-    },
-    {
       "id": "ee55a59e0c46f498382b",
       "category": "papers",
       "source": "Agent 评测",
@@ -1676,35 +1806,6 @@
       "image": "https://arxiv.org/html/2612.09954v1/fig1_reference_relative_bands20.svg"
     },
     {
-      "id": "bf0a4f003b74f82b0514",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "GigaEvo-Robotics：从失败轨迹提炼可复用技能的成对回归评测框架",
-      "summary": "该研究提出面向长程操作的智能体演化与技能评测框架 GigaEvo-Robotics，将代码智能体、轨迹驱动的程序修正与质量-多样性搜索结合。通过在完全一致的任务配置下对父代与子代控制器进行成对 rollout 评测，系统精准定位能力改进与功能退化，并将搜索过程中的失败教训与成功策略沉淀为可执行技能库，已在仿真及真机任务中验证复用效果。",
-      "takeaway": "把每次失败 rollout 和父代做同条件对照审计，比单纯看最终通过率更能防止技能库迭代时的隐性退化。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.02290"
-        },
-        {
-          "label": "GitHub 开源代码",
-          "url": "https://github.com/CognitiveAISystems/GigaEvo-Robotics"
-        }
-      ],
-      "tag": "arXiv:2612.02290 · Top 3",
-      "keywords": [
-        {
-          "label": "GigaEvo-Robotics",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.02290v2/gigaevo-robotics-method.png"
-    },
-    {
       "id": "481e091f1c7f316fd4e1",
       "category": "papers",
       "source": "Agent 评测",
@@ -1727,43 +1828,6 @@
         }
       ],
       "visual_motif": "benchmark"
-    },
-    {
-      "id": "3ac6f8e9cf457e0b3b44",
-      "category": "companies",
-      "source": "Meta",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "Meta 个人智能体 Muse 正式登陆欧盟：Muse Spark 驱动、独立云端沙箱运行",
-      "summary": "Meta 面向欧盟 18 岁以上用户推出个人智能体 Muse，覆盖 App、网页端及 WhatsApp，后续将登陆 AI 眼镜。Muse 由 Meta Superintelligence Labs 首款智能体模型 Muse Spark 驱动，可在后台跨应用与网站执行多步任务；每位用户享有与广告系统隔离的独立云端虚拟机，发邮件或付款前强制人工确认，基础版免费并提供订阅档位。",
-      "takeaway": "把隔离云电脑塞进 WhatsApp 并强制付款审批，Meta 用隐私沙箱拿下欧盟异步 Agent 入口，渠道分发壁垒远比模型关键。",
-      "links": [
-        {
-          "label": "Meta 官方公告",
-          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Meta",
-          "type": "company"
-        },
-        {
-          "label": "Muse Spark",
-          "type": "model"
-        },
-        {
-          "label": "Muse",
-          "type": "product"
-        },
-        {
-          "label": "WhatsApp",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "is_lead": true,
-      "image": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200"
     },
     {
       "id": "4b34816e246e10b279f1",
@@ -1796,42 +1860,6 @@
       ],
       "visual_motif": "workspace",
       "image": "https://assets.claude.com/01e815051b3b115d141746f140dfbfedf31cf49f.jpg"
-    },
-    {
-      "id": "474f65884e521b1380a2",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-07",
-      "bucket": "recent",
-      "title": "OpenAI 联合微软、NVIDIA 与 Notion 推动 Agent 上下文互操作标准",
-      "summary": "OpenAI、Microsoft、NVIDIA 与 Notion 联合发布 Interoperable Context 公开信，承诺扩展跨平台 Agent 标准，支持 MCP、AGENTS.md、Agent Skills 与 Agent Plugins 等协议，使知识库、技能指令与工作产物可在不同 Agent 间迁移复用；对话历史、记忆与个性化状态仍由各平台保留私有，并开放工作组邀请生态伙伴加入。",
-      "takeaway": "开放技能与文档格式换取企业降本接入，却刻意锁死用户长期记忆，各家真正争夺的护城河已转向私有上下文资产。",
-      "links": [
-        {
-          "label": "跨平台上下文互操作联合声明",
-          "url": "https://interoperable-context.org/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "Microsoft",
-          "type": "company"
-        },
-        {
-          "label": "NVIDIA",
-          "type": "company"
-        },
-        {
-          "label": "MCP",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "memory_graph",
-      "image": "https://interoperable-context.org/opengraph-image.png?40c4b5e1e0a11caf"
     }
   ]
 }
