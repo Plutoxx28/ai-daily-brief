@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:32:07.604Z",
+  "updatedAt": "2026-12-16T02:36:00.000Z",
   "companies": [
     {
       "id": "c-deepseek",
@@ -91,6 +91,13 @@
       "note": "Agent Skill Evaluation & Evolution",
       "enabled": true,
       "builtIn": true
+    },
+    {
+      "id": "p-prompt-opt",
+      "name": "Prompt 优化",
+      "note": "Automatic Prompt Optimization & Design",
+      "enabled": true,
+      "builtIn": false
     }
   ],
   "paperBlocklist": [

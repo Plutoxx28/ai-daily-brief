@@ -414,15 +414,18 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None, 
             continue
         if category == "papers":
             hay = f"{title} {summary}"
+            topics_low = " ".join(paper_keywords or []).lower()
             extra_pat = ""
             if paper_keywords:
                 cleaned_kws = [re.escape(k) for k in paper_keywords if re.match(r"^[A-Za-z0-9_-]+$", k)]
                 if cleaned_kws:
                     extra_pat = "|" + "|".join(cleaned_kws)
-            if not (
+            is_eval_match = bool(
                 re.search(rf"\b(agent|agents|agentic|skill|skills|rag|prompt{extra_pat})\b", hay, re.I)
                 and re.search(r"\b(evaluat\w*|benchmark\w*|verif\w*|evolv\w*|evolution)\b", hay, re.I)
-            ):
+            )
+            is_prompt_match = "prompt" in topics_low and bool(PROMPT_TOPIC_TITLE_RE.search(title))
+            if not (is_eval_match or is_prompt_match):
                 continue
         stamp = (
             entry.findtext("pubDate")
@@ -463,7 +466,7 @@ def read_feed(category: str, source: str, url: str, today, paper_keywords=None, 
             img_url = page_og
         row = dict(
             category=category,
-            source=source,
+            source=classify_paper_topic(title, summary, paper_keywords) if (category == "papers" and paper_keywords) else source,
             date=(today if age < 0 else date).isoformat(),
             age=max(0, age),
             title=title,
@@ -745,6 +748,65 @@ EVAL_BODY_RE = re.compile(
     r"\b(new\s+benchmark|propose\s+(?:a|an)\s+[\w\-\s]{0,24}benchmark|introduce\s+[\w\-\s]{0,24}benchmark|llm-as-a-judge|agent-as-a-verifier|leaderboard|agent\s+harness|eval\s+suite|evaluation\s+benchmark|evaluation\s+framework|test\s+suite|failure\s+mode|user\s+simulator)\b",
     re.I,
 )
+PROMPT_TOPIC_TITLE_RE = re.compile(
+    r"\b(prompt\s+(?:optimiz\w*|engineer\w*|tun\w*|evolv\w*|evolution|search|refin\w*|design|compress\w*|rewrit\w*|learn\w*|generat\w*)|auto(?:matic|mated)?\s+prompt\w*|meta[- ]?prompt\w*|system\s+prompt\w*|dspy|gepa|提示词优化|提示词工程)\b",
+    re.I,
+)
+PROMPT_TOPIC_BODY_RE = re.compile(
+    r"\b(prompt\s+optimiz\w*|automatic\s+prompt|prompt\s+evolution|meta[- ]?prompt\w*|system\s+prompt\s+(?:optimiz\w*|design|tun\w*)|dspy)\b",
+    re.I,
+)
+SKILL_TOPIC_RE = re.compile(r"\b(skill|skills|antiskill\w*|skillbench|skill\w*\s+(?:eval\w*|evol\w*|bench\w*|extract\w*|distill\w*|librar\w*))\b", re.I)
+RAG_TOPIC_RE = re.compile(r"\b(rag|retrieval[- ]augmented)\b", re.I)
+MULTI_AGENT_TOPIC_RE = re.compile(r"\b(multi[- ]?agent\w*|agent\s+swarm|collaborative\s+agents?)\b", re.I)
+
+
+def matches_paper_scope(title: str, summary: str, enabled_paper_topics: list) -> bool:
+    hay = f"{title} {summary}"
+    if EVAL_TITLE_RE.search(title) or EVAL_BODY_RE.search(hay):
+        return True
+    topics_low = " ".join(enabled_paper_topics or []).lower()
+    if "prompt" in topics_low and (PROMPT_TOPIC_TITLE_RE.search(title) or PROMPT_TOPIC_BODY_RE.search(hay)):
+        return True
+    return False
+
+
+def classify_paper_topic(title: str, summary: str, enabled_paper_topics: list) -> str:
+    """Assign the best matching enabled paper topic based on actual paper content (never blindly index 0)."""
+    topics = [str(t).strip() for t in (enabled_paper_topics or []) if str(t).strip()]
+    if not topics:
+        return "Agent 评测"
+    prompt_t = next((t for t in topics if "prompt" in t.lower() or "提示词" in t), "")
+    skill_t = next((t for t in topics if "skill" in t.lower() or "技能" in t), "")
+    rag_t = next((t for t in topics if "rag" in t.lower() or "检索" in t), "")
+    multi_t = next((t for t in topics if "multi-agent" in t.lower() or "multi agent" in t.lower() or "多智能体" in t), "")
+    agent_t = next((t for t in topics if "agent" in t.lower() and t != multi_t), "") or next(
+        (t for t in topics if "agent" in t.lower()), ""
+    )
+    fallback_t = agent_t or skill_t or topics[0]
+
+    # 1. Strong title-first classification
+    if prompt_t and PROMPT_TOPIC_TITLE_RE.search(title or ""):
+        return prompt_t
+    if skill_t and SKILL_TOPIC_RE.search(title or ""):
+        return skill_t
+    if rag_t and RAG_TOPIC_RE.search(title or ""):
+        return rag_t
+    if multi_t and MULTI_AGENT_TOPIC_RE.search(title or ""):
+        return multi_t
+
+    # 2. Body-level classification
+    body = summary or ""
+    if prompt_t and PROMPT_TOPIC_BODY_RE.search(body) and not SKILL_TOPIC_RE.search(title or ""):
+        return prompt_t
+    if rag_t and RAG_TOPIC_RE.search(body):
+        return rag_t
+    if multi_t and MULTI_AGENT_TOPIC_RE.search(body):
+        return multi_t
+    if skill_t and SKILL_TOPIC_RE.search(body):
+        return skill_t
+
+    return fallback_t
 TOP_ORG_RE = re.compile(
     r"\b(openai|anthropic|google|deepmind|meta|microsoft|arena|lmsys|metr|epoch\s*ai|scale\s*ai|seal|allenai|ai2|stanford|cmu|carnegie mellon|berkeley|mit|tsinghua|peking|alibaba|qwen|bytedance|deepseek|mila|eth zurich|oxford|cambridge|nvidia|apple|aws|amazon|princeton|harvard|nyu|hugging\s*face)\b",
     re.I,
@@ -797,9 +859,6 @@ def decode_js_str(raw: str) -> str:
 def parse_alphaxiv_explore_html(page_html: str, today, enabled_paper_topics: list) -> list:
     if not page_html or not enabled_paper_topics:
         return []
-    default_topic = enabled_paper_topics[0]
-    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
-    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
 
     # 1. Extract paper-version metadata (sourceId, date, title, abstract)
     vers = {}
@@ -835,7 +894,7 @@ def parse_alphaxiv_explore_html(page_html: str, today, enabled_paper_topics: lis
         if not title:
             continue
         hay = f"{title} {summary}"
-        if not (EVAL_TITLE_RE.search(title) or EVAL_BODY_RE.search(hay)):
+        if not matches_paper_scope(title, summary, enabled_paper_topics):
             continue
         dt = parse_dt(stamp)
         date = dt.astimezone(ZONE).date() if dt else today
@@ -843,11 +902,10 @@ def parse_alphaxiv_explore_html(page_html: str, today, enabled_paper_topics: lis
         if age > 7:
             continue
         cc, pv, v7, org_name = mets.get(aid, (0, 0, 0, ""))
-        is_skill = bool(re.search(r"\bskill\w*\b", hay, re.I))
         items.append(
             dict(
                 category="papers",
-                source=skill_topic if is_skill else agent_topic,
+                source=classify_paper_topic(title, summary, enabled_paper_topics),
                 date=(today if (today - date).days < 0 else date).isoformat(),
                 age=age,
                 title=title,
@@ -900,9 +958,6 @@ def read_hf_daily_papers(today, enabled_paper_topics: list):
         return []
     raw = fetch_bytes("https://huggingface.co/api/daily_papers?limit=50", timeout=25)
     rows = json.loads(raw.decode("utf-8", errors="ignore"))
-    default_topic = enabled_paper_topics[0]
-    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
-    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
     items = []
     for row in rows if isinstance(rows, list) else []:
         p = row.get("paper") or {}
@@ -911,9 +966,8 @@ def read_hf_daily_papers(today, enabled_paper_topics: list):
         summary = plain(p.get("summary") or row.get("summary") or "")
         if not aid or not title:
             continue
-        hay = f"{title} {summary}"
-        # Keep papers with clear evaluation / benchmark / verification focus
-        if not (EVAL_TITLE_RE.search(title) or EVAL_BODY_RE.search(hay)):
+        # Keep papers with clear evaluation / benchmark / verification or enabled prompt optimization focus
+        if not matches_paper_scope(title, summary, enabled_paper_topics):
             continue
         stamp = p.get("publishedAt") or row.get("publishedAt") or p.get("submittedOnDailyAt") or ""
         dt = parse_dt(stamp)
@@ -923,11 +977,10 @@ def read_hf_daily_papers(today, enabled_paper_topics: list):
             continue
         org_obj = row.get("organization") or p.get("organization") or {}
         org_name = (org_obj.get("fullname") or org_obj.get("name") or "") if isinstance(org_obj, dict) else ""
-        is_skill = bool(re.search(r"\bskill\w*\b", hay, re.I))
         items.append(
             dict(
                 category="papers",
-                source=skill_topic if is_skill else agent_topic,
+                source=classify_paper_topic(title, summary, enabled_paper_topics),
                 date=(today if (today - date).days < 0 else date).isoformat(),
                 age=age,
                 title=title,
@@ -965,8 +1018,8 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
             clauses.append('"RAG evaluation"')
         if "multi-agent" in topic.lower():
             clauses.append('"multi-agent benchmark"')
-        if "prompt" in topic.lower():
-            clauses.append('"prompt optimization"')
+        if "prompt" in topic.lower() or "提示词" in topic:
+            clauses.extend(['"prompt optimization"', '"automatic prompt"', '"system prompt"'])
     query = "all:(" + " OR ".join(dict.fromkeys(clauses)) + ")"
     api_url = (
         "https://export.arxiv.org/api/query?search_query="
@@ -977,9 +1030,6 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
     root = ET.fromstring(raw)
     for node in root.iter():
         node.tag = node.tag.rsplit("}", 1)[-1]
-    default_topic = enabled_paper_topics[0]
-    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
-    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
     items = []
     for entry in root.findall(".//entry"):
         title = plain(entry.findtext("title") or "")
@@ -995,10 +1045,9 @@ def read_arxiv_recent(today, enabled_paper_topics: list):
         age = (today - date).days
         if not -1 <= age <= 7:
             continue
-        is_skill = bool(re.search(r"\bskill\w*\b", f"{title} {summary}", re.I))
         row = dict(
             category="papers",
-            source=skill_topic if is_skill else agent_topic,
+            source=classify_paper_topic(title, summary, enabled_paper_topics),
             date=(today if age < 0 else date).isoformat(),
             age=max(0, age),
             title=title,
@@ -1076,9 +1125,6 @@ def read_hn_arxiv_eval_papers(today, enabled_paper_topics: list) -> list:
     if not recent_aids:
         return []
     meta_map = fetch_arxiv_metadata_batch(recent_aids)
-    default_topic = enabled_paper_topics[0]
-    skill_topic = next((t for t in enabled_paper_topics if "skill" in t.lower()), default_topic)
-    agent_topic = next((t for t in enabled_paper_topics if "agent" in t.lower()), default_topic)
     items = []
     for aid, meta in meta_map.items():
         pts, cm, hn_title, hn_url = by_aid[aid]
@@ -1090,13 +1136,11 @@ def read_hn_arxiv_eval_papers(today, enabled_paper_topics: list) -> list:
         age = (today - date).days
         if not -1 <= age <= 7:
             continue
-        hay = f"{title} {summary}"
-        if not (EVAL_TITLE_RE.search(title) or EVAL_BODY_RE.search(hay)):
+        if not matches_paper_scope(title, summary, enabled_paper_topics):
             continue
-        is_skill = bool(re.search(r"\bskill\w*\b", hay, re.I))
         row = dict(
             category="papers",
-            source=skill_topic if is_skill else agent_topic,
+            source=classify_paper_topic(title, summary, enabled_paper_topics),
             date=(today if age < 0 else date).isoformat(),
             age=max(0, age),
             title=title,
@@ -1136,26 +1180,30 @@ def fetch_hn_paper_metrics(arxiv_id: str) -> tuple:
         return 0, 0
 
 
-def score_eval_record(rec: dict, want_agent: bool, want_skill: bool) -> float:
+def score_eval_record(rec: dict, want_agent: bool, want_skill: bool, want_prompt: bool = False) -> float:
     title = rec.get("title", "")
     summary = rec.get("summary", "")
     comment = rec.get("arxiv_comment", "")
     hay = f"{title} {summary}"
     score = 0.0
 
-    # 1. Pure Evaluation Focus (Title match >> Abstract mention)
-    if EVAL_TITLE_RE.search(title):
+    # 1. Pure Evaluation or Prompt Optimization Focus (Title match >> Abstract mention)
+    if EVAL_TITLE_RE.search(title) or (want_prompt and PROMPT_TOPIC_TITLE_RE.search(title)):
         score += 30.0
-    elif EVAL_BODY_RE.search(summary):
+    elif EVAL_BODY_RE.search(summary) or (want_prompt and PROMPT_TOPIC_BODY_RE.search(summary)):
         score += 8.0
 
-    # 2. Target Domain Alignment (Agent / Skill / Tool / Coding eval)
+    # 2. Target Domain Alignment (Agent / Skill / Prompt / Tool / Coding eval)
     if want_agent and re.search(r"\b(agent|agents|agentic|tool-use|tool use|coding|swe-bench|terminal-bench)\b", title, re.I):
         score += 14.0
     elif want_agent and re.search(r"\b(agent|agents|agentic)\b", summary, re.I):
         score += 6.0
-    if want_skill and re.search(r"\bskill\w*\b", hay, re.I):
+    if want_skill and SKILL_TOPIC_RE.search(hay):
         score += 12.0
+    if want_prompt and PROMPT_TOPIC_TITLE_RE.search(title):
+        score += 14.0
+    elif want_prompt and PROMPT_TOPIC_BODY_RE.search(summary):
+        score += 8.0
 
     # 3. Hacker News Engineering Signal (high anti-fluff trust)
     hn_pts = int(rec.get("hn_points") or 0)
@@ -1296,12 +1344,14 @@ def rank_eval_papers(
                 cur["summary"] = c["summary"]
 
     topic_words = " ".join(enabled_paper_topics).lower()
-    want_skill = "skill" in topic_words
+    want_skill = "skill" in topic_words or "技能" in topic_words
     want_agent = "agent" in topic_words
+    want_prompt = "prompt" in topic_words or "提示词" in topic_words
 
     scored = list(merged.values())
     for rec in scored:
-        score_eval_record(rec, want_agent, want_skill)
+        rec["source"] = classify_paper_topic(rec.get("title", ""), rec.get("summary", ""), enabled_paper_topics)
+        score_eval_record(rec, want_agent, want_skill, want_prompt)
     scored.sort(key=lambda x: (x.get("eval_score", 0), x.get("hn_points", 0), -x.get("age", 99)), reverse=True)
 
     # Enrich top 12 candidates with arXiv peer-review comments, live AlphaXiv discussion, and Hacker News scores
@@ -1330,7 +1380,7 @@ def rank_eval_papers(
                     rec["hn_comments"] = max(int(rec.get("hn_comments") or 0), hn_cm)
                     changed = True
             if changed:
-                score_eval_record(rec, want_agent, want_skill)
+                score_eval_record(rec, want_agent, want_skill, want_prompt)
         scored.sort(
             key=lambda x: (
                 x.get("eval_score", 0),
@@ -1750,7 +1800,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
    - 若论文方向已启用，像严格的顶会审稿人一样挑选近 7 天内与「评测 / Benchmark / 验证」最相关、含金量最高的论文，最多 3 篇（Top 1~3；若高质量评测论文不足 3 篇，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
    - 严禁收录任何命中用户屏蔽词的论文（当前屏蔽词：{", ".join(paper_blocklist) or "无"}）。
    - 严格防“水论文”：优先采信 `eval_score` 与 `signals` 中的硬信号（Hacker News 热议、顶会同行评审录用 `Peer-reviewed`、真实可复现开源代码/数据集、权威评测机构背书、AlphaXiv 深度划词讨论）；主动淘汰以下水论文：① 只用 LLM 批量合成几百道题再用 LLM-as-a-judge 自夸、缺乏真实环境验证的套壳 Benchmark；② 只有 HF 刷赞但无代码/空壳仓库（coming soon）的论文；③ 综述/观点文或“发新模型顺便跑个分”的论文。
-   - source 必须使用上方已启用的论文方向名称（如 "Agent 评测" 或 "Skill 评测"）；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
+   - source 必须严格根据论文实际研究内容，从上方已启用的论文方向中精准匹配最贴合的那一个（例如：核心研究自动提示词优化/改写/系统提示词设计的归「Prompt 优化」；研究 Agent 技能提取/演进/复用的归「Skill 评测」；其余通用 Agent 基准与验证归「Agent 评测」），严禁张冠李戴；tag 填 "arXiv:XXXX.XXXXX · Top 1"（以此类推 Top 1~3）。
 5. 头版头条评选（is_lead）：
    - 综合评估本次所有非论文条目（优先公司新鲜事、其次重磅工程博客，仅在当日无公司/工程进展时考虑 X 动态）的行业影响力、技术突破性与读者实用价值，严格只选出 1 条当天最重磅的新闻标记 `"is_lead": true`（其余条目均为 `false`）。
    - 同板块内也请按重要程度从高到低排序输出。
@@ -1889,6 +1939,20 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                         paper_text_check = f"{raw_item.get('title', '')} {raw_item.get('summary', '')} {raw_item.get('takeaway', '')}"
                         if matches_paper_blocklist(paper_text_check, paper_blocklist):
                             continue
+                        # Belt-and-suspenders guard: prevent mislabeling non-prompt papers as Prompt 优化
+                        enabled_paper_list = enabled_summary.get("papers") or []
+                        if enabled_paper_list:
+                            low_src = src_name.lower()
+                            if ("prompt" in low_src or "提示词" in src_name) and not re.search(
+                                r"prompt|提示词|dspy|gepa", paper_text_check, re.I
+                            ):
+                                src_name = classify_paper_topic(
+                                    raw_item.get("title", ""), raw_item.get("summary", ""), enabled_paper_list
+                                )
+                            elif src_name not in enabled_paper_list:
+                                src_name = classify_paper_topic(
+                                    raw_item.get("title", ""), raw_item.get("summary", ""), enabled_paper_list
+                                )
                         papers_count += 1
                     item_id = hashlib.sha256(
                         (cat + "|" + src_name + "|" + norm_url(valid_links[0]["url"])).encode()
