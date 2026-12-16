@@ -3,29 +3,29 @@
   "failed": [],
   "items": [
     {
-      "id": "180c0a6eddcb4f9873fa",
+      "id": "741dcc29d907d831f981",
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-16",
       "bucket": "latest",
-      "title": "Google DeepMind 密集发布 Gemini Decision 2、Lyria 4 与科研智能体进展",
-      "summary": "Google DeepMind 发布多项模型与产品更新：决策模型 Gemini Decision 2 测评升至 79 分（+13），延迟 120-170ms，支持原生多模态且输出零计费（$0.10/百万输入 tokens）；音乐模型 Lyria 4 支持先规划结构再局部改写分轨；Gemini 4 配合 Antigravity 为科学仿真提速最高 96% 并推动湿实验酶设计；Google Flow 上线 60 秒多镜头创作 Agent。",
-      "takeaway": "把判断做成零输出计费的专用小模型，把音视频生成拆成可局部返工的分轨工作流，直击了推理成本与可控性两大痛点。",
+      "title": "Google DeepMind 密集发布 Lyria 4 与 Gemini Decision 2 模型并升级 Flow 创意 Agent",
+      "summary": "Google DeepMind 发布音乐共创模型 Lyria 4，可先规划编曲大纲再生成最长 5 分钟 48 kHz 音轨并支持分轨与段落编辑；同步推出决策模型 Gemini Decision 2，支持 256K 上下文与全模态直出概率（延迟 120–170 ms、输入 $0.10/M 且零输出计费）。同时披露 Gemini 4 科研加速成果，并在 Google Flow 上线 60 秒多镜头视频创意 Agent。",
+      "takeaway": "把长生成拆成大纲加局部改写，把路由降为毫秒级零输出计费，多模态终于告别抽卡走向可控工作流。",
       "links": [
         {
-          "label": "Gemini Decision 2",
-          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+          "label": "Lyria 4 模型发布",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
         },
         {
-          "label": "Lyria 4 音乐协同模型",
-          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+          "label": "Decision 2 模型公告",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
         },
         {
           "label": "Gemini 4 科研加速",
           "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
         },
         {
-          "label": "Google Flow 创作智能体",
+          "label": "Flow 创意 Agent",
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
         }
       ],
@@ -35,11 +35,11 @@
           "type": "company"
         },
         {
-          "label": "Gemini Decision 2",
+          "label": "Lyria 4",
           "type": "model"
         },
         {
-          "label": "Lyria 4",
+          "label": "Gemini Decision 2",
           "type": "model"
         },
         {
@@ -49,7 +49,55 @@
       ],
       "visual_motif": "model_release",
       "is_lead": true,
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp"
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlocku.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "6f11985dc68df2d0da39",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-16",
+      "bucket": "latest",
+      "title": "Anthropic 披露内部 4.3 万并发 Agent 实证，并整合 Claude Science 与月度经济指数",
+      "summary": "Anthropic 发布大规模 Agent 实证：内部并发 Claude Agent 达 4.3 万个（人机比 1:8）并贡献超 90% 代码合入，百 Agent 协作将抗体设计周期减半。同期经济指数转为月更，显示高 AI 暴露行业生产率增速高出 6 个百分点。产品端将 Claude Science 并入主应用支持团队共享，并联合 OpenAI、Meta 阻断虚假征兵滥用且发布独立评估员七项立法原则。",
+      "takeaway": "内部人机比做到 1:8 后，团队核心指标不再是单次对话准确率，而是跨百个 Agent 的任务拆分与合入治理。",
+      "links": [
+        {
+          "label": "万级 Agent 实证报告",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "label": "12月经济指数报告",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+        },
+        {
+          "label": "Science 集成更新",
+          "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share"
+        },
+        {
+          "label": "联合打击虚假征兵网络",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "label": "嵌入独立评估员原则",
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Code",
+          "type": "product"
+        },
+        {
+          "label": "Claude Science",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://assets.claude.com/c4d57c1e4b675f80b6dd1f22d5e57aadbfcecf9f.jpg"
     },
     {
       "id": "e074edbd03816a1c57e5",
@@ -57,16 +105,16 @@
       "source": "OpenAI",
       "date": "2026-12-16",
       "bucket": "latest",
-      "title": "GPT-6 Cyber 实现运行时动态漏洞利用，企业级 Agent 消耗占比达 76%",
-      "summary": "OpenAI 披露动态“怪异机”编程研究：在高负载 Rocky Linux 服务器上，传统硬编码利用代码因堆布局变化全数失败，而 GPT-6 Cyber 结合源码实时读取内存并动态切换目标对象，在每次实测中均成功触发 NGINX HTTP/2 漏洞（CVE-2026-123007）远程代码执行。同日企业报告显示，典型企业 AI 用量年翻倍，但头部 10% 前沿企业人均输出 token 已达中位数企业的 8.1 倍，ChatGPT Work、Codex 等 Agent 产品贡献了 76% 的企业输出量。",
-      "takeaway": "模型进入运行时闭环后，静态漏洞分级逻辑已经失效；在 B 端市场，只停留在对话框的团队正被 Agent 流程甩开 8 倍。",
+      "title": "OpenAI 用 GPT-6 Cyber 实现运行时动态漏洞利用，企业 AI 使用差距扩大至 8.1 倍",
+      "summary": "OpenAI 提出动态怪异机器编程，让 GPT-6 Cyber 在运行时实时读取内存与源码调整载荷，在硬编码方案失败的 NGINX HTTP/2 场景下每次试验均完成远程代码执行。同日企业报告显示，前 10% 与中位企业的人均输出 token 差距半年内由 4.9 倍拉大至 8.1 倍，Codex、ChatGPT Work 与 Dots 等 Agent 产品贡献了 76% 的企业输出量。",
+      "takeaway": "企业 Agent 消耗占比冲到 76% 说明差距不在买没买账号，而在是否把跨系统长链路任务交给了持续运行的 Agent。",
       "links": [
         {
-          "label": "动态漏洞利用研究",
+          "label": "动态漏洞利用技术报告",
           "url": "https://openai.com/index/dynamic-weird-machine-programming"
         },
         {
-          "label": "2027 企业级 Agent 报告",
+          "label": "企业 AI 差距报告",
           "url": "https://openai.com/index/enterprise-ai-in-2027"
         }
       ],
@@ -92,55 +140,166 @@
       "image": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill"
     },
     {
-      "id": "d6e113d313460a5a2842",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-16",
+      "id": "9569ccce30eaa0194ea2",
+      "category": "blogs",
+      "source": "OpenAI Engineering",
+      "date": "2026-12-15",
       "bucket": "latest",
-      "title": "Claude Science 并入主端且 Salesforce 插件全量上线，同步发布经济影响月报",
-      "summary": "Anthropic 将 Claude Science 从独立应用合入 Claude 主端，新增团队接力与移动端长任务监控；Salesforce in Claude 插件在 Team/Enterprise 版全量上线，经 MCP 覆盖销售与电商技能。同时发布 12 月经济指数《Undercurrents》，显示高暴露行业人均时产增超 20% 且暂未冲击就业；并提出 2027 年嵌入式独立评估立法七原则，联合 OpenAI 与 Meta 封禁滥用 AI 的虚假征兵网络。",
-      "takeaway": "独立科研工具回流主端、CRM 插件用 MCP 吃进既有权限体系，说明垂类 AI 做独立壳很难留存，必须嵌入高频权限中心。",
+      "title": "OpenAI 工程实践：Meesho 基于 GPT-6.1 Sol 与 Codex SDK 构建分级 PR 自动审查系统",
+      "summary": "OpenAI 披露印度电商平台 Meesho 的代码审查系统 mReview 工程细节：系统基于 GPT-6.1 Sol 与 Codex SDK 构建，能识别“永远不会失败的无效单测”等隐蔽缺陷，并对每个 PR 自动评估变更风险。对于高风险或存在不确定性的改动交由人工复核，仅在判定为低风险且所有评审意见均解决后才自动批准合入，兼顾研发吞吐与线上稳定性。",
+      "takeaway": "Agent 写代码越多，“永远能通过的假测试”越致命，把 AI 审查做成风险分级门禁比全自动合入更实用。",
       "links": [
         {
-          "label": "Claude Science 并入主端",
-          "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share"
-        },
-        {
-          "label": "Salesforce 插件全量上线",
-          "url": "https://claude.com/resources/articles/salesforce-in-claude"
-        },
-        {
-          "label": "12 月经济指数报告",
-          "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
-        },
-        {
-          "label": "独立评估立法七原则",
-          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+          "label": "Meesho 审查实践",
+          "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
         }
       ],
       "keywords": [
         {
-          "label": "Anthropic",
+          "label": "OpenAI",
           "type": "company"
         },
         {
-          "label": "Claude Science",
-          "type": "product"
+          "label": "GPT-6.1 Sol",
+          "type": "model"
         },
         {
-          "label": "Salesforce in Claude",
+          "label": "Codex SDK",
           "type": "product"
         }
       ],
       "visual_motif": "workspace",
-      "image": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share/opengraph-image/og"
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/1ZxLeBjivfDXeYCjecRiM5/97480570d4b4c9a6afa77ecb7b76e762/meesho-vellum-seo-layout-proof.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "72d7dff791d33020cc1c",
+      "category": "blogs",
+      "source": "Google Developers",
+      "date": "2026-12-15",
+      "bucket": "latest",
+      "title": "Google AI Studio 升级发布与运维能力：免费托管上限升至 10 个并内置数据库与监控",
+      "summary": "Google AI Studio 推出三项应用交付升级：符合条件的免费账号无需绑卡即可在 Cloud Run 保留最多 10 个线上应用（原为 2 个）；Build 界面内置 Firestore 数据库查看器，支持直接检索与内联修改线上记录；同步上线自动化流量分析面板，提供 24 小时至 30 天的访问量、错误率、来源及设备分布监控。",
+      "takeaway": "免绑卡托管 10 个应用加内置库表和报错监控，AI Studio 正把内部小工具的原型到上线压进同一个页面。",
+      "links": [
+        {
+          "label": "AI Studio 升级公告",
+          "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google",
+          "type": "company"
+        },
+        {
+          "label": "Google AI Studio",
+          "type": "product"
+        },
+        {
+          "label": "Cloud Run",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Hero_Image.2e16d0ba.fill-1200x600.png"
+    },
+    {
+      "id": "7aac24612b00ef045395",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-15",
+      "bucket": "latest",
+      "title": "AntiSkillBench：系统评测 Agent 人格化 Skill 中的隐私泄露与身份冒充风险",
+      "summary": "本文（已被 AAAI 2027 录用）指出将个人交互历史蒸馏为可复用 Persona Skill 会浓缩隐私信号并在复用中放大风险。作者构建端到端评测基准 AntiSkillBench，包含 50 个高丰富度行为画像生成的 7,500 条个性化对话轨迹，在三种 Skill 蒸馏范式下量化评测 Skill 层隐私泄露、Agent 层属性披露与行为冒充风险及现有防御机制的有效性。",
+      "takeaway": "当个人偏好被打包成可迁移的 Skill 文件，传统单轮对话脱敏会失效，Skill 分发前必须过独立的隐私渗透评测。",
+      "links": [
+        {
+          "label": "arXiv 论文主页",
+          "url": "https://arxiv.org/abs/2608.03700"
+        },
+        {
+          "label": "项目与基准主页",
+          "url": "https://yonglixiang.github.io/AntiSkillBench"
+        }
+      ],
+      "tag": "arXiv:2608.03700 · Top 1",
+      "keywords": [
+        {
+          "label": "AntiSkillBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://arxiv.org/html/2608.03700v2/bench.png"
+    },
+    {
+      "id": "8cae5e3fa72b33d36506",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-11",
+      "bucket": "latest",
+      "title": "OpenPhysics-Bench：用程序化验证器评测自主 AI 在物理前沿开放问题上的科研进展",
+      "summary": "针对“最优解未知时如何量化 AI 自主科研进步”，OpenPhysics-Bench 收录 7 个物理子领域的 50 项研究任务（含 41 个开放问题），以文献基准为起点并用专家审校与对抗测试过的程序化验证器客观打分。作者对 20 组模型-Harness 配置开展 1,200 次单任务 6 小时的自主科研测试，发现 Agent 在 30 个开放问题上推进了现有基准。",
+      "takeaway": "科研 Agent 评测的关键是用程序化验证器锚定已知基准，测“推进了多少”比测“是否做对标准答案”更有区分度。",
+      "links": [
+        {
+          "label": "arXiv 论文主页",
+          "url": "https://arxiv.org/abs/2612.18501"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/OpenRSI-Foundation/openphysics-bench"
+        }
+      ],
+      "tag": "arXiv:2612.18501 · Top 2",
+      "keywords": [
+        {
+          "label": "OpenRSI-Physics",
+          "type": "company"
+        },
+        {
+          "label": "OpenPhysics-Bench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.18501v1/fig1_overview_paper.png"
+    },
+    {
+      "id": "584587c53d5304a60636",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-15",
+      "bucket": "latest",
+      "title": "PhysAgentGym：以物理定律作为零标注确定性验证器的代码推理 Agent 训练环境",
+      "summary": "本文（已被 NeurIPS 2026 录用并开源代码）针对训练数据依赖人工标注或奖励模型的问题，构建面向经典质点力学的执行沙箱 PhysAgentGym。模型编写 Python 仿真程序后，规则引擎将自然语言物理规范编译为轨迹校验条件，完全由物理定律充当无标注真值；经对留存标准解审计，Claude Sonnet 4.5、Opus 4.8 与 GPT-5 等模型的高分轨迹全部真实有效。",
+      "takeaway": "只要垂类场景存在硬规律或可仿真约束，就该用确定性规则编译器替代 LLM 裁判，既省标注成本又杜绝刷分幻觉。",
+      "links": [
+        {
+          "label": "arXiv 论文主页",
+          "url": "https://arxiv.org/abs/2612.23406"
+        },
+        {
+          "label": "GitHub 开源代码",
+          "url": "https://github.com/lamawmouk/PhysAgentGym"
+        }
+      ],
+      "tag": "arXiv:2612.23406 · Top 3",
+      "keywords": [
+        {
+          "label": "PhysAgentGym",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.23406v1/scale.svg"
     },
     {
       "id": "97c6a7c5303e5054aa83",
       "category": "companies",
       "source": "Meta",
       "date": "2026-12-15",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Meta 详解广告排序流式管道大规模迁移方法论，复刻跨系统平滑切换",
       "summary": "Meta 工程团队分享将数百条实时广告排序数据管道从共享远程数据库迁移至本地磁盘的实践。该工程直接复用了此前数万级批处理任务积累的标准化迁移框架，在严格控制每小时数据偏差低于 2% 的红线下完成在线无感切换，并沉淀了校验自动化与新旧链路一致性比对机制，为后续流式基础设施重构提供可复用范式。",
       "takeaway": "底层管道迁移靠标准化比对与 2% 偏差红线兜底，比起重写架构，把迁移校验流程工具化才是大规模系统演进的护城河。",
@@ -160,101 +319,11 @@
       "image": "https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png"
     },
     {
-      "id": "72d7dff791d33020cc1c",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-15",
-      "bucket": "latest",
-      "title": "Google AI Studio 升级应用发布能力：免费托管 10 个应用并内置数据与流量看板",
-      "summary": "Google AI Studio 面向应用构建者推出三项核心升级：无需绑定结算账号即可在 Cloud Run 免费部署并持续运行最多 10 个线上应用；工作区内置 Cloud Firestore 数据库查看器，支持默认只读浏览与字段级类型化安全编辑；上线 Published App Analytics，自动追踪 24 小时至 30 天维度内的访问量、错误率、来源、设备及地域分布。",
-      "takeaway": "把免费托管、数据库编辑与流量监控直接塞进开发台，意在消弭从原型生成到线上运维的最后一公里断层，用全栈闭环锁定开发者。",
-      "links": [
-        {
-          "label": "AI Studio 发布功能升级",
-          "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Google AI Studio",
-          "type": "product"
-        },
-        {
-          "label": "Cloud Run",
-          "type": "product"
-        },
-        {
-          "label": "Cloud Firestore",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Hero_Image.2e16d0ba.fill-1200x600.png"
-    },
-    {
-      "id": "ca451cdfa360b77d3db7",
-      "category": "papers",
-      "source": "Prompt 优化",
-      "date": "2026-12-15",
-      "bucket": "latest",
-      "title": "AntiSkillBench：系统评测个性化 Agent 技能提取中的隐私泄露与行为冒充风险",
-      "summary": "已被 AAAI 2027 接收的论文指出，将个人交互历史提炼为可执行 Persona Skill 会高度浓缩碎片化隐私信号并在复用中放大风险，传统针对单条记录的防御难以奏效。作者构建端到端基准 AntiSkillBench，包含基于 50 个高维行为画像生成的 7,500 条真实语境对话轨迹，系统量化技能层隐私泄露、属性暴露及 Agent 层的行为冒充风险与防御有效性。",
-      "takeaway": "当产品把用户偏好沉淀为可复用 Skill 文件时，安全边界必须从单轮过滤升级为技能打包前的敏感信息脱敏与隔离。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2608.03700"
-        }
-      ],
-      "tag": "arXiv:2608.03700 · Top 1",
-      "keywords": [
-        {
-          "label": "AntiSkillBench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://arxiv.org/html/2608.03700v2/bench.png"
-    },
-    {
-      "id": "8cae5e3fa72b33d36506",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-11",
-      "bucket": "latest",
-      "title": "OpenPhysics-Bench：用程序化验证器量化自主科研 Agent 在物理前沿难题上的真实推进",
-      "summary": "针对最优解未知的前沿科研场景，OpenRSI-Physics 发布开源基准 OpenPhysics-Bench，涵盖物理 7 个子领域的 50 项研究任务（含 41 道开放前沿问题），每题均锚定文献基准并配备经领域专家审核、对抗测试与轨迹审计的程序化验证器。研究在单题 6 小时预算下评测了 20 组模型与脚手架组合、共 1,200 次自主运行，结果显示 Agent 在 30 道开放问题上超越既有研究基准。",
-      "takeaway": "没有客观验证器的长程 Agent 评测毫无意义；将复杂探索锚定在固定时长预算与程序化验收上，才能算清自主执行的 ROI。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.18501"
-        }
-      ],
-      "tag": "arXiv:2612.18501 · Top 2",
-      "keywords": [
-        {
-          "label": "OpenRSI-Physics",
-          "type": "company"
-        },
-        {
-          "label": "OpenPhysics-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.18501v1/fig1_overview_paper.png"
-    },
-    {
       "id": "7b51de3882df7f78c3d7",
       "category": "papers",
       "source": "Prompt 优化",
       "date": "2026-12-15",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "AS1Bench：全生命周期评测 Agent 内部“系统一”快速决策能力，揭露长轨迹验证短板",
       "summary": "腾讯开源 AS1Bench 基准及 255MB 数据集，覆盖 8 大领域 80 项任务共 15,696 条评测样本，首次统一评测 Agent 运行时的技能选择、记忆相关性、规则评分、响应验证与安全检查等“系统一”局部决策。对 18 个决策模型与 9 个通用裁判模型的测评显示，总准确率仅 44.3% 至 76.2%；几乎所有模型在原生 Agent 长轨迹完成度验证与多步归因上显著弱于传统迁移任务。",
       "takeaway": "Agent 跑偏往往死在步骤间的快决策而非主推理，技能路由与记忆判别 76% 的天花板，决定高可靠产品需单独校准小模型。",
