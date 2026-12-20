@@ -1,13 +1,107 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "failed": [],
   "items": [
+    {
+      "id": "829cc9d7089aa6c9da37",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-16",
+      "bucket": "latest",
+      "title": "AlphaProof Code：AI Agent 在机器码级完成 Signal 核心加密库形式化验证",
+      "summary": "Google DeepMind 提出形式化验证框架 AlphaProof Code，由人类专家与自主 Agent 协作在 Lean 中编写规范并自动完成机器码级证明。该研究成功验证了 Signal 加密库 libsignal 编译后机器码的关键安全属性，累计生成约 400 万行 Lean 证明与 1.5 万行通用及协议规范，项目已开源并在 Hacker News 获 209 分热议。",
+      "takeaway": "用确定性的 Lean 形式化证明器为 Agent 输出兜底，比堆砌主观裁判模型靠谱得多，安全关键代码将率先跑通零幻觉交付。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.26424"
+        },
+        {
+          "label": "Hacker News 讨论",
+          "url": "https://news.ycombinator.com/item?id=50946331"
+        }
+      ],
+      "tag": "arXiv:2612.26424 · Top 1",
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "AlphaProof Code",
+          "type": "product"
+        },
+        {
+          "label": "libsignal",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit"
+    },
+    {
+      "id": "f5adf28d2d008f9341f0",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-16",
+      "bucket": "latest",
+      "title": "C-Bench（AAAI 2027）：揭露静态 Rubric 在 Agent 轨迹审计中的致命盲区",
+      "summary": "已被 AAAI 2027 接收的 C-Bench 指出，现有 LLM-as-a-judge 将审计规则视为静态文本，忽略了真实业务中授权过期、发货、退款等状态变化对规则生效条件的动态翻转。论文构建了覆盖银行、医疗、网购与代码的 3.5 万余条及最小对比轨迹对，并设计 Pair-Exact 指标：实测显示，即便顶尖裁判模型单条准确率超 80%，在单状态翻转的因果对比对上平均一致率仅 18.6%。",
+      "takeaway": "单步打分虚高掩盖了状态追踪失灵，企业上线 Agent 合规审计前，必须把规则改造成带触发与失效条件的动态状态机。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.25888"
+        }
+      ],
+      "tag": "arXiv:2612.25888 · Top 2",
+      "keywords": [
+        {
+          "label": "C-Bench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.25888v1/fig1.png"
+    },
+    {
+      "id": "d888e7b14e4406a2ac97",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-17",
+      "bucket": "latest",
+      "title": "EvoGraph（ICLR 2027）：面向编码 Agent 的历史感知与作用域受限技能演进",
+      "summary": "已被 ICLR 2027 接收的本研究由浙江大学与蚂蚁集团提出，直击编码 Agent 从历史轨迹沉淀可复用 Skill 时的两大顽疾：连续迭代导致的知识冗余退化，以及跨仓库经验误用引发的污染。作者设计演进历史图（EvoGraph）追踪技能的历次修改脉络并严格约束其适用仓库范围，在不破坏既有有效技能的前提下实现技能库随代码库同步安全演进。",
+      "takeaway": "Agent 记忆和技能库不能只做增量追加，没有版本血缘与作用域隔离的 Skill 演进最终只会变成污染代码库的噪声。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.28888"
+        }
+      ],
+      "tag": "arXiv:2612.28888 · Top 3",
+      "keywords": [
+        {
+          "label": "Zhejiang University",
+          "type": "company"
+        },
+        {
+          "label": "Ant Group",
+          "type": "company"
+        },
+        {
+          "label": "EvoGraph",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "memory_graph",
+      "image": "https://arxiv.org/html/2612.28888v1/overview.svg"
+    },
     {
       "id": "1ea66ac5aaf673d0c0db",
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 发布全双工视频模型 GPT-Live-1.2 与 ChatGPT 智能界面",
       "summary": "OpenAI 推出原生全双工视频模型 GPT-Live-1.2，支持在实时语音中同步开启摄像头与屏幕共享，API 音频 0.05 美元、视频 0.07 美元/分钟。同期上线服务端编译与原生渲染的 ChatGPT Intelligent UI、营销插件，并披露 Etched 芯片 28 小时优化 Kimi-K3 算子达 97% 性能上限及 Codex 科研人类监督评测。",
       "takeaway": "全双工视频与原生动态 UI 打破对话框边界，但高昂的实时流按分钟计费正倒逼产品重新核算交互 ROI。",
@@ -60,7 +154,7 @@
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-19",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 收紧下一代 Opus 大模型研发能力护栏并发布科研实证",
       "summary": "Anthropic 宣布自下一代 Opus 模型起阻断 LLM 预训练研究，并延续 Claude Fable 5.2 以来的训练限制，将模型自主研发 LLM 的能力控制在 Claude Opus 5.5 水平附近，同时测试 14 天等待期并将大型预训练推迟至少六周。同日发布基于 20.7 万次科研会话与 528 名学者调研的科学发现报告，及面向防御方的七项安全工程指南。",
       "takeaway": "头部实验室主动给模型研发能力封顶，意味着依赖前沿模型自动迭代自研架构的团队须提前备好回退方案。",
@@ -108,7 +202,7 @@
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-19",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google DeepMind 发布 2026 年度智能体时代科研突破回顾",
       "summary": "Google DeepMind 发布 2026 年度科研回顾，系统梳理过去一年围绕智能体时代的多模态与具身智能突破，涵盖 Gemini Neon 与 Gemma 4 模型演进、面向生物医学的 EmbeddingGemma、协同作曲模型 Lyria 4，以及厨房机器人操作、科学验证资助计划等前沿研究落地成果。",
       "takeaway": "谷歌把模型能力拆解进生医、音乐与具身场景，显露出用垂直行业底座而非单一通用对话抢占心智的打法。",
@@ -144,7 +238,7 @@
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google 披露 Gemma 4 强化学习降耗与企业自演进 AI 六大工程模式",
       "summary": "Google 开发者博客披露多项工程实践：用 Tunix 与 GRPO 在 TPU v6e 上微调 Gemma 4 31B，使 BigQuery 对话思考 token 降 44.4%、多轮延迟降 26.4%；提出基于安全闸门的企业自演进 AI 六大模式；扩展 Google Antigravity 对 Gemini Helium 机器人的支持；并发布 TFLite 迁移 LiteRT 端侧加速指南。",
       "takeaway": "用 RL 压缩思维链长度同时提准确率，正成为企业控制推理延迟与 Token 账单的核心产品工程手段。",
@@ -192,7 +286,7 @@
       "category": "blogs",
       "source": "OpenAI Engineering",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 工程解析 ChatGPT 智能 UI 编译器与 Etched 算子调优",
       "summary": "OpenAI 工程团队详解三项核心技术实现：ChatGPT Intelligent UI 通过全新响应格式、服务端编译器、客户端运行时及各端原生渲染器，将对话转化为交互式组件；联合 Etched 在 28 小时内完成 Kimi-K3 算子编写与调优，跑出预估性能上限的 97%；并量化追踪 Codex 在自主科研设计中人类识别率与监督机制。",
       "takeaway": "生成式 UI 必须走服务端编译加客户端原生渲染，才能解决流式输出下的布局抖动与交互卡顿痛点。",
@@ -236,7 +330,7 @@
       "category": "blogs",
       "source": "Anthropic Engineering",
       "date": "2026-12-19",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 开源 FlashProve 升级：推进大模型 zkSNARK 可验证推理",
       "summary": "Anthropic 披露可验证推理工程进展，升级开源研究原型 FlashProve 并阐述基于 zkSNARK 的密码学证明路径，用于在不暴露模型架构细节的前提下，向调用方证明云端返回结果确由承诺模型生成。本次更新带来更快的证明器、更长上下文支持、架构隐藏能力，以及迈向浮点运算证明的关键工程步骤。",
       "takeaway": "当云端推理黑盒引发合规焦虑，可验证计算正从安全加分项变成金融与政务 AI 采购的准入门槛。",
@@ -268,7 +362,7 @@
       "category": "x",
       "source": "@GoogleCloudTech",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google Cloud 分享审查 10 万行级 Agent 超大 PR 的七层工作流",
       "summary": "Google Cloud 开发者关系工程师 YK Sugi 以真实 11,150 行、24 文件 PR 为例，指出 Agent 循环数分钟生成 1 万至 20 万行代码已令逐行评审失效，并提出基于 Gemini 的 7 层切片法：先拆分精简，再进行多模型严重性投票、交互式 Diff 问答、TESTING.md 测试审计、开源 Skill repo-walkthrough 生成视频导览及三视口视觉 QA。",
       "takeaway": "代码生产过剩把研发瓶颈推向了 Review 侧，AI 原生团队的标配工作台必须内置自动化视觉与风险分诊。",
@@ -299,7 +393,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Apple 提出 3D 具身流体智力基准 Flint，已获 ICLR 2027 录用",
       "summary": "Apple 提出具身流体智力评测基准 Flint，在沉浸式 3D 环境中设计 283 个物理谜题。智能体仅凭第一人称视觉、无任何特权信息，需自行从环境布局推断任务目标并通过物理操作机关求解。实验显示前沿模型在 2026 年半年内实现跃升，成功率从 Claude Opus 4.8 的 25.6% 飙升至 Gemini 4 Neon 的 98.1%，代码与数据集已开源。",
       "takeaway": "零文本提示下通过视觉自推断目标，标志具身智能体正跨越固定指令执行门槛，逼近通用空间交互。",
@@ -340,7 +434,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-18",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "AutoCV-Bench：评测前沿模型自主构建可部署计算机视觉系统的能力",
       "summary": "MBZUAI 推出 AutoCV-Bench，包含 6 大领域的 46 个应用级计算机视觉工程难题，每题均配人类专家参考解与算力预算，分别评测模型作为独立 CV Agent 端到端交付，以及作为 CV 专家指导编码 Agent 两种范式。结果显示模型平均已达人类参考水平，但榜单随角色反转：Claude Fable 5.2 领跑独立构建，Gemini 4 Neon 在专家协同下最优。",
       "takeaway": "单兵作战与指挥编码 Agent 的榜单名次发生倒挂，提醒产品设计在模型选型时不能只看单一综合榜。",
@@ -381,7 +475,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-17",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Ageval：面向小时级长程运行智能体的可组合持久化评测框架",
       "summary": "针对单任务运行时长达数小时的长程 Agent 评测痛点，ZJU-REAL 开源可组合持久化框架 ageval。框架通过可编程脚本与声明式插件槽解耦任务逻辑、Harness、执行环境与模型配置，执行前锁定契约与隔离参考答案，并同步持久化交互历史与环境状态以支持断点续跑与过程复用。",
       "takeaway": "长程任务评测一旦中断重跑成本极高，环境状态快照与 Harness 解耦是工业级 Eval 平台的刚需。",
@@ -1627,101 +1721,6 @@
       ],
       "visual_motif": "memory_graph",
       "image": "https://arxiv.org/html/2612.18117v1/framework_correct_failure_overlap_compact.png"
-    },
-    {
-      "id": "2f27e557b8a1f5a590d2",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-12",
-      "bucket": "recent",
-      "title": "GUI Agent 真的需要截图记忆吗？审计 14 个主流基准揭示视觉评测盲区",
-      "summary": "该研究审计 14 个公开 GUI Agent 基准的 5,152 项任务，发现除 MemU-Bench 外所有视觉元素均可回退重开，根本未测到像素记忆；即便在 MemU-Bench 的 5 个不可恢复任务上，截图也未胜过纯文本摘要。论文证实 DualMem 在 AndroTMem 的优势实则来自轨迹上下文，并构建配对不可恢复视觉测试集，划清了截图与文本记忆的适用边界。",
-      "takeaway": "盲目给 GUI Agent 存全量截图纯属烧钱加延迟，除非页面不可回退且细节无法文字化，否则结构化文本记忆性价比碾压像素。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.16433"
-        }
-      ],
-      "tag": "arXiv:2612.16433 · Top 2",
-      "keywords": [
-        {
-          "label": "MemU-Bench",
-          "type": "product"
-        },
-        {
-          "label": "AndroTMem",
-          "type": "product"
-        },
-        {
-          "label": "DualMem",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "memory_graph",
-      "image": "https://arxiv.org/html/2612.16433v1/fig_reversal.svg"
-    },
-    {
-      "id": "13ac91021080103cc7e1",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-12",
-      "bucket": "recent",
-      "title": "EvidenceQuest：剔除 LLM 裁判与联网波动，用冻结快照和确定性评分重测 26 个 Web Agent",
-      "summary": "为消除记忆泄露、LLM 裁判偏差与联网抖动，EvidenceQuest 构建了 120 个需多跳取证的网页 Agent 任务，经闭卷探针过滤并用确定性脚本评分（300 份人工审计一致率 99.0%），同时提供全量离线快照实现精确复现（与在线测试相关性 r=0.99）。实测 26 个模型得分分布 0%~99.2%，而无工具闭卷仅 2.7%。",
-      "takeaway": "脱离离线快照和确定性校验的 Web Agent 评测都在测搜索接口运气，商用前必须先剥离外部环境噪声与裁判模型幻觉。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.16826"
-        }
-      ],
-      "tag": "arXiv:2612.16826 · Top 3",
-      "keywords": [
-        {
-          "label": "EvidenceQuest",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.16826v1/evidencequest_overview.svg"
-    },
-    {
-      "id": "c1540765cefe793b0ad8",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-12",
-      "bucket": "recent",
-      "title": "OpenAI 发布新旗舰 GPT-6.3 Astra：原生音视频理解与 24 小时持久模式",
-      "summary": "OpenAI 推出新旗舰 GPT-6.3 Astra，主打通用能力回归并原生理解音视频。Codex 与 API 新增最长 24 小时「持久模式」，支持长程自主测试与迭代。其在 Terminal-Bench 4.1 获 67.3%，单任务成本 4.4 美元（约 Claude Fable 5.2 的十分之一），API 维持 $8/$40 定价且推理提速 25%，付费用户额度升至 3 倍。",
-      "takeaway": "高单价前沿模型已卷向单位任务成本与交互质感，24 小时持久模式正把编程助手变成异步数字外包。",
-      "links": [
-        {
-          "label": "OpenAI 官方发布公告",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "GPT-6.3 Astra",
-          "type": "model"
-        },
-        {
-          "label": "Codex",
-          "type": "product"
-        },
-        {
-          "label": "ChatGPT",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "model_release",
-      "is_lead": true,
-      "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
     }
   ]
 }
