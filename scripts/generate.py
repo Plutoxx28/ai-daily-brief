@@ -1574,6 +1574,374 @@ def read_x_rss_feed(source_name: str, rss_url: str, today) -> list:
     return parse_x_rss_xml(raw, source_name, today)
 
 
+FXTWITTER_API_BASE = "https://api.fxtwitter.com"
+FXTWITTER_USER_AGENT = "ai-daily-brief/1.0 (+https://github.com/Plutoxx28/ai-daily-brief)"
+
+
+def fetch_fxtwitter_json(path: str, timeout: int = 12) -> dict:
+    """Fetch JSON from FxTwitter / FxEmbed public API with an explicit descriptive User-Agent."""
+    url = f"{FXTWITTER_API_BASE}/{path.lstrip('/')}"
+    raw = subprocess.check_output(
+        [
+            "curl",
+            "--fail",
+            "--silent",
+            "--show-error",
+            "--location",
+            "--max-time",
+            str(timeout),
+            "--retry",
+            "1",
+            "-A",
+            FXTWITTER_USER_AGENT,
+            "-H",
+            "Accept: application/json",
+            url,
+        ]
+    )
+    data = json.loads(raw.decode("utf-8", errors="ignore"))
+    return data if isinstance(data, dict) else {}
+
+
+def parse_fxtwitter_date(tweet_obj: dict):
+    """Parse an authoritative Asia/Shanghai date from an FxTwitter tweet payload."""
+    if not isinstance(tweet_obj, dict):
+        return None
+    ts = tweet_obj.get("created_timestamp")
+    if isinstance(ts, (int, float)) and ts > 0:
+        try:
+            return datetime.fromtimestamp(float(ts), tz=ZONE).date()
+        except (ValueError, OSError, OverflowError):
+            pass
+    raw_dt = str(tweet_obj.get("created_at") or "").strip()
+    if raw_dt:
+        try:
+            return datetime.strptime(raw_dt, "%a %b %d %H:%M:%S %z %Y").astimezone(ZONE).date()
+        except ValueError:
+            dt = parse_dt(raw_dt)
+            if dt:
+                return dt.astimezone(ZONE).date()
+    return None
+
+
+def _is_usable_fx_image(url: str) -> bool:
+    u = (url or "").strip()
+    if not is_valid_cover_image(u):
+        return False
+    low = u.lower()
+    if any(skip in low for skip in ("profile_images", "emoji", "twemoji", "abs.twimg.com/sticky", ".mp4", ".m3u8")):
+        return False
+    return True
+
+
+def extract_fxtwitter_image(tweet_obj: dict) -> str:
+    """Extract the highest-signal cover image URL from an FxTwitter tweet or X Article payload."""
+    if not isinstance(tweet_obj, dict):
+        return ""
+    article = tweet_obj.get("article")
+    if isinstance(article, dict):
+        cover_info = (article.get("cover_media") or {}).get("media_info") or {}
+        cand = str(cover_info.get("original_img_url") or "").strip()
+        if _is_usable_fx_image(cand):
+            return cand
+        for ent in article.get("media_entities") or []:
+            if not isinstance(ent, dict):
+                continue
+            cand = str((ent.get("media_info") or {}).get("original_img_url") or "").strip()
+            if _is_usable_fx_image(cand):
+                return cand
+
+    media = tweet_obj.get("media")
+    if isinstance(media, dict):
+        for photo in media.get("photos") or []:
+            if isinstance(photo, dict):
+                cand = str(photo.get("url") or "").strip()
+                if _is_usable_fx_image(cand):
+                    return cand
+        mosaic = (media.get("mosaic") or {}).get("formats") or {}
+        for fmt in ("jpeg", "webp"):
+            cand = str(mosaic.get(fmt) or "").strip()
+            if _is_usable_fx_image(cand):
+                return cand
+        for video in media.get("videos") or []:
+            if isinstance(video, dict):
+                cand = str(video.get("thumbnail_url") or "").strip()
+                if _is_usable_fx_image(cand):
+                    return cand
+        for item in media.get("all") or []:
+            if not isinstance(item, dict):
+                continue
+            cand = str(item.get("url") if item.get("type") == "photo" else item.get("thumbnail_url") or "").strip()
+            if _is_usable_fx_image(cand):
+                return cand
+    return ""
+
+
+def extract_fxtwitter_article_text(article_obj: dict, max_chars: int = 1200) -> str:
+    """Extract readable body text from an FxTwitter X Article object (blocks when present, else preview_text)."""
+    if not isinstance(article_obj, dict):
+        return ""
+    blocks = (article_obj.get("content") or {}).get("blocks") or []
+    parts = []
+    seen = set()
+    total = 0
+    for blk in blocks:
+        if not isinstance(blk, dict):
+            continue
+        txt = plain(blk.get("text") or "")
+        if not txt or txt in seen:
+            continue
+        seen.add(txt)
+        parts.append(txt)
+        total += len(txt) + 1
+        if total >= max_chars:
+            break
+    if parts:
+        return "\n".join(parts)[:max_chars].strip()
+    return plain(article_obj.get("preview_text") or "")[:max_chars].strip()
+
+
+def _fmt_compact_count(num: int) -> str:
+    n = int(num or 0)
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}K"
+    return str(n)
+
+
+def format_fxtwitter_signals(tweet_obj: dict, is_article: bool = False) -> str:
+    parts = []
+    if is_article:
+        parts.append("X Article")
+    likes = int(tweet_obj.get("likes") or 0)
+    views = int(tweet_obj.get("views") or 0)
+    reposts = int(tweet_obj.get("reposts") or tweet_obj.get("retweets") or 0)
+    if likes > 0:
+        parts.append(f"{_fmt_compact_count(likes)} likes")
+    if views > 0:
+        parts.append(f"{_fmt_compact_count(views)} views")
+    if reposts > 0:
+        parts.append(f"{_fmt_compact_count(reposts)} reposts")
+    return " | ".join(parts)
+
+
+def parse_fxtwitter_timeline_items(results: list, source_name: str, today, skip_keys=None) -> list:
+    """Parse FxTwitter API v2 profile timeline items (/articles, /media, /statuses) into fresh X candidates."""
+    clean_handle = str(source_name or "").strip().lstrip("@")
+    if not clean_handle:
+        return []
+    handle_low = clean_handle.lower()
+    canonical_src = source_name if str(source_name).startswith("@") else f"@{clean_handle}"
+    skip_set = skip_keys or set()
+
+    items = []
+    for raw in results or []:
+        if not isinstance(raw, dict):
+            continue
+        # Filter pure retweets and posts by other authors
+        if raw.get("reposted_by"):
+            continue
+        author_sn = str((raw.get("author") or {}).get("screen_name") or "").strip()
+        if author_sn and author_sn.lower() != handle_low:
+            continue
+        # Filter replies to other accounts while keeping self-threads
+        reply_to = str(raw.get("replying_to") or "").strip().lstrip("@")
+        if reply_to and reply_to.lower() != handle_low:
+            continue
+
+        status_id = str(raw.get("id") or "").strip()
+        raw_url = str(raw.get("url") or "").strip() or (
+            f"https://x.com/{author_sn or clean_handle}/status/{status_id}" if status_id else ""
+        )
+        clean_url, _, _ = normalize_x_url(raw_url)
+        if not clean_url:
+            continue
+        if canonical_article_key(clean_url) in skip_set:
+            continue
+
+        dt_date = parse_fxtwitter_date(raw)
+        if not dt_date:
+            continue
+        age = (today - dt_date).days
+        if age > 2:
+            continue
+        date_str = (today if age < 0 else dt_date).isoformat()
+        age = max(0, age)
+
+        art = raw.get("article") if isinstance(raw.get("article"), dict) else None
+        raw_text = str(raw.get("text") or "").strip()
+        clean_text = plain(re.sub(r"https?://(?:t\.co|x\.com/i/article)/\S+", "", raw_text))
+        art_title = plain(art.get("title") or "") if art else ""
+        if art and art_title:
+            is_article = True
+            title = art_title
+            art_body = extract_fxtwitter_article_text(art, max_chars=1200)
+            if clean_text and clean_text.lower() not in (art_body or "").lower():
+                summary = f"{clean_text} {art_body}".strip() if art_body else clean_text
+            else:
+                summary = art_body or clean_text or title
+        else:
+            is_article = False
+            body = clean_text or plain(raw_text)
+            if not body:
+                continue
+            first_line = next((ln.strip() for ln in raw_text.splitlines() if plain(re.sub(r"https?://t\.co/\S+", "", ln))), "")
+            title = plain(re.sub(r"https?://t\.co/\S+", "", first_line)) or body
+            summary = body
+
+        img_url = extract_fxtwitter_image(raw)
+        likes = int(raw.get("likes") or 0)
+        views = int(raw.get("views") or 0)
+        reposts = int(raw.get("reposts") or raw.get("retweets") or 0)
+        signals = format_fxtwitter_signals(raw, is_article=is_article)
+
+        rec = dict(
+            category="x",
+            source=canonical_src,
+            date=date_str,
+            age=age,
+            title=title[:220],
+            summary=summary[:1200],
+            url=clean_url,
+            from_fxtwitter=True,
+            is_article=is_article,
+            is_note_tweet=bool(raw.get("is_note_tweet")),
+            likes=likes,
+            views=views,
+            reposts=reposts,
+        )
+        if img_url:
+            rec["image"] = img_url
+        if signals:
+            rec["signals"] = signals
+        items.append(rec)
+    return items
+
+
+def read_fxtwitter_handle(source_name: str, today, skip_keys=None) -> list:
+    """Fetch recent X Articles, media posts, and timeline statuses (when available) via FxTwitter API v2."""
+    clean_handle = str(source_name or "").strip().lstrip("@")
+    if not clean_handle:
+        return []
+    enc = quote(clean_handle, safe="")
+    merged = {}
+    for endpoint in ("articles", "media", "statuses"):
+        try:
+            payload = fetch_fxtwitter_json(f"2/profile/{enc}/{endpoint}", timeout=12)
+            if payload.get("code") != 200 or not isinstance(payload.get("results"), list):
+                continue
+            parsed = parse_fxtwitter_timeline_items(payload["results"], source_name, today, skip_keys=skip_keys)
+            for rec in parsed:
+                ck = canonical_article_key(rec["url"])
+                if ck not in merged:
+                    merged[ck] = rec
+                else:
+                    cur = merged[ck]
+                    if rec.get("is_article") and not cur.get("is_article"):
+                        cur["is_article"] = True
+                        cur["title"] = rec["title"]
+                    if len(rec.get("summary") or "") > len(cur.get("summary") or ""):
+                        cur["summary"] = rec["summary"]
+                    if rec.get("image") and not cur.get("image"):
+                        cur["image"] = rec["image"]
+                    for m in ("likes", "views", "reposts"):
+                        cur[m] = max(int(cur.get(m) or 0), int(rec.get(m) or 0))
+                    if rec.get("signals") and len(rec["signals"]) > len(cur.get("signals") or ""):
+                        cur["signals"] = rec["signals"]
+        except Exception:
+            continue
+    ranked = list(merged.values())
+    ranked.sort(
+        key=lambda r: (
+            1 if r.get("is_article") else 0,
+            int(r.get("likes") or 0) + int(r.get("views") or 0) / 1000.0,
+            -int(r.get("age", 99)),
+        ),
+        reverse=True,
+    )
+    return ranked[:6]
+
+
+def apply_fxtwitter_status_payload(rec: dict, payload: dict, today) -> tuple:
+    """Enrich an X candidate with full status/article text, HD cover image, and authoritative date from FxTwitter."""
+    tweet = payload.get("tweet") if isinstance(payload, dict) else None
+    if not isinstance(tweet, dict):
+        return rec, True
+    if tweet.get("reposted_by"):
+        return rec, False
+    expected_handle = str(rec.get("source") or "").strip().lstrip("@").lower()
+    author_sn = str((tweet.get("author") or {}).get("screen_name") or "").strip().lower()
+    if expected_handle and author_sn and author_sn != expected_handle:
+        return rec, False
+
+    out = dict(rec)
+    dt_date = parse_fxtwitter_date(tweet)
+    if dt_date:
+        age = (today - dt_date).days
+        if age > 2:
+            out["date"] = dt_date.isoformat()
+            out["age"] = age
+            return out, False
+        out["date"] = (today if age < 0 else dt_date).isoformat()
+        out["age"] = max(0, age)
+
+    art = tweet.get("article") if isinstance(tweet.get("article"), dict) else None
+    raw_text = str(tweet.get("text") or "").strip()
+    clean_text = plain(re.sub(r"https?://(?:t\.co|x\.com/i/article)/\S+", "", raw_text))
+    art_title = plain(art.get("title") or "") if art else ""
+    if art and art_title:
+        out["is_article"] = True
+        out["title"] = art_title[:220]
+        art_body = extract_fxtwitter_article_text(art, max_chars=1200)
+        if art_body:
+            if clean_text and clean_text.lower() not in art_body.lower():
+                out["summary"] = f"{clean_text}\n{art_body}"[:1200]
+            else:
+                out["summary"] = art_body[:1200]
+    elif clean_text and len(clean_text) > len(out.get("summary") or ""):
+        out["summary"] = clean_text[:1000]
+
+    img_url = extract_fxtwitter_image(tweet)
+    if img_url:
+        out["image"] = img_url
+
+    out["likes"] = max(int(out.get("likes") or 0), int(tweet.get("likes") or 0))
+    out["views"] = max(int(out.get("views") or 0), int(tweet.get("views") or 0))
+    out["reposts"] = max(int(out.get("reposts") or 0), int(tweet.get("reposts") or tweet.get("retweets") or 0))
+    signals = format_fxtwitter_signals(tweet, is_article=bool(out.get("is_article")))
+    if signals:
+        out["signals"] = signals
+    out["fx_enriched"] = True
+    return out, True
+
+
+def enrich_x_candidate_with_fxtwitter(rec: dict, today) -> tuple:
+    """Fetch single-status details from FxTwitter to hydrate X Article bodies, HD cover images, and real dates."""
+    _, handle, status_id = normalize_x_url(rec.get("url", ""))
+    if not status_id:
+        return rec, True
+    path = f"{handle}/status/{status_id}" if handle else f"i/status/{status_id}"
+    try:
+        payload = fetch_fxtwitter_json(path, timeout=12)
+        return apply_fxtwitter_status_payload(rec, payload, today)
+    except Exception:
+        return rec, True
+
+
+def fetch_fxtwitter_image_for_url(url: str) -> str:
+    """Fallback cover-image lookup for a curated X status URL via FxTwitter API."""
+    _, handle, status_id = normalize_x_url(url)
+    if not status_id:
+        return ""
+    path = f"{handle}/status/{status_id}" if handle else f"i/status/{status_id}"
+    try:
+        payload = fetch_fxtwitter_json(path, timeout=10)
+        return extract_fxtwitter_image(payload.get("tweet") or {})
+    except Exception:
+        return ""
+
+
 def fetch_x_candidates_with_gemini(today, enabled_x: list) -> list:
     """Use a focused Gemini Google Search pass to discover recent verified x.com status posts for enabled X handles."""
     if not enabled_x:
@@ -1794,7 +2162,7 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
    - 每个有实质技术更新的团队最多整理为 1 条精华（同日多篇重要文章可合并为 1 条并附多个 links），过滤琐碎小改动。
 3. X 最新动态（category="x"）：
    - source 必须严格使用上方已启用 X 博主列表中的原名（带 `@`，如 `@GoogleCloudTech`、`@karpathy`）。
-   - **严格时效**：只收录近 48 小时内最新发布的原帖，严禁收录超过 2 天的旧帖；优先整合下方候选池中已抓到的 `category="x"` 原帖，若启用搜索工具也只收录近 48 小时确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
+   - **严格时效**：只收录近 48 小时内最新发布的原帖，严禁收录超过 2 天的旧帖；优先整合下方候选池中已抓到的 `category="x"` 原帖（尤其是 `X Article` 长文与高互动技术帖），若启用搜索工具也只收录近 48 小时确凿可验证的 `https://x.com/<handle>/status/<数字ID>` 原帖。
    - 每位有实质技术/产品价值的 X 博主最多整合为 1 条动态（多帖合并进同一条 summary 并附多个 links）；严禁猜测或编造任何链接，无新帖则不输出。
 4. 论文精选（category="papers"）：
    - 若论文方向已启用，像严格的顶会审稿人一样挑选近 7 天内与「评测 / Benchmark / 验证」最相关、含金量最高的论文，最多 3 篇（Top 1~3；若高质量评测论文不足 3 篇，宁缺毋滥，可只选 1~2 篇或 0 篇，严禁凑数或收录超过 7 天的旧论文）！
@@ -1995,6 +2363,11 @@ def curate_with_gemini(today_str: str, candidates: list, enabled_summary: dict) 
                                 if nu in candidate_images and is_valid_cover_image(candidate_images[nu]):
                                     img_found = candidate_images[nu]
                                     break
+                            if not img_found and item.get("category") == "x":
+                                for lk in item.get("links") or []:
+                                    img_found = fetch_fxtwitter_image_for_url(lk.get("url", ""))
+                                    if img_found:
+                                        break
                             if not img_found:
                                 for lk in item.get("links") or []:
                                     img_found = fetch_og_image(lk.get("url", ""))
@@ -2278,16 +2651,24 @@ def main():
     for x_obj in enabled_x_objs:
         x_name = x_obj["name"]
         rss_url = (x_obj.get("rssUrl") or x_obj.get("url") or "").strip()
+        has_rss = False
         if rss_url.startswith(("http://", "https://")):
             try:
                 rows = read_x_rss_feed(x_name, rss_url, today)
                 print(f"X RSS ({x_name}): {len(rows)} recent posts", flush=True)
                 x_candidates.extend(rows)
+                has_rss = True
             except Exception as exc:
                 print(f"X RSS ({x_name} -> {rss_url}) failed: {exc}", flush=True)
                 failed.append(x_name)
-                search_x_handles.append(x_name)
-        else:
+        try:
+            fx_rows = read_fxtwitter_handle(x_name, today, skip_keys=prior_published_keys)
+            print(f"X FxTwitter ({x_name}): {len(fx_rows)} recent posts", flush=True)
+            x_candidates.extend(fx_rows)
+        except Exception as exc:
+            print(f"X FxTwitter ({x_name}) failed: {exc}", flush=True)
+        # Keep Gemini Google Search fallback for handles without an RSS bridge (catches text-only posts while /statuses is unavailable)
+        if not has_rss:
             search_x_handles.append(x_name)
 
     if search_x_handles:
@@ -2296,6 +2677,67 @@ def main():
         except Exception as exc:
             print(f"X candidates fetch failed: {exc}", flush=True)
 
+    # Deduplicate X candidates across RSS + FxTwitter + Google Search by canonical URL
+    merged_x = {}
+    for rec in x_candidates:
+        ck = canonical_article_key(rec.get("url", ""))
+        if not ck or ck in prior_published_keys:
+            continue
+        if ck not in merged_x:
+            merged_x[ck] = dict(rec)
+        else:
+            cur = merged_x[ck]
+            if rec.get("is_article") and not cur.get("is_article"):
+                cur["is_article"] = True
+            if rec.get("from_fxtwitter"):
+                cur["from_fxtwitter"] = True
+                cur["date"] = rec["date"]
+                cur["age"] = rec["age"]
+            if rec.get("image") and not cur.get("image"):
+                cur["image"] = rec["image"]
+            if len(rec.get("summary") or "") > len(cur.get("summary") or ""):
+                cur["summary"] = rec["summary"]
+            if len(rec.get("title") or "") > len(cur.get("title") or "") and (rec.get("is_article") or not cur.get("is_article")):
+                cur["title"] = rec["title"]
+            for metric in ("likes", "views", "reposts"):
+                cur[metric] = max(int(cur.get(metric) or 0), int(rec.get(metric) or 0))
+            if rec.get("signals") and len(rec.get("signals", "")) > len(cur.get("signals", "")):
+                cur["signals"] = rec["signals"]
+
+    # Enrich fresh X candidates via FxTwitter single-status API (full X Article text, HD cover_media, authoritative date)
+    fresh_x = []
+    fx_enrich_calls = 0
+    ordered_x = sorted(
+        merged_x.values(),
+        key=lambda r: (
+            1 if r.get("is_article") else 0,
+            int(r.get("likes") or 0) + int(r.get("views") or 0) / 1000.0,
+            -int(r.get("age", 99)),
+        ),
+        reverse=True,
+    )
+    for rec in ordered_x:
+        if rec.get("age", 99) > 2:
+            continue
+        need_enrich = (
+            rec.get("is_article")
+            or not rec.get("from_fxtwitter")
+            or not rec.get("image")
+            or rec.get("is_note_tweet")
+        )
+        if need_enrich and fx_enrich_calls < 12:
+            fx_enrich_calls += 1
+            rec, keep = enrich_x_candidate_with_fxtwitter(rec, today)
+            if not keep or rec.get("age", 99) > 2:
+                continue
+        cleaned_rec = {
+            k: v
+            for k, v in rec.items()
+            if k not in ("from_fxtwitter", "fx_enriched", "is_note_tweet", "likes", "views", "reposts")
+        }
+        fresh_x.append(cleaned_rec)
+    fresh_x = fresh_x[:18]
+
     fresh_news = [
         c
         for c in raw_candidates
@@ -2303,11 +2745,6 @@ def main():
         and c["age"] <= 1
         and canonical_article_key(c.get("url", "")) not in prior_published_keys
     ][:32]
-    fresh_x = [
-        c
-        for c in x_candidates
-        if c["age"] <= 2 and canonical_article_key(c.get("url", "")) not in prior_published_keys
-    ]
     fresh_pool = fresh_news + fresh_x + ranked_papers
     print(
         f"Collected {len(raw_candidates)} news candidates ({len(fresh_news)} fresh/unseen) + "
