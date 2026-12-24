@@ -1,13 +1,201 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "failed": [],
   "items": [
+    {
+      "id": "495b8f277a4221ab065a",
+      "category": "companies",
+      "source": "OpenAI",
+      "date": "2026-12-23",
+      "bucket": "latest",
+      "title": "OpenAI 预览 GPT-Ada：以代码驱动专业 3D 工具生成全可编辑动画世界",
+      "summary": "OpenAI 发布「Animating worlds」预览，展示 Voyager 计划模型 GPT-Ada 通过编写 Python 与 C++ 代码驱动专业 3D 工具构建全可编辑动画世界。不同于直接生成像素的视频模型，它能搭建 7488 节点布料、900 万网格流体及千万级光路渲染并匹配物理音效，艺术家既能用自然语言调整镜头、光照与角色资产，也可随时手动精细微调。",
+      "takeaway": "跳过端到端像素抽卡，用代码接管 3D 资产与物理引擎接口，才算真正切入影视与游戏工业化管线。",
+      "links": [
+        {
+          "label": "OpenAI 官方预览",
+          "url": "https://openai.com/index/animating-worlds"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "OpenAI",
+          "type": "company"
+        },
+        {
+          "label": "GPT-Ada",
+          "type": "model"
+        },
+        {
+          "label": "OpenAI Voyager",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "model_release",
+      "is_lead": true,
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/4fkgI8MlzFFryqVQCCAc1A/af99f0ac925586101e0e5c5b899cbf85/animating-worlds-social.jpg?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "cc41a5d17fc841aeaacb",
+      "category": "blogs",
+      "source": "Anthropic Engineering",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "Anthropic 工程团队联合数学家构建量子拓扑 Lean 形式化工具链",
+      "summary": "Anthropic 工程团队联合量子拓扑学家 David Jordan，公开了在 Lean 中大规模形式化现代数学的工具链。团队搭建了目录索引、任务编排与自动清理审计流程，配合 Claude 将此前在 Lean 中近乎空白的量子拓扑核心定理（含配边假设与几何朗兰兹证明）沉淀为可验证数学库，解决大模型自然语言推理难审计、易出错的痛点。",
+      "takeaway": "用确定性形式化验证器兜底大模型推理，把“写对证明”变成可编排、可审计的工程流水线，这才是科研产品落地关键。",
+      "links": [
+        {
+          "label": "Anthropic 官方文章",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude",
+          "type": "model"
+        },
+        {
+          "label": "Lean",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "search_corpus",
+      "image": "https://assets.claude.com/6f1fe9e147a704ba9678586955c90b04af7c297e.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"
+    },
+    {
+      "id": "4c9b2bb1e59a8a2dc8b1",
+      "category": "x",
+      "source": "@GoogleCloudTech",
+      "date": "2026-12-23",
+      "bucket": "latest",
+      "title": "@GoogleCloudTech 探讨面向 Agent 的网页重构与 WebMCP 接入方案",
+      "summary": "@GoogleCloudTech 在最新一期 AI Buzzer Show 节目中讨论了互联网前端形态的演进趋势：未来网站的设计重心将不再局限于人类视觉浏览，而会优先面向 Agent 可读格式与结构化交互进行优化。同时，团队推荐开发者通过 Google 推出的 WebMCP 协议，为现有网站快速提供 Agent 可直接调用的标准接口，该帖目前获 7000 余次浏览。",
+      "takeaway": "当网站流量入口从浏览器转向个人 Agent，谁先把前端接口改造成 WebMCP 这类标准协议，谁就能拿到下一代分发红利。",
+      "links": [
+        {
+          "label": "X 原帖链接",
+          "url": "https://x.com/GoogleCloudTech/status/2135722089692750025"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google Cloud",
+          "type": "company"
+        },
+        {
+          "label": "WebMCP",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://pbs.twimg.com/amplify_video_thumb/2135444306311753728/img/1lgvrs5TkvSp4W99.jpg"
+    },
+    {
+      "id": "25180928996d2554aa63",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-22",
+      "bucket": "latest",
+      "title": "RUA-Arena：面向具身机器人 Agent 技能框架的自进化与迁移基准",
+      "summary": "针对具身机器人 Agent 技能与记忆框架缺乏横向评测的问题，研究者开源了 RUA-Arena 基准。该基准采用「练习—冻结—迁移」协议，在 3 个基座模型、7 套框架、4 款机器人及 8 个室内场景中运行 4410 个纯 RGB 回合（539 个验证实例），量化评估框架在场景、物体、规则、指令与本体切换五类偏移下的真实迁移力。",
+      "takeaway": "把评测焦点从单一模型分数转向可迁移的“外挂技能框架”，为具身产品选型和跨硬件复用提供了硬核标尺。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.37516"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/xwzhang221/RUA-Arena"
+        }
+      ],
+      "tag": "arXiv:2612.37516 · Top 1",
+      "keywords": [
+        {
+          "label": "RUA-Arena",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.37516v1/fig1_teaser.png"
+    },
+    {
+      "id": "9c8afdea4858e1a11a39",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-22",
+      "bucket": "latest",
+      "title": "VAgentX：面向视频生成 Agent 的全流程技能复用与故障修复基准",
+      "summary": "针对通用 Agent 加载视频工作流技能后「只评成片、忽略过程」的盲区，YeyingLab 开源了过程感知基准 VAgentX。该基准包含 150 项任务及 30 部影片衍生的故障修复案例，在统一模型与后端下引入工具报错注入与自检修复，并按证据拆解评估规划、提示词与工具账本，避免单看结果掩盖技能迁移失效。",
+      "takeaway": "多步骤 Agent 产品不能只验收最终产物，把工具账本拆解与故障自愈纳入评测，才能守住复杂工作流交付下限。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.37373"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/YeyingLab/VAgentX-Bench"
+        }
+      ],
+      "tag": "arXiv:2612.37373 · Top 2",
+      "keywords": [
+        {
+          "label": "YeyingLab",
+          "type": "company"
+        },
+        {
+          "label": "VAgentX",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.37373v1/fig1_overview.png"
+    },
+    {
+      "id": "dfa561b6f398668e26fe",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-23",
+      "bucket": "latest",
+      "title": "Body-of-Thought：CMU 推出人形机器人全身物理推理编程评测基准",
+      "summary": "卡内基梅隆大学提出集成评测基准 BoTBench 与部署框架 BoTSys，评估代码 Agent 在 20 个人形机器人耦合空间、几何与动力学约束任务中的全身物理推理能力。实验在固定预算下对比不同工具、控制抽象与仿真器源码访问权限，发现 Agent 虽能组合底层运动控制器并初步合成端到端控制器，但在真实硬件的接触密集型交互与物理泛化上仍面临显著瓶颈。",
+      "takeaway": "代码 Agent 会写控制脚本不代表懂物理常识，暴露“能组合抽象却难过接触动力学”的短板，能帮团队少踩真实部署坑。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.37604"
+        }
+      ],
+      "tag": "arXiv:2612.37604 · Top 3",
+      "keywords": [
+        {
+          "label": "Carnegie Mellon Univer",
+          "type": "company"
+        },
+        {
+          "label": "BoTBench",
+          "type": "product"
+        },
+        {
+          "label": "BoTSys",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.37604v1/teaser.png"
+    },
     {
       "id": "af1d289f7c0808ec67be",
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI 金融版升级 GPT-6.3 Astra，并全面强制推行安全案例审批",
       "summary": "OpenAI 为 ChatGPT for Financial Services 接入 GPT-6.3 Astra，强化金融推理、精准检索、公司筛选及内置财报数据核验，并支持在 Excel 测试假设后联动生成 PowerPoint 汇报。同时，OpenAI 将安全案例（Safety Cases）设为所有推理研究任务的强制准入机制，由基础设施系统 Control Room 自动拦截未获批任务，为此已暂停大型多智能体协作实验，并宣布在多伦多设立加拿大新办公室。",
       "takeaway": "旗舰模型正通过内置合规数据源与 Office 联动锁死高客单金融流，而训练准入的硬门控正成为大厂标配。",
@@ -52,7 +240,7 @@
       "category": "companies",
       "source": "Google DeepMind",
       "date": "2026-12-22",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google DeepMind 发布 Agent 实时安全监督体，混合防御将注入攻击降近 3 倍",
       "summary": "Google DeepMind 发布内置实时安全监督智能体的早期评估报告与技术白皮书，重点防御自主 Agent 在读取网页、文档或代码库时遭遇的间接提示词注入。该方案放弃纯 AI 监控，改为确定性代码规则为主、仅在关键节点选择性调用 AI 推理的混合执行期架构。对抗评测显示其攻击拦截表现优于纯 AI 监控 4 倍；在 Gray Swan AI 对 Gemini 3.8 Flash Agent 的测试中，成功注入攻击减少近 3 倍。",
       "takeaway": "用纯大模型看管大模型既贵又易被绕过，规则代码兜底加选择性推理才是 Agent 权限管控的落地正解。",
@@ -80,7 +268,7 @@
       "category": "companies",
       "source": "Anthropic",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Anthropic 公布 OSS Scanner 早期战报：已推动开源社区修复 21,337 个漏洞",
       "summary": "Anthropic 披露免费开源漏洞扫描工具 OSS Scanner 10 月上线以来的早期成果：已有 594 个开源项目接入，维护者累计修复 21,337 个扫描发现的漏洞，整体中位修复时间仅 6.6 天，本次同步新增 GitHub Security Advisory 报告与依赖项告警功能。同期科学团队还发布 UC Berkeley 学者客座文章，分享利用 Claude 加速推进 Cal Axion LC 暗物质探测实验的研发协作实践。",
       "takeaway": "把高能力模型做成免费基础设施嵌入 GitHub 提效闭环，是 Anthropic 切入开发者生态的极佳安全杠杆。",
@@ -112,7 +300,7 @@
       "category": "blogs",
       "source": "Google Developers",
       "date": "2026-12-22",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Google 披露 Ironwood TPU 分离式推理优化，并详解 ADK+MCP 供应链 AI 平台",
       "summary": "Google 工程团队发布两篇技术深潜：一是通过 SGLang-TorchTPU 在 Ironwood TPU 上为混合 MoE 模型 GLM-5.3-Flash 实现分离式推理，借助运行时核函数启发式优化、定向 XLA 融合与单机 PD 拓扑选择，单芯吞吐最高达 45k tok/s，较共置部署提升 15%~62%；二是拆解基于 ADK 与 Remote MCP 的数据中心供应链 AI 平台，在 Spanner 与 BigQuery 之上以统一边界 IAM 护栏和概念优先语义路由整合 100+ 数据源，同时服务运营团队与 IDE 编程 Agent。",
       "takeaway": "底层硬件用 PD 分离死磕开源 MoE 吞吐成本，上层以 ADK+MCP 收口企业百源权限，软硬协同优势明显。",
@@ -152,7 +340,7 @@
       "category": "x",
       "source": "@GoogleCloudTech",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "@GoogleCloudTech 分享 Gemini 连接企业数据方案与 GKE 机型兼容指南",
       "summary": "@GoogleCloudTech 近 48 小时发布两项云端工程实用动态：一方面通过专题直播演示如何借助 Search、官方连接器（Connectors）与无代码应用将 Gemini 快速接入企业私有数据源；另一方面分享了 Google Kubernetes Engine (GKE) 的 Compute Engine 机型支持矩阵文档，帮助架构师排查特定 GKE 功能与集群工作负载的底层算力兼容边界。",
       "takeaway": "企业大模型落地卡点在数据连接与算力选型，Google Cloud 正把连接器和无代码工具铺成默认入口。",
@@ -188,7 +376,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-20",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "NeurIPS 2026 评测精选：揭露代码检索基准漏标 59%~93% 有效正样本",
       "summary": "这篇入选 NeurIPS 2026 Evaluations and Datasets Track 的研究对 6 大主流代码检索基准的 11,861 组样本进行系统审计，发现 58.9% 至 92.6% 被 GPT-5.4 判定为相关的有效替代实现未包含在原始正样本标签中，导致跨模型榜单严重失真。作者提出统一 Top-10 语义重标注协议，并开源目前规模最大的语义校准代码检索数据集 MegaCode。",
       "takeaway": "代码检索常把等价实现判错，选型或做 Coding Agent RAG 评测前必须先清洗基准里的假阴性噪声。",
@@ -216,7 +404,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-21",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "LabAtlas：覆盖 8 学科的物理仿真实验基准，揭露 Agent 执行与取证断层",
       "summary": "研究团队开源基于物理化学过程模型的科学实验基准 LabAtlas，包含 8 个学科 45 项可复现仿真实验、功能仪器及独立验证器。对 8 个前沿 Coding Agent 的评测显示，领先系统仅完成 57.8%（26/45）实验规程；在需观测记录的任务中，29.6% 操作完全合规的实验仍遗漏至少一项关键观测证据，暴露出明显的“执行与取证断层”。",
       "takeaway": "Agent 操作动作全对却忘了采关键观测数据，设计科研或工业巡检产品时必须把状态取证写进硬校验。",
@@ -244,7 +432,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-22",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "ICLR 2027 录用：Senior SWE-bench 评估模糊需求下的“资深工程师”级编码能力",
       "summary": "针对现有编码基准仅考核明确指令与基础行为正确性（“初级工程师”水平）的局限，这篇 ICLR 2027 录用论文提出 Senior SWE-bench，重点测试 Coding Agent 处理欠定义需求、从用户症状定位 Bug 及满足代码库工程规范的能力，并引入适配具体解法的动态测试验证智能体与代码品味评判机制。",
       "takeaway": "传统单元测过关不等于能交付生产代码，面向高阶研发场景的评测正转向模糊需求拆解与代码规范把关。",
@@ -698,104 +886,6 @@
       ],
       "visual_motif": "benchmark",
       "image": "https://arxiv.org/html/2612.29005v1/framework.png"
-    },
-    {
-      "id": "16c75f1be4026498e70d",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Codar-Bio-Bench：基于沙盒实操与证据溯源的开放式生信研究 Agent 评测",
-      "summary": "SpeedAI 开源生物信息学自主 Agent 评测基准 Codar-Bio-Bench，包含 20 项基于 0.39 MB 至 16.4 GB 公开数据集的开放研究任务。Agent 需在沙盒内自主执行分析并提交报告、图表与数据表，系统结合 347 项研究标准、62 个图表单元及执行日志溯源进行多模态评分。300 次实测显示，DeepSeek-V4.1-Flash-1017 上 8 款 Agent 均分跨度达 34.61 分。",
-      "takeaway": "同一底座模型配不同 Agent 架构分差超 34 分，科研与分析类产品真正的护城河在执行日志校验与上下文编排。",
-      "links": [
-        {
-          "label": "arXiv 论文",
-          "url": "https://arxiv.org/abs/2612.25928"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench"
-        }
-      ],
-      "tag": "arXiv:2612.25928 · Top 3",
-      "keywords": [
-        {
-          "label": "SpeedAI",
-          "type": "company"
-        },
-        {
-          "label": "DeepSeek-V4.1-Flash-10",
-          "type": "model"
-        },
-        {
-          "label": "Codar-Bio-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "bio_science",
-      "image": "https://arxiv.org/html/2612.25928v3/teaser_scores.svg"
-    },
-    {
-      "id": "829cc9d7089aa6c9da37",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "AlphaProof Code：AI Agent 在机器码级完成 Signal 核心加密库形式化验证",
-      "summary": "Google DeepMind 提出形式化验证框架 AlphaProof Code，由人类专家与自主 Agent 协作在 Lean 中编写规范并自动完成机器码级证明。该研究成功验证了 Signal 加密库 libsignal 编译后机器码的关键安全属性，累计生成约 400 万行 Lean 证明与 1.5 万行通用及协议规范，项目已开源并在 Hacker News 获 209 分热议。",
-      "takeaway": "用确定性的 Lean 形式化证明器为 Agent 输出兜底，比堆砌主观裁判模型靠谱得多，安全关键代码将率先跑通零幻觉交付。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.26424"
-        },
-        {
-          "label": "Hacker News 讨论",
-          "url": "https://news.ycombinator.com/item?id=50946331"
-        }
-      ],
-      "tag": "arXiv:2612.26424 · Top 1",
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "AlphaProof Code",
-          "type": "product"
-        },
-        {
-          "label": "libsignal",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit"
-    },
-    {
-      "id": "f5adf28d2d008f9341f0",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "C-Bench（AAAI 2027）：揭露静态 Rubric 在 Agent 轨迹审计中的致命盲区",
-      "summary": "已被 AAAI 2027 接收的 C-Bench 指出，现有 LLM-as-a-judge 将审计规则视为静态文本，忽略了真实业务中授权过期、发货、退款等状态变化对规则生效条件的动态翻转。论文构建了覆盖银行、医疗、网购与代码的 3.5 万余条及最小对比轨迹对，并设计 Pair-Exact 指标：实测显示，即便顶尖裁判模型单条准确率超 80%，在单状态翻转的因果对比对上平均一致率仅 18.6%。",
-      "takeaway": "单步打分虚高掩盖了状态追踪失灵，企业上线 Agent 合规审计前，必须把规则改造成带触发与失效条件的动态状态机。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.25888"
-        }
-      ],
-      "tag": "arXiv:2612.25888 · Top 2",
-      "keywords": [
-        {
-          "label": "C-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.25888v1/fig1.png"
     },
     {
       "id": "d888e7b14e4406a2ac97",
@@ -1582,50 +1672,6 @@
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__1.max-600x600.format-webp.webp"
     },
     {
-      "id": "550a7b45fd67542bb8a1",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Anthropic 联合 Arm 扩展物理设备标准 MHS，推出 Claude 账号登录与 Outlook 正式版",
-      "summary": "Anthropic 联合 Arm 推进物理设备协议 Model Hardware Standard（MHS），将 Agent 控硬件能力扩展至跨厂商机器人集群与低功耗传感芯片，获 AWS、Infineon 等适配。同期上线“Sign in with Claude”测试版，首批支持 Airtable 等 22 款插件一键登录；Claude for Outlook 在付费版全面可用，补齐 Microsoft 365 套件并强化企业合规管控。",
-      "takeaway": "Anthropic 借插件账号体系与硬件协议双线卡位，意图把 Claude 从对话框推向跨软硬件的默认身份与调度入口。",
-      "links": [
-        {
-          "label": "联合 Arm 推进 MHS 标准",
-          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
-        },
-        {
-          "label": "Sign in with Claude 测试",
-          "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account"
-        },
-        {
-          "label": "Claude for M365 更新",
-          "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Arm",
-          "type": "company"
-        },
-        {
-          "label": "Model Hardware Standar",
-          "type": "product"
-        },
-        {
-          "label": "Claude for Outlook",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://assets.claude.com/d21ec8a92c5f5f5fe61cfaa1dde688b9598de4e4.jpg"
-    },
-    {
       "id": "f6a58f007a3fac6c679a",
       "category": "companies",
       "source": "Meta",
@@ -1664,248 +1710,6 @@
       ],
       "visual_motif": "model_release",
       "image": "https://research.meta.ai/articles/introducing-muse-image-and-video-2/social/muse-video2-image2-social-v1.webp"
-    },
-    {
-      "id": "d95fd7812d702bfe7283",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Google 推出托管式 Harbor 沙盒 Agent 评测服务与 ADK for Java 2.0",
-      "summary": "Google 面向生产级 Agent 开发与评测推出两项更新：Gemini 平台评测服务上线托管式 Harbor 沙盒评估（Public Preview），在隔离 gVisor 沙盒中运行开源任务并基于文件/数据库终态脚本校验结果，支持技能消融与版本化榜单；同时发布 ADK for Java 2.0，引入图工作流 DSL、强类型节点、人工暂停恢复及 Spring Boot 双向集成。",
-      "takeaway": "Agent 评测已从检查对话轨迹转向校验沙盒最终状态，云厂商正通过强类型图编排与隔离评测争夺企业核心业务落地。",
-      "links": [
-        {
-          "label": "Harbor 沙盒评测服务",
-          "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-        },
-        {
-          "label": "ADK for Java 2.0 发布",
-          "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Gemini",
-          "type": "model"
-        },
-        {
-          "label": "Harbor",
-          "type": "product"
-        },
-        {
-          "label": "ADK for Java 2.0",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Figure-0-Social-1200x630.2e16d0ba.fill-1200x600.png"
-    },
-    {
-      "id": "3256170f2c86fa81a334",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Claude Code 团队拆解 Artifacts 分级治理：临时草稿与实时“活产物”",
-      "summary": "Claude Code 团队分享内部使用 Artifacts 的工程实践，将其划分为短期“临时产物（Ephemeral）”与长期“活产物（Living）”两类。针对项目追踪器、实时 KPI 看板等活产物，团队通过指定负责人、绑定用户侧连接器拉取实时数据、利用 100MB 持久化存储及配置定时 Routine 任务保持更新；临时产物则在废弃前沉淀可复用的提示词与版式模板。",
-      "takeaway": "区分一次性草稿与接通实时数据的活看板，点明了 AI 协作产物从“单次问答结果”走向“团队常驻轻应用”的产品分水岭。",
-      "links": [
-        {
-          "label": "Claude Code 团队实战",
-          "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Code",
-          "type": "product"
-        },
-        {
-          "label": "Artifacts",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts/opengraph-image/og"
-    },
-    {
-      "id": "b754018f7973bbba2f3d",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Glancer：29 毫秒端侧响应的闭环具身技能在线执行评判模型",
-      "summary": "针对闭环具身智能体调用云端大模型检查子任务状态耗时过长的问题，上海 AI Lab 等联合提出 4B 策略无关在线评判模型 Glancer。团队整合 11 个机器人与第一视角数据源构建 280 万条子任务查询及超 5 万条时间标注失败事件，通过流式推理加速将单次判定延迟压至 29.0 ms（34.5 FPS），实现高频技能完成度与执行异常同步监测，模型与数据集已开源。",
-      "takeaway": "用 29 毫秒端侧小模型实时监工，替代高延迟大模型轮询，为长链路 Agent 提供了兼顾响应与容错的可复用解法。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.24607"
-        }
-      ],
-      "tag": "arXiv:2612.24607 · Top 2",
-      "keywords": [
-        {
-          "label": "Shanghai AI Lab",
-          "type": "company"
-        },
-        {
-          "label": "Glancer-4B",
-          "type": "model"
-        },
-        {
-          "label": "Glancer-Anomaly-50K",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.24607v1/teaser.png"
-    },
-    {
-      "id": "dca8e89f366550b98052",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Google DeepMind 发布决策模型 Gemini Decision 2、音乐模型 Lyria 4 与 Flow 创意 Agent",
-      "summary": "Google DeepMind 推出决策模型 Gemini Decision 2，在 AA Decision Index 获 79 分并列榜首（提升 13 分），支持 256K 上下文与音视频/PDF 原生输入，端到端延迟降至 120–170ms，定价维持每百万输入 Token 0.1 美元。同期发布支持参考音频与分轨编辑的音乐模型 Lyria 4、可生成 60 秒多镜头视频的 Google Flow 预览版 Agent，并披露 Gemini 4 在 Antigravity 助力 Lean 4 量子证明与酶设计等科研进展。",
-      "takeaway": "把低延迟路由、评估从通用大模型拆成 0.1 美元级专用决策层，Agent 多步工作流的成本与响应瓶颈才有解。",
-      "links": [
-        {
-          "label": "Decision 2 模型",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
-        },
-        {
-          "label": "Lyria 4 音乐模型",
-          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-        },
-        {
-          "label": "Flow 创意 Agent",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-        },
-        {
-          "label": "Gemini 4 科研应用",
-          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-        },
-        {
-          "label": "科研 AI 调研洞察",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini Decision 2",
-          "type": "model"
-        },
-        {
-          "label": "Lyria 4",
-          "type": "model"
-        },
-        {
-          "label": "Google Flow",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "model_release",
-      "is_lead": true,
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlocku.max-600x600.format-webp.webp"
-    },
-    {
-      "id": "e074edbd03816a1c57e5",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "OpenAI 披露 GPT-6 Cyber 动态漏洞利用技术并发布 2027 企业 AI 报告",
-      "summary": "OpenAI 披露基于 GPT-6 Cyber 的「动态异质机编程」漏洞评估技术：模型可在运行中读取目标堆内存并实时定制 Payload，在针对 NGINX HTTP/2 漏洞的测试中，传统静态利用全部失败，而模型闭环方案在每次试验中均成功实现代码执行。同期发布的企业报告显示 2026 年企业 AI 用量翻倍以上，Agent 普及正加速拉大领先企业与同行的效率代差；另撰文探讨超级智能时代人类判断力的保留空间。",
-      "takeaway": "推理模型能看运行时内存动态改 Payload，意味着安全产品不能只靠静态漏洞评级，必须把运行时防御前置。",
-      "links": [
-        {
-          "label": "GPT-6 Cyber 评估",
-          "url": "https://openai.com/index/dynamic-weird-machine-programming"
-        },
-        {
-          "label": "2027 企业 AI 趋势",
-          "url": "https://openai.com/index/enterprise-ai-in-2027"
-        },
-        {
-          "label": "人类判断力价值探讨",
-          "url": "https://openai.com/index/the-judgement-bubble"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "GPT-6 Cyber",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill"
-    },
-    {
-      "id": "d6e113d313460a5a2842",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-16",
-      "bucket": "recent",
-      "title": "Anthropic 将 Claude Science 融入主端并全面开放 Salesforce 插件",
-      "summary": "Anthropic 将科研工具 Claude Science 从独立应用并入 Claude 网页与桌面端，支持团队共享长时分析与集群 GPU 作业；同时面向 Team 与 Enterprise 全面开放集成 MCP Server 与多套销售、商务技能的 Salesforce in Claude 插件。此外，公司将经济指数改为月度发布，提出让 METR 等独立评估团队常驻前沿 AI 企业的 7 项立法原则，并联合 OpenAI、Meta 披露虚假招兵欺诈封禁行动。",
-      "takeaway": "把独立科研工具收回主端并打包 Salesforce MCP 插件，说明垂直能力正以技能插件形态寄生在统一工作区。",
-      "links": [
-        {
-          "label": "Claude Science",
-          "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share"
-        },
-        {
-          "label": "Salesforce 插件",
-          "url": "https://claude.com/resources/articles/salesforce-in-claude"
-        },
-        {
-          "label": "独立评估员政策原则",
-          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
-        },
-        {
-          "label": "12 月经济指数报告",
-          "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
-        },
-        {
-          "label": "恶意招募处置报告",
-          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Science",
-          "type": "product"
-        },
-        {
-          "label": "Salesforce in Claude",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share/opengraph-image/og"
     }
   ]
 }
