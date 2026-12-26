@@ -1,13 +1,137 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "failed": [],
   "items": [
+    {
+      "id": "7a27cd10a613d35ab230",
+      "category": "companies",
+      "source": "DeepSeek",
+      "date": "2026-12-25",
+      "bucket": "latest",
+      "title": "DeepSeek Search API 正式支持以文搜图与以图搜图",
+      "summary": "DeepSeek 更新 API Change Log，宣布 Search API 新增图像搜索能力，由其自研搜索引擎驱动。开发者可通过文本描述检索图片（text-to-image），或上传参考图查找相似图像（image-to-image），并支持附加文本补充及框选图像特定区域进行精细检索。接口返回图文混合结果，图像搜索与文本搜索采用相同定价，均为每 1,000 次成功请求 $0.75。",
+      "takeaway": "以同价平推多模态图搜并支持局部框选，直接补齐了多模态 Agent 实时联网找图与视觉比对的基础设施短板。",
+      "links": [
+        {
+          "label": "DeepSeek API 更新日志",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "DeepSeek",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek Search API",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "search_corpus",
+      "is_lead": true,
+      "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"
+    },
+    {
+      "id": "d3f27c17aba58b565ebb",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "RSIBench：评测 AI Agent 能否自我迭代优化运行框架",
+      "summary": "针对 Agent 递归自我改进（RSI）在固定权重下能否成立的问题，研究团队提出开源基准 RSIBench。评测要求 Agent 在模型参数不变时，依据任务执行轨迹持续改写开源 Pi 框架；若新版在训练任务上表现提升则替换上线，最终通过未见任务检验改动是否具备真实泛化收益。该论文已获 HF Daily Papers 101 赞并开源代码。",
+      "takeaway": "不改权重让 Agent 自我重写 Harness 时，若未见任务不提分，所谓自进化就只是对评估集的过拟合。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.41450"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/AgentExams/RSIBench"
+        }
+      ],
+      "tag": "arXiv:2612.41450 · Top 1",
+      "keywords": [
+        {
+          "label": "Natural and Artificial",
+          "type": "company"
+        },
+        {
+          "label": "RSIBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.41450v1/asset01.png"
+    },
+    {
+      "id": "f289af30d1196fcf4593",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "3DGameAgentBench：评测多轮需求变更下的 Coding Agent 稳定性",
+      "summary": "针对多轮对话开发中用户频繁增删改需求、仅测末轮易漏掉功能回退的问题，3DGameAgentBench 追踪了 65 个浏览器 3D 游戏在 529 条用户需求下的演进轨迹，跨版本回放 1,525 次构建的历史与末轮测试。实验发现，在 25 组 Agent 配置中，加入仍有效的早期需求回归测试后排名前二的方案发生易位，仅测单轮的榜单极易失真。",
+      "takeaway": "真实编码场景不是一次性交付而是反复改需求，Coding Agent 留存用户的关键在于不破坏旧功能而非首轮惊艳。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.41291"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/suyoumo/3DGameAgentBench"
+        }
+      ],
+      "tag": "arXiv:2612.41291 · Top 2",
+      "keywords": [
+        {
+          "label": "3DGameAgentBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.41291v1/eval_pipeline.png"
+    },
+    {
+      "id": "4d7b24dc8da8573eeda8",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "CADFlow：基于专业 CAD 工程流的多模态 Agent 评测基准",
+      "summary": "针对现有 CAD 评测局限于孤立零件操作的问题，Qwen 团队发布专业生产力基准 CADFlow。该基准包含 130 个专业 CAD 工程任务，覆盖机械设计、建筑与电路 PCB 设计等五大领域；每个任务均提供详尽工程需求书与图纸、规范等异构材料，在明确约束条件下检验多模态 Agent 的视觉空间推理与长程工具调用能力。",
+      "takeaway": "工业级 Agent 落地要跨过异构图纸解析与硬约束校验，单步 Demo 再炫也不如端到端可靠交付值钱。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.41332"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/wangyuchi369/CADFlow_Bench"
+        }
+      ],
+      "tag": "arXiv:2612.41332 · Top 3",
+      "keywords": [
+        {
+          "label": "Qwen",
+          "type": "company"
+        },
+        {
+          "label": "CADFlow",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://arxiv.org/html/2612.41332v1/intro.png"
+    },
     {
       "id": "c1818c404b0960a810d2",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-21",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "LiveGeneBench：时间锁定多组学沙盒评测科研 Agent 前瞻发现能力",
       "summary": "智源研究院开源人类遗传学前瞻科研发现基准 LiveGeneBench，将 2022–2026 年湿实验与临床新发现转化为科研任务，置于时间锁定在 2022 年前的多组学沙盒环境中，配合盲化 GWAS 汇总统计、生信工具链与限期检索，通过细粒度变异排序和轨迹级机理验证检验 Agent 的工具推理而非记忆复述。项目获 HF Daily Papers 31 赞并开源代码。",
       "takeaway": "用时间锁死沙盒防数据泄露，说明垂直科研 Agent 护城河不在大模型记忆力，而在可验证工具链与防幻觉机制。",
@@ -40,7 +164,7 @@
       "category": "papers",
       "source": "Skill 评测",
       "date": "2026-12-21",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "EmbodiGrade：十维度拆解具身智能从实验室技能到真实工作的泛化能力",
       "summary": "LongCat 团队推出具身技能泛化评测基准 EmbodiGrade，从 10 个受控维度拆解模型从实验室技能向真实工作迁移的能力。基准含 568 项实验室任务与 50 项真实工作任务，覆盖 45 种动作与 416 类物体，提供 Few-Shot、Zero-Shot 与上下文学习（ICL）三条评估赛道，获 HF Daily Papers 36 赞并开源评测代码。",
       "takeaway": "把零样本与少样本迁移拆开打分，提醒做垂类技能产品的团队别用堆微调数据掩盖模型真实泛化水位，先算清边际成本。",
@@ -73,7 +197,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "See2Work：在真实视觉工作区中评测工作 Agent 的端到端交付能力",
       "summary": "针对工作 Agent 在多素材协同与跨阶段交付上的评测缺口，See2Work 构建覆盖 9 个职业领域、24 类场景的 120 项视觉工作任务。每项任务基于真实工作区与人工审核的证据图谱设计，提供专属生产技能（Skill）与评分细则，要求 Agent 整合图像视频观察产出可用交付物，获 HF Daily Papers 22 赞并已开源代码。",
       "takeaway": "跳过对话流畅度直接验收多模态最终交付物，是办公 Agent 走向付费生产力的关键门槛，产品评估必须绑定业务终态。",
@@ -851,92 +975,6 @@
       "image": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
     },
     {
-      "id": "4e1af2188b3dcbc43cd2",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "WorldAtlas：面向世界智能的跨范式大规模统一世界生成基准",
-      "summary": "OpenEnvision 开源统一世界生成基准 WorldAtlas，涵盖 5,000 个图像条件世界规格、960 组时序记忆输入及 4,961 段参考视频。研究团队设计了共享下一状态评测协议，将不同任务映射至各模型原生接口并记录不支持的控制指令，最终统一以视频形态评测生成质量、时空一致性、物理合理性与动作控制忠实度，打通跨范式世界模型能力对比。",
-      "takeaway": "把视频、3D 与交互世界模型拉回同一状态协议评测，能帮产品团队看清动作可控性短板，避免被局部高画质演示误导选型。",
-      "links": [
-        {
-          "label": "arXiv 论文",
-          "url": "https://arxiv.org/abs/2612.29238"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/OpenEnvision/WorldAtlas"
-        }
-      ],
-      "tag": "arXiv:2612.29238 · Top 1",
-      "keywords": [
-        {
-          "label": "OpenEnvision",
-          "type": "company"
-        },
-        {
-          "label": "WorldAtlas",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.29238v1/teaser.png"
-    },
-    {
-      "id": "1ea66ac5aaf673d0c0db",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "OpenAI 发布全双工视频模型 GPT-Live-1.2 与 ChatGPT 智能界面",
-      "summary": "OpenAI 推出原生全双工视频模型 GPT-Live-1.2，支持在实时语音中同步开启摄像头与屏幕共享，API 音频 0.05 美元、视频 0.07 美元/分钟。同期上线服务端编译与原生渲染的 ChatGPT Intelligent UI、营销插件，并披露 Etched 芯片 28 小时优化 Kimi-K3 算子达 97% 性能上限及 Codex 科研人类监督评测。",
-      "takeaway": "全双工视频与原生动态 UI 打破对话框边界，但高昂的实时流按分钟计费正倒逼产品重新核算交互 ROI。",
-      "links": [
-        {
-          "label": "GPT-Live-1.2 发布",
-          "url": "https://openai.com/index/introducing-gpt-live-1-2"
-        },
-        {
-          "label": "ChatGPT 智能交互界面",
-          "url": "https://openai.com/index/how-we-built-intelligent-ui"
-        },
-        {
-          "label": "ChatGPT 营销插件发布",
-          "url": "https://openai.com/index/market-beyond-your-means"
-        },
-        {
-          "label": "Etched 芯片推理加速",
-          "url": "https://openai.com/index/faster-inference-with-etched"
-        },
-        {
-          "label": "科研智能体人类监督评测",
-          "url": "https://openai.com/index/human-oversight-of-ai-research"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "GPT-Live-1.2",
-          "type": "model"
-        },
-        {
-          "label": "ChatGPT",
-          "type": "product"
-        },
-        {
-          "label": "Codex",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "model_release",
-      "is_lead": true,
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
-    },
-    {
       "id": "e0bfbb51606f88e65a88",
       "category": "companies",
       "source": "Anthropic",
@@ -1021,98 +1059,6 @@
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero.max-600x600.format-webp.webp"
     },
     {
-      "id": "65d6fadd250e016e8809",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "Google 披露 Gemma 4 强化学习降耗与企业自演进 AI 六大工程模式",
-      "summary": "Google 开发者博客披露多项工程实践：用 Tunix 与 GRPO 在 TPU v6e 上微调 Gemma 4 31B，使 BigQuery 对话思考 token 降 44.4%、多轮延迟降 26.4%；提出基于安全闸门的企业自演进 AI 六大模式；扩展 Google Antigravity 对 Gemini Helium 机器人的支持；并发布 TFLite 迁移 LiteRT 端侧加速指南。",
-      "takeaway": "用 RL 压缩思维链长度同时提准确率，正成为企业控制推理延迟与 Token 账单的核心产品工程手段。",
-      "links": [
-        {
-          "label": "Gemma 4 强化学习微调实践",
-          "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-        },
-        {
-          "label": "企业自演进 AI 六大模式",
-          "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-        },
-        {
-          "label": "Antigravity 机器人扩展",
-          "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
-        },
-        {
-          "label": "TFLite 升级 LiteRT 指南",
-          "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "Gemma 4",
-          "type": "model"
-        },
-        {
-          "label": "Gemini Helium",
-          "type": "model"
-        },
-        {
-          "label": "Google Antigravity",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemma_rlft_pareto_headline_light.2e16d0ba.fill-1200x600.png"
-    },
-    {
-      "id": "c714e1bf75c7d9218fae",
-      "category": "blogs",
-      "source": "OpenAI Engineering",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "OpenAI 工程解析 ChatGPT 智能 UI 编译器与 Etched 算子调优",
-      "summary": "OpenAI 工程团队详解三项核心技术实现：ChatGPT Intelligent UI 通过全新响应格式、服务端编译器、客户端运行时及各端原生渲染器，将对话转化为交互式组件；联合 Etched 在 28 小时内完成 Kimi-K3 算子编写与调优，跑出预估性能上限的 97%；并量化追踪 Codex 在自主科研设计中人类识别率与监督机制。",
-      "takeaway": "生成式 UI 必须走服务端编译加客户端原生渲染，才能解决流式输出下的布局抖动与交互卡顿痛点。",
-      "links": [
-        {
-          "label": "ChatGPT 智能 UI 架构解析",
-          "url": "https://openai.com/index/how-we-built-intelligent-ui"
-        },
-        {
-          "label": "Etched 芯片算子调优实战",
-          "url": "https://openai.com/index/faster-inference-with-etched"
-        },
-        {
-          "label": "Codex 科研监督度量方法",
-          "url": "https://openai.com/index/human-oversight-of-ai-research"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "Kimi-K3",
-          "type": "model"
-        },
-        {
-          "label": "ChatGPT",
-          "type": "product"
-        },
-        {
-          "label": "Codex",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "chip_compute",
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill"
-    },
-    {
       "id": "007b028ce2bccb54e05b",
       "category": "blogs",
       "source": "Anthropic Engineering",
@@ -1143,192 +1089,6 @@
       ],
       "visual_motif": "security_audit",
       "image": "https://assets.claude.com/1d2f095815c4d25fa91047a862811bba97339ab6.jpg"
-    },
-    {
-      "id": "29b40d21e15829b9bd04",
-      "category": "x",
-      "source": "@GoogleCloudTech",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "Google Cloud 分享审查 10 万行级 Agent 超大 PR 的七层工作流",
-      "summary": "Google Cloud 开发者关系工程师 YK Sugi 以真实 11,150 行、24 文件 PR 为例，指出 Agent 循环数分钟生成 1 万至 20 万行代码已令逐行评审失效，并提出基于 Gemini 的 7 层切片法：先拆分精简，再进行多模型严重性投票、交互式 Diff 问答、TESTING.md 测试审计、开源 Skill repo-walkthrough 生成视频导览及三视口视觉 QA。",
-      "takeaway": "代码生产过剩把研发瓶颈推向了 Review 侧，AI 原生团队的标配工作台必须内置自动化视觉与风险分诊。",
-      "links": [
-        {
-          "label": "Agent 大型 PR 审查指南",
-          "url": "https://x.com/GoogleCloudTech/status/2133604470655180843"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google Cloud",
-          "type": "company"
-        },
-        {
-          "label": "Gemini",
-          "type": "model"
-        },
-        {
-          "label": "repo-walkthrough",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace"
-    },
-    {
-      "id": "2b4e10aeb278439cb8db",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "Apple 提出 3D 具身流体智力基准 Flint，已获 ICLR 2027 录用",
-      "summary": "Apple 提出具身流体智力评测基准 Flint，在沉浸式 3D 环境中设计 283 个物理谜题。智能体仅凭第一人称视觉、无任何特权信息，需自行从环境布局推断任务目标并通过物理操作机关求解。实验显示前沿模型在 2026 年半年内实现跃升，成功率从 Claude Opus 4.8 的 25.6% 飙升至 Gemini 4 Neon 的 98.1%，代码与数据集已开源。",
-      "takeaway": "零文本提示下通过视觉自推断目标，标志具身智能体正跨越固定指令执行门槛，逼近通用空间交互。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.29393"
-        },
-        {
-          "label": "GitHub 开源基准",
-          "url": "https://github.com/apple-aiml-research/ml-flint"
-        }
-      ],
-      "tag": "arXiv:2612.29393 · Top 1",
-      "keywords": [
-        {
-          "label": "Apple",
-          "type": "company"
-        },
-        {
-          "label": "Gemini 4 Neon",
-          "type": "model"
-        },
-        {
-          "label": "Claude Opus 4.8",
-          "type": "model"
-        },
-        {
-          "label": "Flint",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.29393v1/teaser.png"
-    },
-    {
-      "id": "e9d02c88ba0a72a2325e",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "AutoCV-Bench：评测前沿模型自主构建可部署计算机视觉系统的能力",
-      "summary": "MBZUAI 推出 AutoCV-Bench，包含 6 大领域的 46 个应用级计算机视觉工程难题，每题均配人类专家参考解与算力预算，分别评测模型作为独立 CV Agent 端到端交付，以及作为 CV 专家指导编码 Agent 两种范式。结果显示模型平均已达人类参考水平，但榜单随角色反转：Claude Fable 5.2 领跑独立构建，Gemini 4 Neon 在专家协同下最优。",
-      "takeaway": "单兵作战与指挥编码 Agent 的榜单名次发生倒挂，提醒产品设计在模型选型时不能只看单一综合榜。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.29408"
-        },
-        {
-          "label": "GitHub 开源基准",
-          "url": "https://github.com/mbzuai-oryx/autocv-bench"
-        }
-      ],
-      "tag": "arXiv:2612.29408 · Top 2",
-      "keywords": [
-        {
-          "label": "MBZUAI",
-          "type": "company"
-        },
-        {
-          "label": "Claude Fable 5.2",
-          "type": "model"
-        },
-        {
-          "label": "Gemini 4 Neon",
-          "type": "model"
-        },
-        {
-          "label": "AutoCV-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.29408v1/fig_intro.png"
-    },
-    {
-      "id": "7130d2f866fac53a50ce",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "Google DeepMind 连发三大专精模型：安全攻防 Gemini Titanium、全双工语音及开源生医检索",
-      "summary": "Google DeepMind 连发三款垂直模型：网安模型 Gemini Titanium 在 ExploitBench 获 63% 排名第一，在 Chromium 发现 140 个未知漏洞，经 Fairwind Beacon 定向开放；全双工模型 Gemini Live Duplex 1 实现边看边听边说并登顶语音榜，生产版 Gemini Live 1 支持 70 余种语言；开源生医模型 EmbeddingGemma 端侧不足 200MB，在 32/33 项生医基准领先。",
-      "takeaway": "基座竞赛之后，Google 正把多模态、端侧和攻防能力拆成独立交付单元，用高壁垒专精模型卡位高客单企业市场。",
-      "links": [
-        {
-          "label": "Gemini Titanium 网安发布",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-        },
-        {
-          "label": "Gemini Live 全双工发布",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
-        },
-        {
-          "label": "生医嵌入模型官方博客",
-          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini Titanium",
-          "type": "model"
-        },
-        {
-          "label": "Gemini Live Duplex 1",
-          "type": "model"
-        },
-        {
-          "label": "EmbeddingGemma for Bio",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "model_release",
-      "is_lead": true,
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16.max-600x600.format-webp.webp"
-    },
-    {
-      "id": "38a3ff9305d39a6e2482",
-      "category": "companies",
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "bucket": "recent",
-      "title": "OpenAI 发布 2026 全球大选后评估报告：拦截近万个滥用账号，6.46 亿次涉政对话触发中立护栏",
-      "summary": "OpenAI 发布 2026 全球大选后报告：选前一周 ChatGPT 处理 6.46 亿次涉政对话并启用中立护栏；联合 Democracy Works 解答逾 2,000 万次选民登记咨询，接入美联社（AP）实时计票回答约 1,500 万次提问。安全侧累计将逾 100 万张敏感选举图像卡通化、嵌入 C2PA 与 SynthID 水印，并封禁近 1 万个试图干扰选举的账号。",
-      "takeaway": "高敏公共议题中，实时权威数据源与图像降真机制比单纯拒答更能保住产品可用性，也是大模型合规的基准样本。",
-      "links": [
-        {
-          "label": "2026 全球大选后评估报告",
-          "url": "https://openai.com/index/global-post-election-report"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "OpenAI",
-          "type": "company"
-        },
-        {
-          "label": "ChatGPT",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "search_corpus",
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/74vlTnjmA6cU4vDZbt1CYN/4008eb2179983156071aa79a59e80706/global-post-election-report-social.png?w=1600&h=900&fit=fill"
     }
   ]
 }
