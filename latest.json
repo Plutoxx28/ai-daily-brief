@@ -1,13 +1,141 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "failed": [],
   "items": [
+    {
+      "id": "56ae3096a4d4ddba66ef",
+      "category": "x",
+      "source": "@GoogleCloudTech",
+      "date": "2026-12-27",
+      "bucket": "latest",
+      "title": "Google AI Studio 构建模式原生集成 Cloud SQL for PostgreSQL",
+      "summary": "Google Cloud 宣布在 Google AI Studio 的构建模式（Build Mode）中，开发者仅需单条 Prompt 与少量点击即可生成富应用，并直接采用 Cloud SQL for PostgreSQL 作为后端数据库。该能力让 AI 生成的应用同时具备开源 PostgreSQL 生态灵活性与 Cloud SQL 的企业级托管能力；该动态在 X 平台已获 1.6 万次浏览及 138 次点赞。",
+      "takeaway": "AI 应用生成工具正在补齐持久化状态层，一键打通托管数据库将决定原型能否真正跨过生产门槛。",
+      "links": [
+        {
+          "label": "AI Studio 集成原帖",
+          "url": "https://x.com/GoogleCloudTech/status/2136914951243489367"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google Cloud",
+          "type": "company"
+        },
+        {
+          "label": "Google AI Studio",
+          "type": "product"
+        },
+        {
+          "label": "Cloud SQL",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "is_lead": true,
+      "image": "https://pbs.twimg.com/media/Haa5ZB7WMAAqqLm.jpg?name=orig"
+    },
+    {
+      "id": "d5348027829d11a7bf4e",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-23",
+      "bucket": "latest",
+      "title": "ICLR 2027 录用：追踪大模型后训练全流程的事实记忆遗忘",
+      "summary": "UTN 基础 AI 实验室提出细粒度事实验证方法，通过跨中间检查点重复采样，追踪个体事实在偏好对齐与长推理后训练中的召回概率变化。研究发现，即便整体准确率保持平稳，单条事实的召回概率仍会随训练推进剧烈波动，甚至反复遗忘与重现。该论文已被 ICLR 2027 录用，并开源完整复现代码，获 HF Daily Papers 24 赞（eval_score 81.8）。",
+      "takeaway": "对齐和强化推理后总体跑分不掉，不代表长尾业务事实没被洗掉，迭代模型上线必须做逐条事实回归门禁。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.38888"
+        },
+        {
+          "label": "GitHub 评测代码",
+          "url": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting"
+        }
+      ],
+      "tag": "arXiv:2612.38888 · Top 1",
+      "keywords": [
+        {
+          "label": "UTN Fundamental AI Lab",
+          "type": "company"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.38888v1/teaser.svg"
+    },
+    {
+      "id": "560cffa47b261c59ade6",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "The Harness：面向机械臂与桌面操作的有界技能通用 Agent 框架",
+      "summary": "密歇根大学发布通用控制框架 The Harness，将机械臂与桌面应用等像素级动作决策分层为确定性代码、有界技能策略与基础大模型。模型编写感知、执行与自检程序并调用动作技能，搭配步级快速守卫与命令安全盾；模型、技能、工具与评测基准均可配置接入。论文含 22 张评测表，在 AlphaXiv 获 61 票与 840 次周浏览（eval_score 77.2）。",
+      "takeaway": "高频执行层交给确定性代码和专用技能小模型，大模型退居编排与异常兜底，才能控住延迟与误操作风险。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.39739"
+        },
+        {
+          "label": "GitHub 开源项目",
+          "url": "https://github.com/EvolvingLMMs-Lab/the-harness"
+        }
+      ],
+      "tag": "arXiv:2612.39739 · Top 2",
+      "keywords": [
+        {
+          "label": "University of Michigan",
+          "type": "company"
+        },
+        {
+          "label": "The Harness",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://arxiv.org/html/2612.39739v1/teaser.png"
+    },
+    {
+      "id": "e092daa0de9cc12ab58c",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-21",
+      "bucket": "latest",
+      "title": "Omni-Agent：基于字节级验证的 126 种全模态 Agent 评测与通用框架",
+      "summary": "针对原生全模态模型仅覆盖 126 种模态图谱中 15 种的局限，Omni Verses 开源无需训练的通用框架 Omni-Agent。其 Sense 层将感知算子绑定至 11 种有限数据载体并做字节级解码校验，Mind 层沿独立轨迹交叉求解并在分歧时重测文件、量化感知得分。论文在 HF Daily Papers 获 65 赞并开源（eval_score 76.8）。",
+      "takeaway": "垂直行业长尾文件格式远多于原生多模态支持范围，靠可校验的文件解码算子比硬等大模型原生兼容更务实。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.35524"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/Omni-Verses/Omni-Agent"
+        }
+      ],
+      "tag": "arXiv:2612.35524 · Top 3",
+      "keywords": [
+        {
+          "label": "Omni Verses",
+          "type": "company"
+        },
+        {
+          "label": "Omni-Agent",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.35524v1/fig_arch.png"
+    },
     {
       "id": "7a27cd10a613d35ab230",
       "category": "companies",
       "source": "DeepSeek",
       "date": "2026-12-25",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "DeepSeek Search API 正式支持以文搜图与以图搜图",
       "summary": "DeepSeek 更新 API Change Log，宣布 Search API 新增图像搜索能力，由其自研搜索引擎驱动。开发者可通过文本描述检索图片（text-to-image），或上传参考图查找相似图像（image-to-image），并支持附加文本补充及框选图像特定区域进行精细检索。接口返回图文混合结果，图像搜索与文本搜索采用相同定价，均为每 1,000 次成功请求 $0.75。",
       "takeaway": "以同价平推多模态图搜并支持局部框选，直接补齐了多模态 Agent 实时联网找图与视觉比对的基础设施短板。",
@@ -36,7 +164,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-24",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "RSIBench：评测 AI Agent 能否自我迭代优化运行框架",
       "summary": "针对 Agent 递归自我改进（RSI）在固定权重下能否成立的问题，研究团队提出开源基准 RSIBench。评测要求 Agent 在模型参数不变时，依据任务执行轨迹持续改写开源 Pi 框架；若新版在训练任务上表现提升则替换上线，最终通过未见任务检验改动是否具备真实泛化收益。该论文已获 HF Daily Papers 101 赞并开源代码。",
       "takeaway": "不改权重让 Agent 自我重写 Harness 时，若未见任务不提分，所谓自进化就只是对评估集的过拟合。",
@@ -69,7 +197,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-24",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "3DGameAgentBench：评测多轮需求变更下的 Coding Agent 稳定性",
       "summary": "针对多轮对话开发中用户频繁增删改需求、仅测末轮易漏掉功能回退的问题，3DGameAgentBench 追踪了 65 个浏览器 3D 游戏在 529 条用户需求下的演进轨迹，跨版本回放 1,525 次构建的历史与末轮测试。实验发现，在 25 组 Agent 配置中，加入仍有效的早期需求回归测试后排名前二的方案发生易位，仅测单轮的榜单极易失真。",
       "takeaway": "真实编码场景不是一次性交付而是反复改需求，Coding Agent 留存用户的关键在于不破坏旧功能而非首轮惊艳。",
@@ -98,7 +226,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-24",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "CADFlow：基于专业 CAD 工程流的多模态 Agent 评测基准",
       "summary": "针对现有 CAD 评测局限于孤立零件操作的问题，Qwen 团队发布专业生产力基准 CADFlow。该基准包含 130 个专业 CAD 工程任务，覆盖机械设计、建筑与电路 PCB 设计等五大领域；每个任务均提供详尽工程需求书与图纸、规范等异构材料，在明确约束条件下检验多模态 Agent 的视觉空间推理与长程工具调用能力。",
       "takeaway": "工业级 Agent 落地要跨过异构图纸解析与硬约束校验，单步 Demo 再炫也不如端到端可靠交付值钱。",
@@ -973,122 +1101,6 @@
       "visual_motif": "security_audit",
       "is_lead": true,
       "image": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
-    },
-    {
-      "id": "e0bfbb51606f88e65a88",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-19",
-      "bucket": "recent",
-      "title": "Anthropic 收紧下一代 Opus 大模型研发能力护栏并发布科研实证",
-      "summary": "Anthropic 宣布自下一代 Opus 模型起阻断 LLM 预训练研究，并延续 Claude Fable 5.2 以来的训练限制，将模型自主研发 LLM 的能力控制在 Claude Opus 5.5 水平附近，同时测试 14 天等待期并将大型预训练推迟至少六周。同日发布基于 20.7 万次科研会话与 528 名学者调研的科学发现报告，及面向防御方的七项安全工程指南。",
-      "takeaway": "头部实验室主动给模型研发能力封顶，意味着依赖前沿模型自动迭代自研架构的团队须提前备好回退方案。",
-      "links": [
-        {
-          "label": "扩展 AI 研发安全护栏",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-        },
-        {
-          "label": "科学家如何使用 Claude",
-          "url": "https://www.anthropic.com/research/how-researchers-use-claude"
-        },
-        {
-          "label": "科学发现工作论文",
-          "url": "https://www.anthropic.com/research/working-papers/2026-05"
-        },
-        {
-          "label": "防御者七项安全工程",
-          "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Opus 5.5",
-          "type": "model"
-        },
-        {
-          "label": "Claude Fable 5.2",
-          "type": "model"
-        },
-        {
-          "label": "Claude",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"
-    },
-    {
-      "id": "3b580774e613d9eec441",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-19",
-      "bucket": "recent",
-      "title": "Google DeepMind 发布 2026 年度智能体时代科研突破回顾",
-      "summary": "Google DeepMind 发布 2026 年度科研回顾，系统梳理过去一年围绕智能体时代的多模态与具身智能突破，涵盖 Gemini Neon 与 Gemma 4 模型演进、面向生物医学的 EmbeddingGemma、协同作曲模型 Lyria 4，以及厨房机器人操作、科学验证资助计划等前沿研究落地成果。",
-      "takeaway": "谷歌把模型能力拆解进生医、音乐与具身场景，显露出用垂直行业底座而非单一通用对话抢占心智的打法。",
-      "links": [
-        {
-          "label": "2026 智能体科研回顾",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini Neon",
-          "type": "model"
-        },
-        {
-          "label": "Gemma 4",
-          "type": "model"
-        },
-        {
-          "label": "Lyria 4",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "model_release",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero.max-600x600.format-webp.webp"
-    },
-    {
-      "id": "007b028ce2bccb54e05b",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-19",
-      "bucket": "recent",
-      "title": "Anthropic 开源 FlashProve 升级：推进大模型 zkSNARK 可验证推理",
-      "summary": "Anthropic 披露可验证推理工程进展，升级开源研究原型 FlashProve 并阐述基于 zkSNARK 的密码学证明路径，用于在不暴露模型架构细节的前提下，向调用方证明云端返回结果确由承诺模型生成。本次更新带来更快的证明器、更长上下文支持、架构隐藏能力，以及迈向浮点运算证明的关键工程步骤。",
-      "takeaway": "当云端推理黑盒引发合规焦虑，可验证计算正从安全加分项变成金融与政务 AI 采购的准入门槛。",
-      "links": [
-        {
-          "label": "FlashProve 开源原型进展",
-          "url": "https://www.anthropic.com/research/progress-on-flashprove"
-        },
-        {
-          "label": "zkSNARK 可验证推理研究",
-          "url": "https://www.anthropic.com/research/provable-inference"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "FlashProve",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://assets.claude.com/1d2f095815c4d25fa91047a862811bba97339ab6.jpg"
     }
   ]
 }
