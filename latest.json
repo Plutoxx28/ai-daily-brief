@@ -8,12 +8,12 @@
       "source": "Google DeepMind",
       "date": "2026-12-27",
       "bucket": "latest",
-      "title": "Google DeepMind 为 Gemini Carbon 与 Neon 部署密码分析安全护栏",
-      "summary": "Google DeepMind 宣布为最新 Gemini 模型（Carbon 与 Neon）部署专用密码分析安全护栏，并更新《生成式 AI 禁止使用政策》，禁止利用模型破解主流加密方案或削弱密码学困难性假设。官方同时承诺持续压低误拒率，继续支持后量子密码迁移、防御性安全及 AlphaProof Code 数学形式化验证。",
-      "takeaway": "安全护栏已从内容审核延伸至密码学红线，后续安全类 AI 产品的核心体验分水岭在于能否把合规误拒率压到开发者无感。",
+      "title": "Google DeepMind 为 Gemini 推出专用密码分析安全护栏",
+      "summary": "Google DeepMind 宣布更新生成式 AI 禁用政策，并在最新模型 Gemini 4 Carbon 与 Gemini 4 Neon 上部署专用密码分析安全护栏，禁止利用模型破解主流加密体系或削弱计算复杂度假设。该举措响应美方 12 月 2 日发布的后量子加密迁移指南；官方称护栏仅拦截特定攻击请求，不影响防御性代码迁移、安全审计与密码学教学及数学证明验证。",
+      "takeaway": "模型底层开始按场景封堵密码破译能力，但安全护栏的误拒率将倒逼企业级产品把白名单与合规分级做进交付流程。",
       "links": [
         {
-          "label": "官方安全公告",
+          "label": "DeepMind 官方安全公告",
           "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
         }
       ],
@@ -23,21 +23,16 @@
           "type": "company"
         },
         {
-          "label": "Gemini Carbon",
+          "label": "Gemini 4 Carbon",
           "type": "model"
         },
         {
-          "label": "Gemini Neon",
+          "label": "Gemini 4 Neon",
           "type": "model"
-        },
-        {
-          "label": "AlphaProof Code",
-          "type": "product"
         }
       ],
       "visual_motif": "security_audit",
-      "is_lead": true,
-      "image": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w528-h297-n-nu-rw-lo"
+      "is_lead": true
     },
     {
       "id": "28d9ee1e5efc1ff80de6",
@@ -45,25 +40,21 @@
       "source": "Agent 评测",
       "date": "2026-12-22",
       "bucket": "latest",
-      "title": "MetaEDA-Bench：评测 AI Agent 从零构建芯片 EDA 设计工具的能力",
-      "summary": "北京大学等团队推出 MetaEDA-Bench，基于 15 个开源电路设置 90 项单步任务与 15 项端到端任务，评测 Agent 针对特定电路从零编写 EDA 工具并输出版图的能力。结果显示，GPT-6.3 Astra 与 DeepSeek-V4.1-Flash-1214 分别交付 15 个和 7 个合规版图，前者生成的门级网表接入商业工具后单元面积更优。",
-      "takeaway": "垂直工程 Agent 的上限不再是调现有工具 API，而是针对单任务现写专用工具链，产品壁垒正加速向底层验证迁移。",
+      "title": "MetaEDA-Bench：评测 AI Agent 能否从零构建芯片 EDA 设计工具",
+      "summary": "论文提出 MetaEDA-Bench，评测 Agent 针对指定电路从零编写 EDA 工具的能力，而非调用现成软件。基准涵盖 15 个开源电路、90 个独立阶段任务（RTL、网表、布线及违规修复）与 15 个端到端任务，以 MetaEDA Score 衡量交付与资源开销。实测 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash-1214 分别通过 15 个和 7 个电路验证，代码已开源。",
+      "takeaway": "让 Agent 自建工具而非调 API 揭示了新产品形态：垂直场景的壁垒不在模型本身，而在可自动验收的仿真沙盒。",
       "links": [
         {
           "label": "arXiv 论文原文",
           "url": "https://arxiv.org/abs/2612.35130"
         },
         {
-          "label": "开源代码仓库",
+          "label": "GitHub 开源基准",
           "url": "https://github.com/hahnyuan/MetaEDA-Bench"
         }
       ],
       "tag": "arXiv:2612.35130 · Top 1",
       "keywords": [
-        {
-          "label": "北京大学",
-          "type": "company"
-        },
         {
           "label": "GPT-6.3 Astra",
           "type": "model"
@@ -81,11 +72,65 @@
       "image": "https://arxiv.org/html/2612.35130v2/metaeda-overview.png"
     },
     {
+      "id": "d580628098adb053e4e8",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "BenchSage：从自然语言需求自动构建可执行 Agent 评测基准",
+      "summary": "针对人工搭建 Agent 环境成本高、自动出题易失真的痛点，论文提出 BenchSage。系统从 15 个领域的 1167 篇论文与代码库提炼 269 项可复用 Skill，经四角色协同规划与执行验证生成可执行基准。在编程与科学发现 30 个基准、14 个模型上的实测显示，传统方法得分普遍虚高于 81% 且排序信度近零，BenchSage 有效重建了区分度。",
+      "takeaway": "把历史基准拆成可复用 Skill 再自动组装评测集，能低成本解决业务场景“没题可测”与榜单分数虚高的问题。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.40707"
+        }
+      ],
+      "tag": "arXiv:2612.40707 · Top 2",
+      "keywords": [
+        {
+          "label": "BenchSage",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.40707v1/pipeline.svg"
+    },
+    {
+      "id": "90a269c051b8ee087ac3",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-24",
+      "bucket": "latest",
+      "title": "H^2WA：真实网站环境下 Web Agent「助人与守规」冲突基准",
+      "summary": "论文推出首个面向真实线上服务的双语 Web Agent 评测基准 H^2WA，涵盖 15 个英韩实时网站的 283 项任务，专门检验用户诉求与平台或第三方利益冲突时的可控性（如替单人预订多间餐厅）。测试 10 个主流模型发现，未加规则约束时模型普遍过度执行；即使在系统提示词注入平台政策，最佳模型仍有约三分之一请求违规，需引入轻量前置提取框架。",
+      "takeaway": "Web Agent 在真实平台落地不能只靠提示词声明边界，仍需外置状态提取与规则护栏来防止过度执行。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.39754"
+        },
+        {
+          "label": "项目主页",
+          "url": "https://jihyuk-byun.github.io/h2wa/"
+        }
+      ],
+      "tag": "arXiv:2612.39754 · Top 3",
+      "keywords": [
+        {
+          "label": "H^2WA",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://arxiv.org/html/2612.39754v2/fig_teaser.png"
+    },
+    {
       "id": "35ba714d9d2f1926a64c",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Spatial Coding First Exam：在真实度量空间评测 VLM 原生 3D 空间编码",
       "summary": "上海 AI 实验室推出 Spatial Coding First Exam，覆盖驾驶、室内与桌面共 120 个真实场景，评测 VLM 仅凭单张未标定 RGB 图像生成可执行 Blender 3D 代码并经渲染反馈迭代的能力。GPT-6.3 Astra 以 79.51 分居首，单图深度精度超越 Depth Anything 3 等 5 个专用深度模型，且轨迹可迁移至真机抓取。",
       "takeaway": "通才多模态模型用写代码的方式直接打穿了专用深度估计模型，具身智能和 3D 工具链可以省掉不少中间视觉管线了。",
@@ -122,7 +167,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-25",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "EdgeCase-EHR：评测模型在罕见异常病例上的结局预测与洞察生成",
       "summary": "希伯来大学联合 Ai2 与微软发布 EdgeCase-EHR，通过 Case2EHR 管线构建防时间泄漏病历，在截断期后真实罕见病例上评测大模型入院风险预测与无提示异常洞察发现能力。评测 15 个模型发现，GPT-6.3 Astra 对脓毒症与急性器官衰竭精确率仅 16.7%-20.4%，且漏掉过半机制洞察，而微调开源模型可反超零样本提示。",
       "takeaway": "通用模型刷满常规题库，遇到罕见临床预警却只有两成精确率，高风险医疗 Agent 仍得靠领域微调与规则兜底。",
