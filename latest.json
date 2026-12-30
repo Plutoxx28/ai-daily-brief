@@ -1,13 +1,188 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "failed": [],
   "items": [
+    {
+      "id": "cf88508972b50f158601",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2026-12-29",
+      "bucket": "latest",
+      "title": "Anthropic 紧急下线 Claude 客户端隐蔽设备指纹模块并致歉",
+      "summary": "Anthropic 宣布在 Claude Desktop 20.3155.2 中移除此前静默运行的反欺诈设备检测代码，并停用 iOS 与 Android 端同类模块。该测试于 12 月 15 日至 27 日波及不足 10% 个人账户（不含团队与企业版），曾采集硬件序列号、TPM 公钥及 VPN/加密状态但未读取对话内容。官方承认其权限范围过宽并承诺删除数据，工程师 Addy Osmani 亦公开致歉。",
+      "takeaway": "反黑产风控若在客户端静默采集硬件指纹，会瞬间击穿用户信任底线，端侧风控必须建立在最小权限与透明告知之上。",
+      "links": [
+        {
+          "label": "Anthropic 官方声明",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude Desktop",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "is_lead": true
+    },
+    {
+      "id": "076e507f7e477bf222ad",
+      "category": "companies",
+      "source": "Google DeepMind",
+      "date": "2026-12-29",
+      "bucket": "latest",
+      "title": "Google DeepMind 发布 12 月及全年 AI 盘点：Helium 降耗 40%，Titanium 检出率翻五倍",
+      "summary": "Google 发布 12 月 AI 进展与全年 60 项发布盘点，集中披露年末产品矩阵关键指标：Gemini Helium 在持平顶尖智能分的同时削减超 40% 输出 token；安全模型 Gemini Titanium 检出漏洞数达同类 5 倍；创意与交互侧推进 8K 图像编辑 Nano Banana 3、多轨音乐 Lyria 4 及全双工 Gemini Live Duplex 1，并用 MedGemma 2 落地离线临床工作流。",
+      "takeaway": "Google 用降本主力与垂直专精模型分层占位，高并发 Agent 落地中压缩推理 token 消耗比单纯刷榜更决定商业毛利。",
+      "links": [
+        {
+          "label": "12 月 AI 动态汇总",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+        },
+        {
+          "label": "2026 年度 60 项发布",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Google DeepMind",
+          "type": "company"
+        },
+        {
+          "label": "Gemini Helium",
+          "type": "model"
+        },
+        {
+          "label": "Gemini Titanium",
+          "type": "model"
+        },
+        {
+          "label": "Nano Banana 3",
+          "type": "model"
+        }
+      ],
+      "visual_motif": "model_release",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp"
+    },
+    {
+      "id": "abef5b6fcb8e1c8c7420",
+      "category": "companies",
+      "source": "DeepSeek",
+      "date": "2026-12-29",
+      "bucket": "latest",
+      "title": "DeepSeek 开源 Agent 框架发布 Harness dsh-v0.4.0-rc.2：修复文件权限与分叉交互",
+      "summary": "DeepSeek 在官方仓库发布开源 Agent 框架 DeepSeek Harness 0.4.0 第二个候选版本 dsh-v0.4.0-rc.2。新版将 write、apply_patch 等工具新建文件的默认权限从 0600 放宽至 0644，解决本地编译链与辅助进程读取受限的问题；同时修复已结束或手动停止的对话轮次在特定状态下不显示会话分叉按钮的交互缺陷。",
+      "takeaway": "文件权限冲突和中断后无法分叉是本地 Coding Agent 的高频暗礁，工具链互操作与状态回溯细节直接决定开发者留存。",
+      "links": [
+        {
+          "label": "dsh-v0.4.0-rc.2 发布说明",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "DeepSeek",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek Harness",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "cloud_agent",
+      "image": "https://opengraph.githubassets.com/e2fc913259123c0ae57b4cf22ca57f8f09508c02db61095dca89e7cf7e22d1e9/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2"
+    },
+    {
+      "id": "7aac24612b00ef045395",
+      "category": "papers",
+      "source": "Skill 评测",
+      "date": "2026-12-29",
+      "bucket": "latest",
+      "title": "AAAI 2027 录用：AntiSkillBench 首次系统评测个性化 Agent 技能蒸馏的隐私泄露与冒充风险",
+      "summary": "这篇 AAAI 2027 录用论文揭示，将用户历史交互提炼为可移植的“人格技能”会浓缩碎片信号并放大隐私风险，使传统检索式记忆防御失效。作者提出端到端基准 AntiSkillBench，基于 50 个丰富画像构建 7,500 条任务对话轨迹，覆盖技能层隐私泄露及 Agent 层属性暴露与行为冒充，系统评估了三种蒸馏策略与防御方案的可靠性。",
+      "takeaway": "把用户偏好打包成可移植 Skill 会成为隐私放大器，个人 Agent 商业化前必须补齐技能级脱敏与权限隔离基建。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2608.03700"
+        }
+      ],
+      "tag": "arXiv:2608.03700 · Top 1",
+      "keywords": [
+        {
+          "label": "AntiSkillBench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://arxiv.org/html/2608.03700v3/bench.png"
+    },
+    {
+      "id": "b06f4d5d17744c3fca37",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-28",
+      "bucket": "latest",
+      "title": "C2A-Kernel-Bench：以真实异构算力反馈评测 Coding Agent 的连续内核演化能力",
+      "summary": "针对 Coding Agent 在跨架构底层开发中的真实表现，该工作提出面向 CUDA 至华为昇腾 910B3 NPU 迁移的开源基准 C2A-Kernel-Bench。面对 SIMT 与达芬奇解耦架构在片上内存及流水线上的巨大差异，Agent 需依据硬件反馈循环迭代优化内核，并以迁移耗时、功能正确性与实测加速比进行客观验证，避免主观打分失真。",
+      "takeaway": "脱离真实硬件 Profiling 闭环的代码打分已失真，Coding Agent 切入底层算力迁移必须以实测加速比和正确率为准绳。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.44332"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/TinyTigerPan/C2A-Kernel-Bench"
+        }
+      ],
+      "tag": "arXiv:2612.44332 · Top 2",
+      "keywords": [
+        {
+          "label": "C2A-Kernel-Bench",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "chip_compute",
+      "image": "https://arxiv.org/html/2612.44332v1/fig1_hero.svg"
+    },
+    {
+      "id": "1ec6e18334a57ed00dc7",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-29",
+      "bucket": "latest",
+      "title": "MASRange：超越攻击成功率，在实时靶场中验证多智能体跨角色攻击的实际业务后果",
+      "summary": "这篇 AAAI-27 研讨会录用论文指出，多智能体系统易通过共享状态与消息传递放大越权风险，但现有单点攻击成功率指标无法核验真实业务危害。作者提出实时靶场 MASRange，在每次试验的纯净隔离环境中还原 Agent 权限依赖，结合调用树关联跨角色交互，直接验证合规动作组合后的服务端实际后果，兼顾评测规模化与状态防污染。",
+      "takeaway": "多 Agent 协作的真风险在于低权节点借道越权，安全评测不能只看单轮拒答率，必须审计跨角色调用链的最终业务状态。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.45723"
+        }
+      ],
+      "tag": "arXiv:2612.45723 · Top 3",
+      "keywords": [
+        {
+          "label": "MASRange",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.45723v1/teaser-4.svg"
+    },
     {
       "id": "2682c2daa6fa30a54bde",
       "category": "companies",
       "source": "OpenAI",
       "date": "2026-12-28",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "OpenAI Codex Cloud 上线 iPhone 应用实时预览，免装 Xcode 即可移动端迭代",
       "summary": "OpenAI 于 12 月 28 日宣布为 Codex Cloud 新增 iPhone 与 iPad 应用实时预览功能。ChatGPT Plus、Pro 及 Business 订阅用户在桌面、网页或 iPhone 端描述需求后，可在对话旁通过浏览器直接交互预览基于 SwiftUI 子集构建的界面，并持续提出修改指令，无需本地配置 Xcode。不过该链接仅用于预览测试，原生编译、签名与真机安装仍需搭载 Xcode 的 Mac 完成。",
       "takeaway": "把 iOS 原型验证搬进手机浏览器，先用云端沙盒吃掉前端试错成本，把 Mac 与 Xcode 留给最后的签名上架。",
@@ -44,7 +219,7 @@
       "category": "companies",
       "source": "Meta",
       "date": "2026-12-29",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Meta 开源设计系统 Astryx 半年回顾：累计 1200 万次下载，专为人类与 AI Agent 协同重构",
       "summary": "Meta 回顾开源设计系统 Astryx 半年进展：基于 StyleX 构建，自 6 月开源至今获超 3.6 万 GitHub Stars、2800 次 Fork 及 1200 万次 npm 累计下载。针对人机混写界面的工程痛点，Astryx 已作为设计技能接入 v0，并提供 CLI 组件探查、版本匹配示例与机器可读规范，让 AI Agent 生成的 UI 保持系统级一致。",
       "takeaway": "组件库正从给人查的文档变成给 Agent 调的契约，谁先把设计规范结构化，谁就掌控生成式前端的默认风格。",
@@ -76,7 +251,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-24",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "审计 20 个前沿 Agent 基准测试：仅 5 个达标，Best-of-32 跑分暴涨至 97% 实则仅 15%",
       "summary": "Fidian 团队引入准确率约 94% 的人机参考 Oracle，对 20 个前沿 Agent 基准、17 个模型的约 5 万条轨迹开展审计。官方判分器误拒 31% 有效解且放行 20% 错解，仅 5 个基准达标，导致 39 组榜单排名倒挂。在 DeepSWE 1.1 上做 Best-of-32 采样时，DeepSeek V4.1 Flash 官方通过率飙至 97%，真实准确率却仅 15%。",
       "takeaway": "用存在漏洞的静态单测去驱动多轮采样与强化学习，产品上看到的准确率飙升大多只是在拟合判分器的盲区。",
@@ -117,7 +292,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-23",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Talk2Switch 与 SHINE：评测具身 Agent 在语音实时改口下的非重置任务切换能力",
       "summary": "针对用户语音中途更改指令时机器人无法重置环境的难题，清华团队提出 Talk2Switch 基准测试（含 LIBERO-Goal-Switch 与 Audio-Switch），并定义指令成功率 Instr. SR 与交互成功率 Inter. SR 双重指标。团队同步推出 SHINE 交互式框架，通过角色化提示词与时间索引场景记忆协同规划与恢复，在语音交互任务上较 ASR+Agent 基线绝对提升 41.19%。",
       "takeaway": "真实交互中用户随时会中途改口，Agent 评测不能只看理想单轮指令，必须考察脏状态下的中断与续接能力。",
@@ -154,7 +329,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-25",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "Chronicle 与 WavAgentBench：实时双脑语音 Agent 的沙盒评测与闭环后训练框架",
       "summary": "论文提出面向全双工实时前脑与异步通用后脑协同的语音 Agent 框架 Chronicle 及评测基准 WavAgentBench，并完整开源代码、数据集与 8B 权重。WavAgentBench 包含代码与通用领域的 1007 个实时沙盒实例（749 个单轮快照与 258 个端到端任务），采用架构无关设计，可解耦评估语音前脑、跨模型泛化及异步工具调用表现。",
       "takeaway": "实时语音交互与慢思考工具调用天然存在延迟冲突，双脑解耦架构与沙盒基准让这类异步协作变得可量化调优。",
@@ -217,43 +392,6 @@
       ],
       "visual_motif": "security_audit",
       "is_lead": true
-    },
-    {
-      "id": "28d9ee1e5efc1ff80de6",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "MetaEDA-Bench：评测 AI Agent 能否从零构建芯片 EDA 设计工具",
-      "summary": "论文提出 MetaEDA-Bench，评测 Agent 针对指定电路从零编写 EDA 工具的能力，而非调用现成软件。基准涵盖 15 个开源电路、90 个独立阶段任务（RTL、网表、布线及违规修复）与 15 个端到端任务，以 MetaEDA Score 衡量交付与资源开销。实测 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash-1214 分别通过 15 个和 7 个电路验证，代码已开源。",
-      "takeaway": "让 Agent 自建工具而非调 API 揭示了新产品形态：垂直场景的壁垒不在模型本身，而在可自动验收的仿真沙盒。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.35130"
-        },
-        {
-          "label": "GitHub 开源基准",
-          "url": "https://github.com/hahnyuan/MetaEDA-Bench"
-        }
-      ],
-      "tag": "arXiv:2612.35130 · Top 1",
-      "keywords": [
-        {
-          "label": "GPT-6.3 Astra",
-          "type": "model"
-        },
-        {
-          "label": "DeepSeek-V4.1-Flash-12",
-          "type": "model"
-        },
-        {
-          "label": "MetaEDA-Bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "chip_compute",
-      "image": "https://arxiv.org/html/2612.35130v2/metaeda-overview.png"
     },
     {
       "id": "d580628098adb053e4e8",
@@ -725,68 +863,6 @@
       "image": "https://pbs.twimg.com/amplify_video_thumb/2135444306311753728/img/1lgvrs5TkvSp4W99.jpg"
     },
     {
-      "id": "25180928996d2554aa63",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "RUA-Arena：面向具身机器人 Agent 技能框架的自进化与迁移基准",
-      "summary": "针对具身机器人 Agent 技能与记忆框架缺乏横向评测的问题，研究者开源了 RUA-Arena 基准。该基准采用「练习—冻结—迁移」协议，在 3 个基座模型、7 套框架、4 款机器人及 8 个室内场景中运行 4410 个纯 RGB 回合（539 个验证实例），量化评估框架在场景、物体、规则、指令与本体切换五类偏移下的真实迁移力。",
-      "takeaway": "把评测焦点从单一模型分数转向可迁移的“外挂技能框架”，为具身产品选型和跨硬件复用提供了硬核标尺。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.37516"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/xwzhang221/RUA-Arena"
-        }
-      ],
-      "tag": "arXiv:2612.37516 · Top 1",
-      "keywords": [
-        {
-          "label": "RUA-Arena",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.37516v1/fig1_teaser.png"
-    },
-    {
-      "id": "9c8afdea4858e1a11a39",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "VAgentX：面向视频生成 Agent 的全流程技能复用与故障修复基准",
-      "summary": "针对通用 Agent 加载视频工作流技能后「只评成片、忽略过程」的盲区，YeyingLab 开源了过程感知基准 VAgentX。该基准包含 150 项任务及 30 部影片衍生的故障修复案例，在统一模型与后端下引入工具报错注入与自检修复，并按证据拆解评估规划、提示词与工具账本，避免单看结果掩盖技能迁移失效。",
-      "takeaway": "多步骤 Agent 产品不能只验收最终产物，把工具账本拆解与故障自愈纳入评测，才能守住复杂工作流交付下限。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.37373"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/YeyingLab/VAgentX-Bench"
-        }
-      ],
-      "tag": "arXiv:2612.37373 · Top 2",
-      "keywords": [
-        {
-          "label": "YeyingLab",
-          "type": "company"
-        },
-        {
-          "label": "VAgentX",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.37373v1/fig1_overview.png"
-    },
-    {
       "id": "dfa561b6f398668e26fe",
       "category": "papers",
       "source": "Agent 评测",
@@ -865,34 +941,6 @@
       "image": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill"
     },
     {
-      "id": "950ca7879403ef5eb0ca",
-      "category": "companies",
-      "source": "Google DeepMind",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Google DeepMind 发布 Agent 实时安全监督体，混合防御将注入攻击降近 3 倍",
-      "summary": "Google DeepMind 发布内置实时安全监督智能体的早期评估报告与技术白皮书，重点防御自主 Agent 在读取网页、文档或代码库时遭遇的间接提示词注入。该方案放弃纯 AI 监控，改为确定性代码规则为主、仅在关键节点选择性调用 AI 推理的混合执行期架构。对抗评测显示其攻击拦截表现优于纯 AI 监控 4 倍；在 Gray Swan AI 对 Gemini 3.8 Flash Agent 的测试中，成功注入攻击减少近 3 倍。",
-      "takeaway": "用纯大模型看管大模型既贵又易被绕过，规则代码兜底加选择性推理才是 Agent 权限管控的落地正解。",
-      "links": [
-        {
-          "label": "Agent 实时安全监督评估",
-          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google DeepMind",
-          "type": "company"
-        },
-        {
-          "label": "Gemini 3.8 Flash",
-          "type": "model"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w528-h297-n-nu-rw-lo"
-    },
-    {
       "id": "d140011f9740aa2c2ebf",
       "category": "companies",
       "source": "Anthropic",
@@ -923,46 +971,6 @@
       ],
       "visual_motif": "security_audit",
       "image": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg"
-    },
-    {
-      "id": "8c0a3179150028b6ff60",
-      "category": "blogs",
-      "source": "Google Developers",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Google 披露 Ironwood TPU 分离式推理优化，并详解 ADK+MCP 供应链 AI 平台",
-      "summary": "Google 工程团队发布两篇技术深潜：一是通过 SGLang-TorchTPU 在 Ironwood TPU 上为混合 MoE 模型 GLM-5.3-Flash 实现分离式推理，借助运行时核函数启发式优化、定向 XLA 融合与单机 PD 拓扑选择，单芯吞吐最高达 45k tok/s，较共置部署提升 15%~62%；二是拆解基于 ADK 与 Remote MCP 的数据中心供应链 AI 平台，在 Spanner 与 BigQuery 之上以统一边界 IAM 护栏和概念优先语义路由整合 100+ 数据源，同时服务运营团队与 IDE 编程 Agent。",
-      "takeaway": "底层硬件用 PD 分离死磕开源 MoE 吞吐成本，上层以 ADK+MCP 收口企业百源权限，软硬协同优势明显。",
-      "links": [
-        {
-          "label": "TPU 分离式推理优化",
-          "url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
-        },
-        {
-          "label": "ADK+MCP 供应链平台",
-          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google",
-          "type": "company"
-        },
-        {
-          "label": "GLM-5.3-Flash",
-          "type": "model"
-        },
-        {
-          "label": "Ironwood TPU",
-          "type": "product"
-        },
-        {
-          "label": "SGLang-TorchTPU",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "chip_compute",
-      "image": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Header_Image_ZRBMWft.2e16d0ba.fill-1200x600.jpg"
     },
     {
       "id": "efcf4dde42acfe430c63",
@@ -999,192 +1007,6 @@
       ],
       "visual_motif": "cloud_agent",
       "image": "https://pbs.twimg.com/media/HaE42TVWQAIBbEG.jpg?name=orig"
-    },
-    {
-      "id": "602cd47e44bb10170c07",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "ICLR 2027 录用：Senior SWE-bench 评估模糊需求下的“资深工程师”级编码能力",
-      "summary": "针对现有编码基准仅考核明确指令与基础行为正确性（“初级工程师”水平）的局限，这篇 ICLR 2027 录用论文提出 Senior SWE-bench，重点测试 Coding Agent 处理欠定义需求、从用户症状定位 Bug 及满足代码库工程规范的能力，并引入适配具体解法的动态测试验证智能体与代码品味评判机制。",
-      "takeaway": "传统单元测过关不等于能交付生产代码，面向高阶研发场景的评测正转向模糊需求拆解与代码规范把关。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.35119"
-        }
-      ],
-      "tag": "arXiv:2612.35119 · Top 3",
-      "keywords": [
-        {
-          "label": "Senior SWE-bench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.35119v1/hero_v9.svg"
-    },
-    {
-      "id": "458ef91c57b3fde3b11e",
-      "category": "companies",
-      "source": "Anthropic",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，同步披露模型自举限速试点",
-      "summary": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，维持原价（API 每百万 token $4/$20 与 $2/$10），Sonnet 5.6 成为免费版默认模型。Opus 5.6 在 Terminal-Bench 4.1 达 73.0%、AA 智能指数达 65 分，强化空间操作并上线 Claude 3D Builds。同日官方更新宪法，并公布新模型 14 天研发“限速”试点：禁用能力研发后相关算力占比降 98%。",
-      "takeaway": "加量不加价配免费版升级基线，直接压缩套壳应用差异化空间，原生视觉与 3D 能力把 Agent 推入专业创作软件。",
-      "links": [
-        {
-          "label": "Opus/Sonnet 5.6 公告",
-          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-        },
-        {
-          "label": "Claude 3D Builds 介绍",
-          "url": "https://claude.com/resources/articles/claude-3d-builds"
-        },
-        {
-          "label": "AI 自我改进限速试点",
-          "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
-        },
-        {
-          "label": "新版 Claude 宪法",
-          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude Opus 5.6",
-          "type": "model"
-        },
-        {
-          "label": "Claude Sonnet 5.6",
-          "type": "model"
-        },
-        {
-          "label": "Claude 3D Builds",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "model_release",
-      "is_lead": true,
-      "image": "https://claude.com/resources/articles/claude-3d-builds/opengraph-image/og"
-    },
-    {
-      "id": "25c4f504c481fa047d5c",
-      "category": "companies",
-      "source": "Meta",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Meta 推出加密代理协作网络 Muse Network，并加速后量子密码迁移",
-      "summary": "Meta 正式上线 Muse Network 与可共享协作空间 Muse Spaces，允许用户将个人 AI 智能体 Muse 与可信好友连通，自动完成日程比对、计划协同并即将接入 WhatsApp。架构上采用虚拟机端到端加密直连、独立 peer cell 容器沙箱隔离凭据，并由规则审查器校验外部提案以防提示词注入。此外，因应 AI 辅助密码分析进展，Meta 宣布加快全栈系统向后量子密码迁移。",
-      "takeaway": "多 Agent 跨人协作的最大卡点不是推理而是隐私越权，沙箱隔离加双向授权把社交图谱变成了代理信任链。",
-      "links": [
-        {
-          "label": "Muse Network 产品发布",
-          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
-        },
-        {
-          "label": "Muse 安全沙箱架构详解",
-          "url": "https://muse.ai/blog/how-we-built-muse-network"
-        },
-        {
-          "label": "加速后量子密码迁移",
-          "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Meta",
-          "type": "company"
-        },
-        {
-          "label": "Muse Network",
-          "type": "product"
-        },
-        {
-          "label": "Muse Spaces",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "security_audit",
-      "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Network-x-Shared-Spaces_Social-Share.jpg?w=1200"
-    },
-    {
-      "id": "12bbe74639a22ac2b86c",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Anthropic 披露内部 AI 研发渗透率与 Claude 全流程对齐评测方法",
-      "summary": "Anthropic 工程团队公布内部 AI 辅助研发最新指标：研究员日均 Agent 算力开销较 1 月暴增 100 倍，人均代码产出达 2021–2024 年均值的 150 倍，10 月有 75% 的编写与实验分析处于人类监督的 AL4 级自动化，但仅 14% 的科研选题决策交由 AI。同时发布两份对齐技术报告，详述预训练过滤、SFT 增强、RL 奖惩及通过回放内部真实流量诱发异常行为的对齐评测体系。",
-      "takeaway": "代码产出暴涨 150 倍却仅有 14% 决策交给 AI，说明产品团队的壁垒已从执行转向问题定义与判断力。",
-      "links": [
-        {
-          "label": "AI 如何改变内部科研",
-          "url": "https://www.anthropic.com/research/ai-changing-ai-research"
-        },
-        {
-          "label": "Claude 对齐训练与评测",
-          "url": "https://www.anthropic.com/research/aligning-claude"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://assets.claude.com/ba3484a342c5c7b649db12deb1a14743866e1007.jpg"
-    },
-    {
-      "id": "5aa188ece7a497f2fad2",
-      "category": "x",
-      "source": "@GoogleCloudTech",
-      "date": "2026-12-22",
-      "bucket": "recent",
-      "title": "Google Cloud 上线 Claude 5.6 系列，并分享 Gemini 漏洞修复代理架构",
-      "summary": "@GoogleCloudTech 宣布 Claude Opus 5.6 与 Claude Sonnet 5.6 正式上线 Google Cloud；同日重点拆解基于 Gemini 构建的内部漏洞修复系统 BugFixAgent，其通过“双向单元测试”（打补丁后通过且回退后必败）消除无效回归测试、结合历史经验库与仓库规则约束，将安全扫描与崩溃报告自动转化为可合入 PR，并分享工程团队凌晨实测新前沿模型的基准提示词。",
-      "takeaway": "AI 写补丁最怕伴生自欺式单测，Google 用补丁正反向双验才算真正跑通了研发自动化闭环。",
-      "links": [
-        {
-          "label": "BugFixAgent 补丁自证",
-          "url": "https://x.com/GoogleCloudTech/status/2135148310247645292"
-        },
-        {
-          "label": "Claude 5.6 上线云端",
-          "url": "https://x.com/GoogleCloudTech/status/2135180266696028505"
-        },
-        {
-          "label": "新模型凌晨实测清单",
-          "url": "https://x.com/GoogleCloudTech/status/2135103013446377494"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Google Cloud",
-          "type": "company"
-        },
-        {
-          "label": "Claude Opus 5.6",
-          "type": "model"
-        },
-        {
-          "label": "Gemini",
-          "type": "model"
-        },
-        {
-          "label": "BugFixAgent",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://pbs.twimg.com/media/HaFLnksW4AAvVdI.jpg?name=orig"
     }
   ]
 }
