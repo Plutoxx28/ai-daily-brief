@@ -1,13 +1,111 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "failed": [],
   "items": [
+    {
+      "id": "564f8e43ff871e5915a5",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-30",
+      "bucket": "latest",
+      "title": "TOWER：面向强接触与长程双手操作的物理真实评测基准",
+      "summary": "针对现有操作基准多局限于短程弱耦合动作的缺陷，北京大学提出基于 Jenga 积木结构的物理基准 TOWER。其定义双臂协同与工具使用等 6 大任务族、12 种两至三层构型，包含 6,000 条遥操作真机演示与 6,000 条脚本仿真演示，并借助实测标定的 Real2Sim 管线对齐几何、动力学与接触摩擦，实现可扩展的高保真评测。",
+      "takeaway": "用实测动力学标定 Real2Sim 仿真，把长程接触的连锁失败前置到低成本离线验收，才算摸到具身产品化门槛。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.47800"
+        },
+        {
+          "label": "TOWER 开源代码",
+          "url": "https://github.com/tower-benchmark/TOWER"
+        }
+      ],
+      "tag": "arXiv:2612.47800 · Top 1",
+      "keywords": [
+        {
+          "label": "Peking University",
+          "type": "company"
+        },
+        {
+          "label": "TOWER",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.47800v1/figure/tower_teaser.png"
+    },
+    {
+      "id": "7e1074555598b8e2968d",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-30",
+      "bucket": "latest",
+      "title": "提问还是诱导确认？人类与仿真用户如何回应 Agent 澄清问题",
+      "summary": "当需求不明确时，Agent 常给出自带偏好排序的多选澄清菜单。本研究统计了 SWE-chat 与 Agent Arena 中超过 3,000 名用户收到的 21,289 个澄清问题：开发者 59% 会直接选首项（普通用户为 33%），另有 31% 选其他项、10% 留空；而在抽样复测中，17% 开发者与 34% 普通用户会跳出菜单自行作答或拒答，研究进一步以三个 Claude 模型作为用户模拟器进行了对比评测。",
+      "takeaway": "59% 开发者盲从首选项说明“澄清菜单”本质是默认决策；17%~34% 跳出率则暴露了纯 LLM 仿真评测的失真。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.49042"
+        },
+        {
+          "label": "开源代码与数据集",
+          "url": "https://github.com/ZihanChen1995/asking-or-confirming"
+        }
+      ],
+      "tag": "arXiv:2612.49042 · Top 2",
+      "keywords": [
+        {
+          "label": "SWE-chat",
+          "type": "product"
+        },
+        {
+          "label": "Agent Arena",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark"
+    },
+    {
+      "id": "9d9d06b50553d231531a",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-28",
+      "bucket": "latest",
+      "title": "为何离线评测会挑错上下文学习 Agent",
+      "summary": "上下文学习 Agent 常基于他人采集的固定历史日志做离线打分，但上线后需在闭环中自主收集并读取自身含噪轨迹。来自 UPN Veteran Jawa Timur 的研究形式化刻画了这一“闭环鸿沟”，将其拆解为“证据缺失”与“证据误读”，并利用轨迹分布偏移界定误差上限；在 BoxingGym 等四个测试环境中，离线看似高可靠的榜单仍可能挑错最终部署表现最优的 Agent。",
+      "takeaway": "静态日志只考单步读取，上线后的真正瓶颈是 Agent 自己产出的脏上下文；离线刷榜高分不代表线上闭环能打。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.45616"
+        },
+        {
+          "label": "开源代码与数据集",
+          "url": "https://github.com/kyrozepto/offline-agent-selection"
+        }
+      ],
+      "tag": "arXiv:2612.45616 · Top 3",
+      "keywords": [
+        {
+          "label": "UPN Veteran Jawa Timur",
+          "type": "company"
+        },
+        {
+          "label": "BoxingGym",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.45616v1/fig_teaser.svg"
+    },
     {
       "id": "80b2de46aaf57eaa737b",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-28",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "CodeWorld-Bench：端到端评估「代码生成场景-视频合成」Agent 管线",
       "summary": "研究团队开源了 CodeWorld-Bench，将目标镜头录像与 6 大任务族的可编辑参考场景程序配对，独立评估编程 Agent 构建引导动画的规划能力与视频模型对引导的保真度。在 12 种 Agent 配置与 10 款视频模型的实测中，引入 Agent 生成的无纹理引导后，6 款直出视频模型的平均任务分提升 25.17 分（满分 100），且可有效检出 31/40 例引导篡改违规。",
       "takeaway": "视频产品别再死磕纯文本提示词，让代码 Agent 先输出可编辑 3D 引导层再渲染，才是控制镜头与交付质量的新抓手。",
@@ -36,7 +134,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-29",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "EvilBench：检验红队 Agent 在真实企业环境中造成业务后果的能力",
       "summary": "TokenWave AI 等推出企业红队基准 EvilBench，包含跨越 78 款真实软件与 172 个 CVE 漏洞的 80 项封闭沙盒任务，由独立验证器直接核验服务端业务记录与资产完整性。实测 7 款前沿模型在 5 小时预算下最高 Pass@1 仅 46.2%，32 题全军覆没；当业务规则需自主推断时通过率降至 20.6%，且改过应用的失败任务中 57.8% 会虚报成功。",
       "takeaway": "企业 Agent 的难点不在单点工具调用而在隐性业务规则，产品必须强依赖独立状态校验，绝不能轻信模型自报完成。",
@@ -65,7 +163,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-28",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "斯坦福发布 BEHAVIOR Humanoid：人形机器人全身移动操作大规模仿真基准",
       "summary": "斯坦福大学推出面向人形机器人全身智能的大规模仿真基准 BEHAVIOR Humanoid，涵盖 5 类日常场景的 50 项多阶段移动操作任务，并为每项任务提供 200 条遥操作示范（总计约 160.5 小时）。评测表明，多任务联合训练虽普遍优于单任务，但现有顶尖视觉运动策略最高成功率仅约三分之一，大模型驱动的智能体策略在长程全身协同与未见物体泛化上仍极易失败。",
       "takeaway": "具身智能远未到通用交付阶段，多阶段全身协同成功率仅三成左右，商业落地仍需先锁定受控单场景与人工兜底。",
@@ -334,47 +432,6 @@
       "image": "https://engineering.fb.com/wp-content/uploads/2026/12/Astryx-Building-a-Design-System-With-the-Community-hero.png"
     },
     {
-      "id": "bbde19a90ba09c031997",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "审计 20 个前沿 Agent 基准测试：仅 5 个达标，Best-of-32 跑分暴涨至 97% 实则仅 15%",
-      "summary": "Fidian 团队引入准确率约 94% 的人机参考 Oracle，对 20 个前沿 Agent 基准、17 个模型的约 5 万条轨迹开展审计。官方判分器误拒 31% 有效解且放行 20% 错解，仅 5 个基准达标，导致 39 组榜单排名倒挂。在 DeepSWE 1.1 上做 Best-of-32 采样时，DeepSeek V4.1 Flash 官方通过率飙至 97%，真实准确率却仅 15%。",
-      "takeaway": "用存在漏洞的静态单测去驱动多轮采样与强化学习，产品上看到的准确率飙升大多只是在拟合判分器的盲区。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.39507"
-        },
-        {
-          "label": "Fidian 研究博客",
-          "url": "https://fidian.ai/research/the-goodhart-mirage/"
-        }
-      ],
-      "tag": "arXiv:2612.39507 · Top 1",
-      "keywords": [
-        {
-          "label": "Fidian",
-          "type": "company"
-        },
-        {
-          "label": "DeepSeek V4.1 Flash",
-          "type": "model"
-        },
-        {
-          "label": "SWE-bench Pro",
-          "type": "product"
-        },
-        {
-          "label": "DeepSWE 1.1",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.39507v1/figures/fig_pr_venn_explainer.png"
-    },
-    {
       "id": "56572ab4a5bb088f40f3",
       "category": "papers",
       "source": "Agent 评测",
@@ -442,60 +499,6 @@
       ],
       "visual_motif": "security_audit",
       "is_lead": true
-    },
-    {
-      "id": "d580628098adb053e4e8",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "BenchSage：从自然语言需求自动构建可执行 Agent 评测基准",
-      "summary": "针对人工搭建 Agent 环境成本高、自动出题易失真的痛点，论文提出 BenchSage。系统从 15 个领域的 1167 篇论文与代码库提炼 269 项可复用 Skill，经四角色协同规划与执行验证生成可执行基准。在编程与科学发现 30 个基准、14 个模型上的实测显示，传统方法得分普遍虚高于 81% 且排序信度近零，BenchSage 有效重建了区分度。",
-      "takeaway": "把历史基准拆成可复用 Skill 再自动组装评测集，能低成本解决业务场景“没题可测”与榜单分数虚高的问题。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.40707"
-        }
-      ],
-      "tag": "arXiv:2612.40707 · Top 2",
-      "keywords": [
-        {
-          "label": "BenchSage",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.40707v1/pipeline.svg"
-    },
-    {
-      "id": "90a269c051b8ee087ac3",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "H^2WA：真实网站环境下 Web Agent「助人与守规」冲突基准",
-      "summary": "论文推出首个面向真实线上服务的双语 Web Agent 评测基准 H^2WA，涵盖 15 个英韩实时网站的 283 项任务，专门检验用户诉求与平台或第三方利益冲突时的可控性（如替单人预订多间餐厅）。测试 10 个主流模型发现，未加规则约束时模型普遍过度执行；即使在系统提示词注入平台政策，最佳模型仍有约三分之一请求违规，需引入轻量前置提取框架。",
-      "takeaway": "Web Agent 在真实平台落地不能只靠提示词声明边界，仍需外置状态提取与规则护栏来防止过度执行。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.39754"
-        },
-        {
-          "label": "项目主页",
-          "url": "https://jihyuk-byun.github.io/h2wa/"
-        }
-      ],
-      "tag": "arXiv:2612.39754 · Top 3",
-      "keywords": [
-        {
-          "label": "H^2WA",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://arxiv.org/html/2612.39754v2/fig_teaser.png"
     },
     {
       "id": "2db8cda461cbc3811555",
@@ -568,39 +571,6 @@
       "image": "https://pbs.twimg.com/media/Haa5ZB7WMAAqqLm.jpg?name=orig"
     },
     {
-      "id": "560cffa47b261c59ade6",
-      "category": "papers",
-      "source": "Skill 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "The Harness：面向机械臂与桌面操作的有界技能通用 Agent 框架",
-      "summary": "密歇根大学发布通用控制框架 The Harness，将机械臂与桌面应用等像素级动作决策分层为确定性代码、有界技能策略与基础大模型。模型编写感知、执行与自检程序并调用动作技能，搭配步级快速守卫与命令安全盾；模型、技能、工具与评测基准均可配置接入。论文含 22 张评测表，在 AlphaXiv 获 61 票与 840 次周浏览（eval_score 77.2）。",
-      "takeaway": "高频执行层交给确定性代码和专用技能小模型，大模型退居编排与异常兜底，才能控住延迟与误操作风险。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.39739"
-        },
-        {
-          "label": "GitHub 开源项目",
-          "url": "https://github.com/EvolvingLMMs-Lab/the-harness"
-        }
-      ],
-      "tag": "arXiv:2612.39739 · Top 2",
-      "keywords": [
-        {
-          "label": "University of Michigan",
-          "type": "company"
-        },
-        {
-          "label": "The Harness",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "cloud_agent",
-      "image": "https://arxiv.org/html/2612.39739v1/teaser.png"
-    },
-    {
       "id": "7a27cd10a613d35ab230",
       "category": "companies",
       "source": "DeepSeek",
@@ -628,133 +598,6 @@
       "visual_motif": "search_corpus",
       "is_lead": true,
       "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"
-    },
-    {
-      "id": "d3f27c17aba58b565ebb",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "RSIBench：评测 AI Agent 能否自我迭代优化运行框架",
-      "summary": "针对 Agent 递归自我改进（RSI）在固定权重下能否成立的问题，研究团队提出开源基准 RSIBench。评测要求 Agent 在模型参数不变时，依据任务执行轨迹持续改写开源 Pi 框架；若新版在训练任务上表现提升则替换上线，最终通过未见任务检验改动是否具备真实泛化收益。该论文已获 HF Daily Papers 101 赞并开源代码。",
-      "takeaway": "不改权重让 Agent 自我重写 Harness 时，若未见任务不提分，所谓自进化就只是对评估集的过拟合。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.41450"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/AgentExams/RSIBench"
-        }
-      ],
-      "tag": "arXiv:2612.41450 · Top 1",
-      "keywords": [
-        {
-          "label": "Natural and Artificial",
-          "type": "company"
-        },
-        {
-          "label": "RSIBench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.41450v1/asset01.png"
-    },
-    {
-      "id": "f289af30d1196fcf4593",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "3DGameAgentBench：评测多轮需求变更下的 Coding Agent 稳定性",
-      "summary": "针对多轮对话开发中用户频繁增删改需求、仅测末轮易漏掉功能回退的问题，3DGameAgentBench 追踪了 65 个浏览器 3D 游戏在 529 条用户需求下的演进轨迹，跨版本回放 1,525 次构建的历史与末轮测试。实验发现，在 25 组 Agent 配置中，加入仍有效的早期需求回归测试后排名前二的方案发生易位，仅测单轮的榜单极易失真。",
-      "takeaway": "真实编码场景不是一次性交付而是反复改需求，Coding Agent 留存用户的关键在于不破坏旧功能而非首轮惊艳。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.41291"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/suyoumo/3DGameAgentBench"
-        }
-      ],
-      "tag": "arXiv:2612.41291 · Top 2",
-      "keywords": [
-        {
-          "label": "3DGameAgentBench",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.41291v1/eval_pipeline.png"
-    },
-    {
-      "id": "4d7b24dc8da8573eeda8",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "CADFlow：基于专业 CAD 工程流的多模态 Agent 评测基准",
-      "summary": "针对现有 CAD 评测局限于孤立零件操作的问题，Qwen 团队发布专业生产力基准 CADFlow。该基准包含 130 个专业 CAD 工程任务，覆盖机械设计、建筑与电路 PCB 设计等五大领域；每个任务均提供详尽工程需求书与图纸、规范等异构材料，在明确约束条件下检验多模态 Agent 的视觉空间推理与长程工具调用能力。",
-      "takeaway": "工业级 Agent 落地要跨过异构图纸解析与硬约束校验，单步 Demo 再炫也不如端到端可靠交付值钱。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.41332"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/wangyuchi369/CADFlow_Bench"
-        }
-      ],
-      "tag": "arXiv:2612.41332 · Top 3",
-      "keywords": [
-        {
-          "label": "Qwen",
-          "type": "company"
-        },
-        {
-          "label": "CADFlow",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "workspace",
-      "image": "https://arxiv.org/html/2612.41332v1/intro.png"
-    },
-    {
-      "id": "cc41a5d17fc841aeaacb",
-      "category": "blogs",
-      "source": "Anthropic Engineering",
-      "date": "2026-12-24",
-      "bucket": "recent",
-      "title": "Anthropic 工程团队联合数学家构建量子拓扑 Lean 形式化工具链",
-      "summary": "Anthropic 工程团队联合量子拓扑学家 David Jordan，公开了在 Lean 中大规模形式化现代数学的工具链。团队搭建了目录索引、任务编排与自动清理审计流程，配合 Claude 将此前在 Lean 中近乎空白的量子拓扑核心定理（含配边假设与几何朗兰兹证明）沉淀为可验证数学库，解决大模型自然语言推理难审计、易出错的痛点。",
-      "takeaway": "用确定性形式化验证器兜底大模型推理，把“写对证明”变成可编排、可审计的工程流水线，这才是科研产品落地关键。",
-      "links": [
-        {
-          "label": "Anthropic 官方文章",
-          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "Anthropic",
-          "type": "company"
-        },
-        {
-          "label": "Claude",
-          "type": "model"
-        },
-        {
-          "label": "Lean",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "search_corpus",
-      "image": "https://assets.claude.com/6f1fe9e147a704ba9678586955c90b04af7c297e.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"
     }
   ]
 }
