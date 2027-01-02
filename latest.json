@@ -1,13 +1,164 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "failed": [],
   "items": [
+    {
+      "id": "715a7d8fe3f52428e368",
+      "category": "companies",
+      "source": "Anthropic",
+      "date": "2027-01-01",
+      "bucket": "latest",
+      "title": "Anthropic 就两起 Claude 隐私事件公开致歉并启动全量供应商审计",
+      "summary": "Anthropic CTO Rahul Patil 就两起隐私事件致歉：2024 年 6 月至 2026 年 12 月，Claude 网页端与桌面端全量套餐的对话、项目及 Artifact 标题（或含原词）与少量移动端定位被误传至反欺诈商 Sift，API 与云托管未受波及；同时已下线覆盖不足 10% 个人账户的“Umber Finch”设备指纹测试。公司正联动 Sift 删数并启动全量供应商审计，将公布隐私准则。",
+      "takeaway": "桌面端 AI 助手深入本地与工作流后，任何“标题摘要”或风控遥测的越界回传都会直接击穿企业与个人用户的信任底线。",
+      "links": [
+        {
+          "label": "CTO 官方致歉声明",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788"
+        },
+        {
+          "label": "Sift 数据误传官方说明",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "Anthropic",
+          "type": "company"
+        },
+        {
+          "label": "Claude",
+          "type": "product"
+        },
+        {
+          "label": "Claude Desktop",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "is_lead": true
+    },
+    {
+      "id": "0fd4c8ba15aab447e91d",
+      "category": "companies",
+      "source": "DeepSeek",
+      "date": "2027-01-01",
+      "bucket": "latest",
+      "title": "DeepSeek 发布开源 Agent 运行时 Harness dsh-v0.4.1-alpha.2",
+      "summary": "DeepSeek 在 GitHub 官方仓库发布开源 Agent 运行时 DeepSeek Harness 的 dsh-v0.4.1-alpha.2 预览版，较上一版本推进 380 个提交。核心更新包括：网页搜索新增以文搜图与以图搜图能力，并在结果中展示缩略图；新增内置会话删除功能，同步清理关联子代理、侧边对话及定时任务；新增侧栏文件原地编辑与保存功能（支持 UTF-8 编码）。",
+      "takeaway": "以图搜图、级联清理子代理和侧栏原地编辑，说明开源 Agent 运行时正从单一对话壳演进为完整的本地工作台。",
+      "links": [
+        {
+          "label": "GitHub 发布日志",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases"
+        }
+      ],
+      "keywords": [
+        {
+          "label": "DeepSeek",
+          "type": "company"
+        },
+        {
+          "label": "DeepSeek Harness",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "workspace",
+      "image": "https://repository-images.githubusercontent.com/1333065091/05ca062c-0277-415c-90b5-f43277f73436"
+    },
+    {
+      "id": "033f529d7013aa1bba74",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2026-12-31",
+      "bucket": "latest",
+      "title": "Meta-Rubrics：部署期动态发现评分准则以提升开放式 Agent 任务适配",
+      "summary": "针对开放式环境中 Agent 缺乏预设验证器的难题，Meta Superintelligence Labs 与斯坦福、CMU 联合提出 ICLR 2027 录用论文 Meta-Rubrics。该框架通过强化学习联合训练准则生成器与裁判模型，使 Agent 在部署时仅凭少量交互即可归纳自然语言评分准则，拉大“验证—生成”差距，高效引导推理时搜索与轻量策略适配。",
+      "takeaway": "把人工写死 Eval 变成模型部署后自生成 Rubric，为长尾非标业务场景的 Agent 冷启动评估提供了低成本路径。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.49083"
+        }
+      ],
+      "tag": "arXiv:2612.49083 · Top 1",
+      "keywords": [
+        {
+          "label": "Meta Superintelligence",
+          "type": "company"
+        },
+        {
+          "label": "Meta-Rubrics",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.49083v1/fig1_cleaner.png"
+    },
+    {
+      "id": "59feb058b678af7ea97b",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2027-01-01",
+      "bucket": "latest",
+      "title": "Verifying the Verifiers：对 15 个主流 Agent 基准的校准审计",
+      "summary": "针对 Agent 榜单“只看分数不查裁判”的隐患，Gradient Network 与理海大学提出校准审计智能体 Verifier^2。该系统在 558 个已知评测缺陷集上取得 70% 召回率（单句基线仅 51%），随后审计 SWE-bench Pro、OSWorld 等 15 个主流基准，发现 17% 至 96% 的任务存在严重评分器漏洞（误杀正确解居多），常规校验在偏差达 9–16 分前难察觉。",
+      "takeaway": "当榜单 17% 到 96% 的题目裁判本身有错时，产品选型绝不能迷信一两分的榜首差距，必须先审计 Eval 测试集质量。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.50941"
+        }
+      ],
+      "tag": "arXiv:2612.50941 · Top 2",
+      "keywords": [
+        {
+          "label": "Gradient Network",
+          "type": "company"
+        },
+        {
+          "label": "Verifier^2",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "security_audit",
+      "image": "https://arxiv.org/html/2612.50941v1/overview.svg"
+    },
+    {
+      "id": "b28160eedd6dbd87c721",
+      "category": "papers",
+      "source": "Agent 评测",
+      "date": "2027-01-01",
+      "bucket": "latest",
+      "title": "Procedo：从成功轨迹自动学习过程参考以细粒度评测 GUI Agent",
+      "summary": "现有电脑操作 Agent 评测多依赖二元通过率，掩盖了同分模型在冗余步数与路径效率上的差异。华盛顿大学与微软联合提出 Procedo 框架，无需人工编写检查点，仅从 3 条以上成功运行轨迹中即可自动归纳参考状态机与必经里程碑，在 OSWorld-Verified 上对 15 个 Agent 量化路径经济性并定位失败瓶颈，相关代码已开源。",
+      "takeaway": "GUI Agent 商业化卡在耗时与 Token 成本上，用过程里程碑替代单一“通过/失败”打分，能直接帮团队定位冗余动作。",
+      "links": [
+        {
+          "label": "arXiv 论文原文",
+          "url": "https://arxiv.org/abs/2612.50281"
+        }
+      ],
+      "tag": "arXiv:2612.50281 · Top 3",
+      "keywords": [
+        {
+          "label": "Microsoft",
+          "type": "company"
+        },
+        {
+          "label": "Procedo",
+          "type": "product"
+        }
+      ],
+      "visual_motif": "benchmark",
+      "image": "https://arxiv.org/html/2612.50281v1/teaser.png"
+    },
     {
       "id": "564f8e43ff871e5915a5",
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "TOWER：面向强接触与长程双手操作的物理真实评测基准",
       "summary": "针对现有操作基准多局限于短程弱耦合动作的缺陷，北京大学提出基于 Jenga 积木结构的物理基准 TOWER。其定义双臂协同与工具使用等 6 大任务族、12 种两至三层构型，包含 6,000 条遥操作真机演示与 6,000 条脚本仿真演示，并借助实测标定的 Real2Sim 管线对齐几何、动力学与接触摩擦，实现可扩展的高保真评测。",
       "takeaway": "用实测动力学标定 Real2Sim 仿真，把长程接触的连锁失败前置到低成本离线验收，才算摸到具身产品化门槛。",
@@ -40,7 +191,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-30",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "提问还是诱导确认？人类与仿真用户如何回应 Agent 澄清问题",
       "summary": "当需求不明确时，Agent 常给出自带偏好排序的多选澄清菜单。本研究统计了 SWE-chat 与 Agent Arena 中超过 3,000 名用户收到的 21,289 个澄清问题：开发者 59% 会直接选首项（普通用户为 33%），另有 31% 选其他项、10% 留空；而在抽样复测中，17% 开发者与 34% 普通用户会跳出菜单自行作答或拒答，研究进一步以三个 Claude 模型作为用户模拟器进行了对比评测。",
       "takeaway": "59% 开发者盲从首选项说明“澄清菜单”本质是默认决策；17%~34% 跳出率则暴露了纯 LLM 仿真评测的失真。",
@@ -72,7 +223,7 @@
       "category": "papers",
       "source": "Agent 评测",
       "date": "2026-12-28",
-      "bucket": "latest",
+      "bucket": "recent",
       "title": "为何离线评测会挑错上下文学习 Agent",
       "summary": "上下文学习 Agent 常基于他人采集的固定历史日志做离线打分，但上线后需在闭环中自主收集并读取自身含噪轨迹。来自 UPN Veteran Jawa Timur 的研究形式化刻画了这一“闭环鸿沟”，将其拆解为“证据缺失”与“证据误读”，并利用轨迹分布偏移界定误差上限；在 BoxingGym 等四个测试环境中，离线看似高可靠的榜单仍可能挑错最终部署表现最优的 Agent。",
       "takeaway": "静态日志只考单步读取，上线后的真正瓶颈是 Agent 自己产出的脏上下文；离线刷榜高分不代表线上闭环能打。",
@@ -432,43 +583,6 @@
       "image": "https://engineering.fb.com/wp-content/uploads/2026/12/Astryx-Building-a-Design-System-With-the-Community-hero.png"
     },
     {
-      "id": "56572ab4a5bb088f40f3",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-25",
-      "bucket": "recent",
-      "title": "Chronicle 与 WavAgentBench：实时双脑语音 Agent 的沙盒评测与闭环后训练框架",
-      "summary": "论文提出面向全双工实时前脑与异步通用后脑协同的语音 Agent 框架 Chronicle 及评测基准 WavAgentBench，并完整开源代码、数据集与 8B 权重。WavAgentBench 包含代码与通用领域的 1007 个实时沙盒实例（749 个单轮快照与 258 个端到端任务），采用架构无关设计，可解耦评估语音前脑、跨模型泛化及异步工具调用表现。",
-      "takeaway": "实时语音交互与慢思考工具调用天然存在延迟冲突，双脑解耦架构与沙盒基准让这类异步协作变得可量化调优。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.41890"
-        },
-        {
-          "label": "GitHub 开源仓库",
-          "url": "https://github.com/NARUTO-2024/Chronicle"
-        },
-        {
-          "label": "Chronicle 项目主页",
-          "url": "https://naruto-2024.github.io/chronicle.github.io/"
-        }
-      ],
-      "tag": "arXiv:2612.41890 · Top 3",
-      "keywords": [
-        {
-          "label": "WavAgentBench",
-          "type": "product"
-        },
-        {
-          "label": "Chronicle",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "benchmark",
-      "image": "https://arxiv.org/html/2612.41890v1/data_pipeline.png"
-    },
-    {
       "id": "c250ad7254c356e25dbc",
       "category": "companies",
       "source": "Google DeepMind",
@@ -499,43 +613,6 @@
       ],
       "visual_motif": "security_audit",
       "is_lead": true
-    },
-    {
-      "id": "2db8cda461cbc3811555",
-      "category": "papers",
-      "source": "Agent 评测",
-      "date": "2026-12-25",
-      "bucket": "recent",
-      "title": "EdgeCase-EHR：评测模型在罕见异常病例上的结局预测与洞察生成",
-      "summary": "希伯来大学联合 Ai2 与微软发布 EdgeCase-EHR，通过 Case2EHR 管线构建防时间泄漏病历，在截断期后真实罕见病例上评测大模型入院风险预测与无提示异常洞察发现能力。评测 15 个模型发现，GPT-6.3 Astra 对脓毒症与急性器官衰竭精确率仅 16.7%-20.4%，且漏掉过半机制洞察，而微调开源模型可反超零样本提示。",
-      "takeaway": "通用模型刷满常规题库，遇到罕见临床预警却只有两成精确率，高风险医疗 Agent 仍得靠领域微调与规则兜底。",
-      "links": [
-        {
-          "label": "arXiv 论文原文",
-          "url": "https://arxiv.org/abs/2612.41423"
-        }
-      ],
-      "tag": "arXiv:2612.41423 · Top 3",
-      "keywords": [
-        {
-          "label": "希伯来大学",
-          "type": "company"
-        },
-        {
-          "label": "Ai2",
-          "type": "company"
-        },
-        {
-          "label": "GPT-6.3 Astra",
-          "type": "model"
-        },
-        {
-          "label": "EdgeCase-EHR",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "bio_science",
-      "image": "https://arxiv.org/html/2612.41423v1/figure1_edge.png"
     },
     {
       "id": "56ae3096a4d4ddba66ef",
@@ -569,35 +646,6 @@
       "visual_motif": "workspace",
       "is_lead": true,
       "image": "https://pbs.twimg.com/media/Haa5ZB7WMAAqqLm.jpg?name=orig"
-    },
-    {
-      "id": "7a27cd10a613d35ab230",
-      "category": "companies",
-      "source": "DeepSeek",
-      "date": "2026-12-25",
-      "bucket": "recent",
-      "title": "DeepSeek Search API 正式支持以文搜图与以图搜图",
-      "summary": "DeepSeek 更新 API Change Log，宣布 Search API 新增图像搜索能力，由其自研搜索引擎驱动。开发者可通过文本描述检索图片（text-to-image），或上传参考图查找相似图像（image-to-image），并支持附加文本补充及框选图像特定区域进行精细检索。接口返回图文混合结果，图像搜索与文本搜索采用相同定价，均为每 1,000 次成功请求 $0.75。",
-      "takeaway": "以同价平推多模态图搜并支持局部框选，直接补齐了多模态 Agent 实时联网找图与视觉比对的基础设施短板。",
-      "links": [
-        {
-          "label": "DeepSeek API 更新日志",
-          "url": "https://api-docs.deepseek.com/updates/"
-        }
-      ],
-      "keywords": [
-        {
-          "label": "DeepSeek",
-          "type": "company"
-        },
-        {
-          "label": "DeepSeek Search API",
-          "type": "product"
-        }
-      ],
-      "visual_motif": "search_corpus",
-      "is_lead": true,
-      "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"
     }
   ]
 }
